@@ -971,6 +971,250 @@ sitemap: false
     .insight-box strong { display: block; font-size: 11.5px; margin-bottom: 4px; color: var(--accent-vermilion); }
     .insight-box.repair strong { color: var(--accent-ochre); }
 
+    /* Benchmark Comparison & Innovation Explorer (§4.2) */
+    .bench-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border: 1px solid var(--rule-strong);
+      border-bottom: none;
+      background-color: var(--bg-surface);
+    }
+    .bench-tab {
+      padding: 11px 11px 12px;
+      border-right: 1px solid var(--rule-mid);
+      border-bottom: 1px solid var(--rule-strong);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: background-color 0.14s ease;
+    }
+    .bench-tab:last-child { border-right: none; }
+    .bench-tab:hover { background-color: var(--bg-subtle); }
+    .bench-tab.active {
+      background-color: var(--bg-elevated);
+      border-bottom-color: var(--bg-elevated);
+      box-shadow: inset 0 3px 0 var(--accent-vermilion);
+    }
+    .bt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+    .bench-tab.active .bt-top { color: var(--accent-vermilion); font-weight: 600; }
+    .bt-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bt-flaw {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+    .bench-tab.active .bt-flaw { color: var(--accent-vermilion); }
+
+    .bench-stage {
+      border: 1px solid var(--rule-strong);
+      border-top: none;
+      background-color: var(--bg-elevated);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bench-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule-mid);
+    }
+    .bench-col {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .bench-col.flaw {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--rule-mid);
+    }
+    .bench-col.ours {
+      background-color: var(--bg-elevated);
+    }
+    .bench-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-light);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .bench-col.flaw .bench-col-head { color: var(--accent-vermilion); }
+    .bench-col.ours .bench-col-head { color: var(--accent-moss); }
+    .bench-col-head span:last-child {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .point-list li {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      padding-left: 12px;
+      border-left: 2px solid var(--rule-mid);
+    }
+    .bench-col.flaw .point-list li { border-left-color: var(--accent-vermilion); }
+    .bench-col.ours .point-list li { border-left-color: var(--accent-moss); }
+    .point-list li strong { color: var(--ink-primary); font-weight: 600; }
+
+    .ex-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 2px; }
+    .ex-card {
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ex-card.bad {
+      border-left: 3px solid var(--accent-vermilion);
+      background-color: var(--bg-elevated);
+    }
+    .ex-card.good {
+      border-left: 3px solid var(--accent-moss);
+      background-color: var(--bg-surface);
+    }
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .ex-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+    }
+    .ex-card.bad .ex-badge {
+      background-color: var(--accent-vermilion-soft);
+      color: var(--accent-vermilion);
+    }
+    .ex-card.good .ex-badge {
+      background-color: var(--accent-moss-soft);
+      color: var(--accent-moss);
+    }
+    .ex-title { font-size: 12.5px; font-weight: 600; color: var(--ink-primary); }
+    .ex-quote {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .ex-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      background-color: var(--bg-code);
+      border: 1px solid var(--rule-light);
+      padding: 8px 10px;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ex-verdict {
+      font-size: 12px;
+      line-height: 1.6;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-light);
+      color: var(--ink-secondary);
+    }
+    .ex-card.bad .ex-verdict strong { color: var(--accent-vermilion); }
+    .ex-card.good .ex-verdict strong { color: var(--accent-moss); }
+
+    .bench-takeaway {
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--accent-slate);
+      background-color: var(--bg-surface);
+      padding: 13px 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+    .bench-takeaway strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--accent-slate);
+      margin-bottom: 4px;
+    }
+
+    .innov-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-elevated);
+    }
+    .pillar-card {
+      padding: 17px 18px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pillar-card:last-child { border-right: none; }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent-vermilion);
+    }
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+    .pillar-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+    .pillar-stat {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--rule-light);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-slate);
+    }
+    table.booktabs tbody tr.row-ours td {
+      background-color: var(--accent-vermilion-soft);
+      color: var(--ink-primary);
+    }
+
     /* ==========================================================================
        9. §05 PAPER DRAFT WORKBENCH (ACL 2027 LATEX TEMPLATE)
        ========================================================================== */
@@ -1287,9 +1531,9 @@ sitemap: false
        10. RESPONSIVE
        ========================================================================== */
     @media (max-width: 1180px) {
-      .hero-grid, .split-7-5, .split-6-6, .case-compare, .case-insights, .draft-workbench { grid-template-columns: 1fr; }
+      .hero-grid, .split-7-5, .split-6-6, .case-compare, .case-insights, .bench-compare, .draft-workbench { grid-template-columns: 1fr; }
       .hero-left { border-right: none; border-bottom: 1px solid var(--rule-mid); }
-      .compare-col.seed { border-right: none; border-bottom: 1px solid var(--rule-mid); }
+      .compare-col.seed, .bench-col.flaw { border-right: none; border-bottom: 1px solid var(--rule-mid); }
       .draft-toc { border-right: none; border-bottom: 1px solid var(--rule-mid); }
       .draft-toc-list { flex-direction: row; flex-wrap: wrap; }
       .draft-file-btn { width: auto; min-width: 145px; }
@@ -1297,15 +1541,18 @@ sitemap: false
       .ds-kpi-strip { grid-template-columns: repeat(3, 1fr); }
       .ds-kpi:nth-child(3) { border-right: none; }
       .ds-kpi:nth-child(1), .ds-kpi:nth-child(2), .ds-kpi:nth-child(3) { border-bottom: 1px solid var(--rule-mid); }
-      .draft-kpi-strip, .milestone-grid { grid-template-columns: repeat(2, 1fr); }
-      .draft-kpi-strip .ds-kpi:nth-child(2), .ms-card:nth-child(2) { border-right: none; }
+      .draft-kpi-strip, .milestone-grid, .innov-pillars { grid-template-columns: repeat(2, 1fr); }
+      .draft-kpi-strip .ds-kpi:nth-child(2), .ms-card:nth-child(2), .pillar-card:nth-child(2) { border-right: none; }
       .draft-kpi-strip .ds-kpi:nth-child(1), .draft-kpi-strip .ds-kpi:nth-child(2),
-      .ms-card:nth-child(1), .ms-card:nth-child(2) { border-bottom: 1px solid var(--rule-mid); }
+      .ms-card:nth-child(1), .ms-card:nth-child(2),
+      .pillar-card:nth-child(1), .pillar-card:nth-child(2) { border-bottom: 1px solid var(--rule-mid); }
       .pipeline-rail { grid-template-columns: repeat(3, 1fr); }
       .pipe-step:nth-child(3) { border-right: none; }
       .pipe-step:nth-child(1), .pipe-step:nth-child(2), .pipe-step:nth-child(3) { border-bottom: 1px solid var(--rule-mid); }
       .case-tabs { grid-template-columns: repeat(3, 1fr); }
       .case-tab:nth-child(3) { border-right: none; }
+      .bench-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bench-tab:nth-child(4) { border-right: none; }
       .topbar-strip { display: none; }
       .gantt-inspector { grid-template-columns: 1fr; gap: 8px; }
     }
@@ -1326,11 +1573,13 @@ sitemap: false
       .split-plan-bar { grid-template-columns: 1fr 1fr; }
       .sp-seg:nth-child(2) { border-right: none; }
       .sp-seg:nth-child(1), .sp-seg:nth-child(2) { border-bottom: 1px solid var(--rule-mid); }
+      .bench-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bench-tab:nth-child(2n) { border-right: none; }
     }
 
     @media (max-width: 600px) {
-      .ds-kpi-strip, .draft-kpi-strip, .pipeline-rail, .case-tabs, .milestone-grid { grid-template-columns: 1fr; }
-      .ds-kpi, .pipe-step, .case-tab, .ms-card { border-right: none !important; border-bottom: 1px solid var(--rule-mid); }
+      .ds-kpi-strip, .draft-kpi-strip, .pipeline-rail, .case-tabs, .bench-tabs, .milestone-grid, .innov-pillars { grid-template-columns: 1fr; }
+      .ds-kpi, .pipe-step, .case-tab, .bench-tab, .ms-card, .pillar-card { border-right: none !important; border-bottom: 1px solid var(--rule-mid); }
       .hero-meta-bar { grid-template-columns: 1fr; }
       .meta-cell { border-right: none; border-bottom: 1px solid var(--rule-light); padding: 0 0 10px 0; }
       .dist-row { grid-template-columns: 82px 1fr 104px; gap: 8px; }
@@ -1423,9 +1672,10 @@ sitemap: false
               </a>
             </li>
             <li class="nav-item sub"><a href="#ds-background"><span class="nav-idx">4.1</span><span>为什么要重新造题</span></a></li>
-            <li class="nav-item sub"><a href="#ds-method"><span class="nav-idx">4.2</span><span>怎么构造与把关质量</span></a></li>
-            <li class="nav-item sub"><a href="#ds-dist"><span class="nav-idx">4.3</span><span>题量分布与划分计划</span></a></li>
-            <li class="nav-item sub"><a href="#ds-cases"><span class="nav-idx">4.4</span><span>六个领域的真实示例</span></a></li>
+            <li class="nav-item sub"><a href="#ds-innovation"><span class="nav-idx">4.2</span><span>相似库缺陷与核心创新</span></a></li>
+            <li class="nav-item sub"><a href="#ds-method"><span class="nav-idx">4.3</span><span>怎么构造与把关质量</span></a></li>
+            <li class="nav-item sub"><a href="#ds-dist"><span class="nav-idx">4.4</span><span>题量分布与划分计划</span></a></li>
+            <li class="nav-item sub"><a href="#ds-cases"><span class="nav-idx">4.5</span><span>六个领域的真实示例</span></a></li>
           </ul>
         </div>
 
@@ -1869,7 +2119,7 @@ sitemap: false
                       <div class="finding-body">
                         <h4>原题大多太短、结构太简单，真正的复杂工作流非常少</h4>
                         <p>
-                          统计全部 <strong>17,331 条 TaskBench 原题</strong>发现：<strong>84.4%</strong> 只需要调用 1–4 次工具，能达到 6 步的只占 <strong>7.0%</strong>，最长也就 8 步。在多媒体和 HuggingFace 两个领域（共 13,013 条）里，同时满足“至少 6 步 + 多条支路汇合 + 中间结果被多次复用”的题目一共只有 <strong>78 道（0.6%）</strong>，很难真正拉开不同规划方法的差距。
+                          统计全部 <strong>17,331 条 TaskBench 原题</strong>发现：按采样图统计 <strong>84.4%</strong>（按实际标注的 <code>tool_nodes</code> 统计更是 <strong>84.9%</strong>）只需要调用 1–4 次工具，最长也就 8 步。在多媒体和 HuggingFace 两个领域（共 13,013 条）里，同时满足“至少 6 步 + 多条支路汇合 + 中间结果被多次复用”的题目一共只有 <strong>78 道（0.6%）</strong>，很难真正拉开不同规划方法的差距。
                         </p>
                       </div>
                     </div>
@@ -1921,7 +2171,7 @@ sitemap: false
                         <tr>
                           <td class="strong">复杂分支图</td>
                           <td class="mono-cell">仅 0.6% (78/13,013)</td>
-                          <td class="mono-cell strong">全量含分支、汇合与复用</td>
+                          <td class="mono-cell strong">100% 含汇合 · 97.7% 含分支+汇合</td>
                         </tr>
                         <tr>
                           <td class="strong">同一工具复用</td>
@@ -1956,11 +2206,164 @@ sitemap: false
             </div>
           </div>
 
-          <!-- 4.2 怎么构造与把关质量 -->
-          <div id="ds-method" class="subsection">
+          <!-- 4.2 相似数据集实测拆解与 Graph50 创新性对照 -->
+          <div id="ds-innovation" class="subsection">
             <div class="sub-head">
               <div class="section-title-group">
                 <span class="section-num">4.2</span>
+                <h3 class="sub-title">与 7 个相似数据集的逐库拆解：它们缺什么，Graph50 创新在哪？</h3>
+                <span class="section-subtitle">基于对 7 套公开工具图与工作流基准原始数据及评测脚本的逐条核查（附真实反例与 Graph50 正例）</span>
+              </div>
+            </div>
+
+            <!-- 8 行全维度横向对照总表 -->
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label vermilion">主流工具图 / 工作流基准横向对比总表（全部数据来自原始文件实测）</span>
+                <span class="frame-tag">7 个相似库 vs Graph50</span>
+              </div>
+              <div class="booktabs-wrap">
+                <table class="booktabs">
+                  <thead>
+                    <tr>
+                      <th>数据集 / 出处</th>
+                      <th>实测规模与领域</th>
+                      <th>单题调用步数</th>
+                      <th>真 DAG（分支+汇合）</th>
+                      <th>重复调用同一工具</th>
+                      <th>参数绑定与执行验收</th>
+                      <th>最核心的短板</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="strong">TaskBench<br><span style="font-size:10.5px; color:var(--ink-muted);">NeurIPS 2024 D&amp;B</span></td>
+                      <td>17,331 题<br>HF / 多媒体 / 日常</td>
+                      <td class="mono-cell">1–8 步<br>84.9% ≤4 步</td>
+                      <td class="mono-cell">0.6%<br><span style="font-size:10.5px;">(≥6步复杂图仅78题)</span></td>
+                      <td class="mono-cell">0.30%<br><span style="font-size:10.5px;">(52/17,331)</span></td>
+                      <td>弱引用，无执行<br><span style="font-size:10.5px;">DailyLife 70.9% 零数据流</span></td>
+                      <td>极短、按工具名建边会成环（29 题）、57.8% 占位符、集合 F1 不分实例</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">DiG-Plan 评测集<br><span style="font-size:10.5px; color:var(--ink-muted);">IJCAI-ECAI 2026</span></td>
+                      <td>TaskBench-23 (334 题)<br>+ API-Bank (23 测题)</td>
+                      <td class="mono-cell">TB: 2–8 步 (80.5% ≤4)<br>AB: 2–4 步 (82.6% =2)</td>
+                      <td class="mono-cell">TB: 2.7% (9/334)<br>AB: 0% (纯线性链)</td>
+                      <td class="mono-cell">TB: 0.9% (3/334)<br>AB: 0% (被脚本删重)</td>
+                      <td>完全不评参数<br><span style="font-size:10.5px;">只评 ToolF1 / EdgeRec</span></td>
+                      <td>沿用短切片且彻底放弃参数预测；API-Bank 去重硬压成 2 步链；集合打分纵容重复</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">WorFBench<br><span style="font-size:10.5px; color:var(--ink-muted);">ICLR 2025</span></td>
+                      <td>2,146 题<br>9 个领域（含攻略）</td>
+                      <td class="mono-cell">1–24 步<br>87.4% ≤5 步</td>
+                      <td class="mono-cell">4.6% (98/2,146)<br><span style="font-size:10.5px;">85.9% 为纯线性链</span></td>
+                      <td>无结构化工具名</td>
+                      <td>自由文本节点，无参数<br><span style="font-size:10.5px;">句向量余弦 &gt;0.6 算对</span></td>
+                      <td>近九成是线性链；节点为自然语言句子不可执行；模糊匹配抓不住参数接错</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">ComplexTool-Plan<br><span style="font-size:10.5px; color:var(--ink-muted);">AAAI 2026</span></td>
+                      <td>3,000 训 + 1,000 测<br>ModelScope API</td>
+                      <td class="mono-cell">Easy 2–4 / Hard 4–9<br>上限仅 10 节点</td>
+                      <td class="mono-cell">Easy 2.6%<br>Hard 15.4%</td>
+                      <td class="mono-cell">0%<br><span style="font-size:10.5px;">固定序号无法复用</span></td>
+                      <td>0% 参数输出，无执行<br><span style="font-size:10.5px;">只输出 "1-&gt;4" 边串</span></td>
+                      <td>每题仅给 2–18 编号选项且只猜边；17.6%–22.4% 的边连向无参数接口</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">Seal-Tools<br><span style="font-size:10.5px; color:var(--ink-muted);">2024</span></td>
+                      <td>12,022 训 + 1,354 测<br>4,076 自建 API</td>
+                      <td class="mono-cell">1–6 步<br>域内测 99.0% ≤4 步</td>
+                      <td class="mono-cell">测试集 0%<br><span style="font-size:10.5px;">仅 4.1%–4.3% 有依赖</span></td>
+                      <td class="mono-cell">0.2%<br><span style="font-size:10.5px;">(域内 1/700)</span></td>
+                      <td>静态 JSON 匹配<br><span style="font-size:10.5px;">无执行回放环境</span></td>
+                      <td>九成半多工具题是零依赖的跨领域拼盘，缺乏统一场景与汇合结构</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">UltraTool<br><span style="font-size:10.5px; color:var(--ink-muted);">ACL 2024</span></td>
+                      <td>1,000 英 + 1,000 中<br>多领域综合场景</td>
+                      <td class="mono-cell">实际调用 1–11 步<br>87.7% ≤3 次调用</td>
+                      <td class="mono-cell">线性提纲为主<br><span style="font-size:10.5px;">仅 1.3% 显式引用</span></td>
+                      <td class="mono-cell">18.1%<br><span style="font-size:10.5px;">(181/1,000)</span></td>
+                      <td>常含模糊占位词<br><span style="font-size:10.5px;">规划靠 GPT-4 打分</span></td>
+                      <td>78.5% 计划步骤为无工具过场词，缺乏显式 DAG 与确定性执行验收</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">ComplexFuncBench<br><span style="font-size:10.5px; color:var(--ink-muted);">THUDM 2025</span></td>
+                      <td>1,000 题<br>单一差旅垂直领域</td>
+                      <td class="mono-cell">2–11 步<br>62.4% ≤5 步</td>
+                      <td class="mono-cell">无静态 DAG 标注<br><span style="font-size:10.5px;">多轮在线交互</span></td>
+                      <td class="mono-cell">70.1%<br><span style="font-size:10.5px;">(多轮重复查库)</span></td>
+                      <td>在线 API 返回抽取<br><span style="font-size:10.5px;">工具池均值仅 5.8 个</span></td>
+                      <td>局限于 Booking 差旅，工具池极小，测在线抽取而非执行前全局图规划</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="strong" style="color:var(--accent-vermilion);">Graph50（我们）<br><span style="font-size:10.5px; color:var(--ink-secondary);">ACL 2027</span></td>
+                      <td class="strong">4,343 题 · 6 领域<br>159 工具（单域 30–73）</td>
+                      <td class="mono-cell strong" style="color:var(--accent-vermilion);">6–50 步（中位 18）<br>560 题超 30 步</td>
+                      <td class="mono-cell strong" style="color:var(--accent-vermilion);">97.7% 分支+汇合<br>100% 含汇合（均 6.96）</td>
+                      <td class="mono-cell strong" style="color:var(--accent-vermilion);">86.7%（3,767 题）<br>31–50 步 100% 重复</td>
+                      <td class="strong">100% 有序类型实边<br>离线回放 + 真实算/查</td>
+                      <td class="strong">长程高密度真 DAG + 实例级高频复用 + 双口径防刷分 + 语义簇隔离防泄漏</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 交互式逐库拆解与正反例对照舞台 -->
+            <div>
+              <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="七个相似数据集逐库拆解切换"></div>
+              <div class="bench-stage" id="benchStage" role="tabpanel"></div>
+            </div>
+
+            <!-- 四条本质创新收口 -->
+            <div class="innov-pillars" aria-label="Graph50 四大核心创新">
+              <article class="pillar-card">
+                <span class="pillar-num">创新 01 · 拓扑长度与密度</span>
+                <h4 class="pillar-title">从“短链假图”跨入 50 步高密度真 DAG</h4>
+                <p class="pillar-desc">
+                  不再停留在 2–5 步线性链或零数据流的伪连边。Graph50 把规划跨度推到 6–50 步（中位数 18 步、平均 22.8 条实边），且 100% 严格无环、100% 含多路汇合、97.7% 同时有分支复用与汇合，真正逼出全局规划与局部单向生成的差距。
+                </p>
+                <span class="pillar-stat">平均 6.96 汇合点 · 3.57 复用点 · 0% 成环</span>
+              </article>
+
+              <article class="pillar-card">
+                <span class="pillar-num">创新 02 · 实例级重复与参数歧义</span>
+                <h4 class="pillar-title">打破“按工具名去重”，直面同类型参数绑定</h4>
+                <p class="pillar-desc">
+                  真实工作流常反复调用同一工具处理不同对象。Graph50 有 86.7% 的题目含重复调用（超 30 步 100%），全程以实例编号 <code>$1…$50</code> 精确绑定有序参数，大量中间产物类型相同但语义不同，彻底告别“只选工具名、不接参数”的简化设定。
+                </p>
+                <span class="pillar-stat">86.7% 含重复调用 · 单题最多复用 18 次同类工具</span>
+              </article>
+
+              <article class="pillar-card">
+                <span class="pillar-num">创新 03 · 场景真实与零水步</span>
+                <h4 class="pillar-title">去掉凑步水词与拼盘，每条边都有真实数据流</h4>
+                <p class="pillar-desc">
+                  摒弃 <code>example.jpg</code> 占位符、跨领域随机拼盘和“无需工具”的空泛提纲。通过五类结构改造加独立审稿视角（自然/忠实/实用全 ≥4/5）与返修闭环，让全部 6 个领域（含原本 70.9% 假连边的日常服务）做到 100% 原始输入被使用、无死分支。
+                </p>
+                <span class="pillar-stat">日常域 814/814 真数据流 · 98.1% 无 example 占位</span>
+              </article>
+
+              <article class="pillar-card">
+                <span class="pillar-num">创新 04 · 客观验收与防泄漏</span>
+                <h4 class="pillar-title">确定性离线回放 + 双口径防刷分 + 语义簇隔离</h4>
+                <p class="pillar-desc">
+                  不依赖 0.6 余弦阈值或主观 LLM 打分：数值与档案题做真实精确计算（加 3 组换数重算）和 MoMA 真库查询，其余领域做符号来源与回执追踪；评测并行报告官方集合 F1 与实例级有序 F1，切分按语义簇严格隔离。
+                </p>
+                <span class="pillar-stat">4,343/4,343 离线回放 100% 通过 · 12,751 语义簇隔离</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- 4.3 怎么构造与把关质量 -->
+          <div id="ds-method" class="subsection">
+            <div class="sub-head">
+              <div class="section-title-group">
+                <span class="section-num">4.3</span>
                 <h3 class="sub-title">数据集是怎么造出来的，怎么保证质量？</h3>
                 <span class="section-subtitle">在独享开发机 D1 上 200 并发运行，由模型生成、程序回放、独立复审与返修四重把关</span>
               </div>
@@ -2111,11 +2514,11 @@ sitemap: false
             </div>
           </div>
 
-          <!-- 4.3 题量分布与划分计划 -->
+          <!-- 4.4 题量分布与划分计划 -->
           <div id="ds-dist" class="subsection">
             <div class="sub-head">
               <div class="section-title-group">
-                <span class="section-num">4.3</span>
+                <span class="section-num">4.4</span>
                 <h3 class="sub-title">题量分布与训练/测试划分计划</h3>
                 <span class="section-subtitle">当前全部 4,343 道题已完成验收，计划在 12 月 23 日前按语义分组正式切分</span>
               </div>
@@ -2186,11 +2589,11 @@ sitemap: false
             </div>
           </div>
 
-          <!-- 4.4 六个领域的真实示例 -->
+          <!-- 4.5 六个领域的真实示例 -->
           <div id="ds-cases" class="subsection">
             <div class="sub-head">
               <div class="section-title-group">
-                <span class="section-num">4.4</span>
+                <span class="section-num">4.5</span>
                 <h3 class="sub-title">六个领域的真实题目示例（原题长什么样 → 改造成什么样）</h3>
                 <span class="section-subtitle">点击下方标签切换领域，覆盖全部 5 种造题方式，从 8 步一直到满格 50 步</span>
               </div>
@@ -2440,6 +2843,10 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
               <div class="frame-body">
                 <div class="log-stream">
                   <div class="log-entry latest">
+                    <span class="log-date">2026-12-20 · 实测核查 7 个相似数据集，补齐 §4.2 缺陷拆解与 Graph50 创新正反例对照</span>
+                    <div class="slot-bar sm" style="width: 86%"></div>
+                  </div>
+                  <div class="log-entry">
                     <span class="log-date">2026-12-20 · 看板迁至个人主页 /acl2027/，导入论文初稿模板</span>
                     <div class="slot-bar sm" style="width: 80%"></div>
                   </div>
@@ -2845,7 +3252,430 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       });
 
       /* ----------------------------------------------------------------------
-         4. §04.3 数据分布柱状图
+         4. §04.2 七个相似数据集逐库拆解与 Graph50 创新对照
+         ---------------------------------------------------------------------- */
+      const BENCH_COMPARISONS = [
+        {
+          id: "taskbench",
+          shortName: "TaskBench",
+          venue: "NeurIPS 2024",
+          tabFlaw: "84.9% ≤4步 · 29题成环",
+          fullName: "TaskBench（Microsoft / HuggingGPT 团队）",
+          meta: "NeurIPS 2024 Datasets & Benchmarks · 全库 17,331 题（HuggingFace 7,458 / 多媒体 5,555 / 日常服务 4,318）",
+          summary: "最早把多工具规划明确建模为“工具节点 + 依赖边 + 参数”的代表基准，也是我们最直接的上游起点。逐条拆开它的原始数据后，能看到它在长度、图结构和标注一致性上的明显局限。",
+          pills: [
+            { text: "84.9% ≤4 步（最长 8 步）", hi: true },
+            { text: "重复调用仅 0.30% (52 题)", hi: true },
+            { text: "日常域 70.9% 无数据流边", hi: false },
+            { text: "29 题 tool_links 含环", hi: false }
+          ],
+          flaws: [
+            "<strong>题太短、复杂分支图极稀缺：</strong>全库按实际标注的 <code>tool_nodes</code> 统计，84.9%（14,715 题）不超过 4 步，最长只有 8 步；HF 与多媒体 13,013 题里，同时满足“≥6 步 + 多路汇合 + 中间复用”的仅 <strong>78 题（0.6%）</strong>，还有 651 题连 <code>sampled_nodes</code> 和 <code>tool_nodes</code> 的节点数都对不上。",
+            "<strong>按工具名建边导致无法重复调用，甚至生成图环：</strong>全库只有 52 题（0.30%）重复调用同一工具。由于边用工具名（而非调用编号）表示，一旦工具重复，依赖图立刻冲突——全库查出 <strong>29 题含环（含 8 条自环）</strong>。",
+            "<strong>大量假连边、占位符和编号错乱，评测靠集合去重：</strong>日常服务域 70.9%（3,062/4,318）标了依赖边却没有任何 <code>&lt;node-k&gt;</code> 数据传递；全库 57.8% 充斥 <code>example.jpg / 123-456-7890</code> 占位符；<code>&lt;node-0&gt;</code>（5,882 题）与 <code>&lt;node-1&gt;</code>（1,639 题）混用；官方 <code>evaluate.py</code> 用 <code>set()</code> 去重打分，完全不验执行。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 1 · HF id=29320641（6 步 DAG）",
+              title: "按工具名建边直接成环，还出现“引用未来节点”",
+              quote: "用户要求：先识别 example.jpg 里的物体，再据此生成新图，把新图转文字后做摘要、译成法语，再比对译文和原文摘要的相似度。",
+              code: 'tool_nodes: [0] Image-to-Text("example.jpg")  [1] Object Detection("example.jpg")\n            [2] Sentence Similarity("<node-3>", "<node-5>")  [3] Summarization("<node-0>")\n            [4] Text-to-Image("<node-1>")  [5] Translation("<node-3>", "French")\ntool_links: Image-to-Text -> Summarization  |  Text-to-Image -> Image-to-Text（与前边形成闭环）',
+              verdict: "<strong>缺陷拆解：</strong>本意要对“新生成的图”做图生文，但 <code>Image-to-Text</code> 错输了原图，且和 <code>Text-to-Image</code> 绕出逻辑矛盾；<code>node-2</code> 甚至提前引用了排在后面的 <code>&lt;node-3&gt;</code> 和 <code>&lt;node-5&gt;</code>。再比如 <code>id=15499131</code> 两次调用 <code>Image Editing</code>，边表只能写成自环 <code>Image Editing -> Image Editing</code>。"
+            },
+            {
+              badge: "原库反例 2 · DailyLife id=16988029（4 步链）",
+              title: "毫无数据流的生活杂事被硬连成“依赖链”",
+              quote: "用户要求：借阅《了不起的盖茨比》、参加读书会，顺便提醒交电费，最后发条 Facebook 动态。",
+              code: 'tool_links: borrow_book_online("The Great Gatsby") -> attend_meeting_online("Book Discussion")\n         -> daily_bill_payment("electricity") -> share_by_social_network("Facebook")',
+              verdict: "<strong>缺陷拆解：</strong>4 个工具的参数全部是写死的字面值，没有任何 <code>&lt;node-k&gt;</code> 传递——“交电费”怎么会依赖“参加读书会”的输出？HF 里的 <code>id=16157027</code> 也标了 <code>Summarization -> Image Editing</code>，可改图参数写的却是 <code>[\"sky blue\", \"clouds\", \"example.jpg\"]</code>，根本没用摘要。"
+            }
+          ],
+          innovations: [
+            "<strong>步数拉到 6–50 步，全库 100% 严格无环真 DAG：</strong>中位数 18 步、平均 22.8 条真实数据流边，100% 含多路汇合（均值 6.96 个），97.7% 同时具备分支复用与多路汇合，且全部通过程序前向拓扑核验，0% 成环、0% 死分支。",
+            "<strong>用实例编号 <code>$1…$50</code> 解耦“工具类型”和“调用实例”：</strong>全库 86.7%（3,767 题）包含同一工具多次调用（31–50 步达 100%），边和参数直接指向具体调用序号，彻底消除按工具名建边引起的自环和歧义。",
+            "<strong>日常服务也做到 100% 真实数据流 + 离线回放 + 双口径打分：</strong>去掉 <code>example.*</code> 占位套路（98.1% 为具体现实素材），全部 814 道日常题均由真实文档与模拟回执驱动；评测并行给出官方集合 F1 与区分调用实例/参数顺序的精确 F1，加离线回放验收。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-vis-00473（9 步）& F50-dai-01255（24 步）",
+            title: "同工具多次调用零歧义，日常服务每条边都传真实内容或回执",
+            quote: "在图像题 F50-vis-00473 中，同一工具 edit_image 被调用两次，分别完成底图改地形与夜景调色；在日常题 F50-dai-01255 中，我们直接把 TaskBench 零数据流原题 30106342 改造成 24 步完整活动筹备流。",
+            code: '【F50-vis-00473 关键实例流】\nS1 = edit_image(原山谷图, "河流改密林")   // 共用底图\nS6 = edit_image($1, $5)                  // 用 $1 + 剧本调色说明做夜景，绝不自环\nS7 = transfer_style($1, 水粉参考图)       // 并行复用 $1 做日景\nS8 = panorama($7, $6)                    // 严卡“左日右夜”参数顺序\n\n【F50-dai-01255 日常数据流】\nS8(电影概览) 同时流入 S10(合写主持词) 与 S16(单独发预告)；\nS6(打印回执)+S18(试播)+S19(通话) -> S21(就绪记录) -> S22(发邮件拿回执) -> S23($22, $17) 归档',
+            verdict: "<strong>创新体现：</strong>同样调用两次 <code>edit_image</code>，<code>$1</code> 与 <code>$6</code> 彻底分开、顺序错即判错；日常题里每条边都承载真实文本或回执凭证，彻底消灭“读书会 → 交电费”式假连边。"
+          },
+          takeaway: "相比 TaskBench，Graph50 不是简单把题目拼长，而是从数据结构上把“按工具名建图（易成环、难复用、多假边）”升级为“实例级有序参数 DAG（6–50 步、86.7% 重复调用、100% 真实数据流与离线可回放）”。"
+        },
+        {
+          id: "digplan",
+          shortName: "DiG-Plan",
+          venue: "IJCAI 2026",
+          tabFlaw: "不评参数 · AB 0% DAG",
+          fullName: "DiG-Plan 评测集（TaskBench-23 切片 + API-Bank 转换集）",
+          meta: "IJCAI-ECAI 2026（arXiv:2606.05728）· 扩散+自回归混合规划代表工作 · 主测 334 题 TaskBench-23 + 23 题 API-Bank",
+          summary: "DiG-Plan 是目前与我们“用扩散模型做工具图规划”路线最接近的同期顶会工作。直接核查其开源仓库（puddingyeah/DiG-Plan）的数据切片、转换脚本与候选池工件后，能清晰看到它的评测边界和四个硬伤。",
+          pills: [
+            { text: "完全不评参数类型与参数值", hi: true },
+            { text: "API-Bank 删重压成 0% DAG", hi: true },
+            { text: "TB-23 80.5% ≤4 步 / 仅 1 题 8 步", hi: false },
+            { text: "92 条重复预测仍拿 1.0 精度", hi: false }
+          ],
+          flaws: [
+            "<strong>主评测集仍是极短 TaskBench 切片，复杂图寥寥无几：</strong>其公开的 <code>taskbench_dream_k5_test334</code>（167 链 + 167 DAG）全部切自 TaskBench-HF，<strong>80.5%（269/334）≤ 4 步</strong>，全集仅 <strong>1 题</strong>达到 8 步，含重复调用的只有 <strong>3 题</strong>，同时有分支和汇合的仅 <strong>9 题（2.7%）</strong>，且 81.1%（271 题）带 <code>example.*</code> 占位符。",
+            "<strong>彻底放弃参数预测，且集合打分纵容重复幻觉：</strong>DiG-Plan 只评 <code>ToolF1</code> 和 <code>EdgeRec</code>，<strong>完全不评参数类型、参数值和参数顺序</strong>。其评测代码 <code>collect_candidate_data_v2.py</code> 直接用 <code>set(pred_tools)</code> 去重——在官方释放的 1,670 条测试候选中，有 <strong>92 条包含重复幻觉工具却依然拿到 1.0 的 tool_precision</strong>。",
+            "<strong>把 API-Bank 去重硬压成 2 步线性链，彻底丢掉 DAG 与重复调用：</strong>查看 <code>build_apibank_taskbench_format.py</code> 源码可见，它用 <code>_first_occurrence_sequence</code> 直接删掉重复工具，再按出现先后拼成线性链（<code>ttype</code> 只有 <code>single</code> 和 <code>chain</code>，<strong>0% DAG</strong>）。主测集 <code>apibank_l1desc_chain_seed42_test</code> 仅 <strong>23 题</strong>，其中 <strong>19 题（82.6%）只有 2 步</strong>，最长仅 4 步。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 1 · DiG-Plan 候选池 sample_id=32434410",
+              title: "模型预测出重复工具与重复边，集合打分照样给 1.0 精度",
+              quote: "在 DiG-Plan 官方公布的 artifacts/candidate_pools/taskbench_dream_k5_test334.json 中，首条样本 k=1 候选的真实记录如下：",
+              code: 'pred_tools: ["Image-to-Text", "Summarization", "Sentence Similarity", "Sentence Similarity"]\npred_edges: [["Image-to-Text","Summarization"], ["Summarization","Sentence Similarity"], ["Summarization","Sentence Similarity"]]\n评测得分:   tool_precision = 1.0  |  tool_recall = 0.75  |  tool_f1 = 0.857',
+              verdict: "<strong>缺陷拆解：</strong>标准答案需要 <code>Conversational</code>，模型漏掉了它并重复吐了两次 <code>Sentence Similarity</code> 和两条完全一样的边，却因 <code>set()</code> 去重拿到 1.0 精度。同批测试集里的 DAG <code>id=10047072</code> 还继承了原库断边——<code>links</code> 标 <code>Token Classification -> QA</code>，实际参数却指孤立节点 <code>VQA</code>。"
+            },
+            {
+              badge: "原库反例 2 · API-Bank 转换脚本 + Calculator-level-1-3",
+              title: "多轮重复调用被直接删重，测试集超八成只剩“登录 → 调一次”两步链",
+              quote: "build_apibank_taskbench_format.py 明确注释：'We build a simple chain edge list from first-occurrence order of APIs.'",
+              code: '原始对话 Calculator-level-1-3:   ["Calculator", "Calculator"] -> 删重后变成 ["Calculator"]（单步）\n测试样本 AddReminder-level-1-1:  ["GetUserToken", "AddReminder"]（2 步线性链，无分支、无参数）',
+              verdict: "<strong>缺陷拆解：</strong>把对话 API 硬转成去重顺序链后，既没有并行分支，也没有多路汇合，更不考参数来源绑定，难以验证扩散模型在真正复杂图结构上的优势。"
+            }
+          ],
+          innovations: [
+            "<strong>把评测任务从“短集选工具”升级到“50 步端到端联合规划（工具+边+有序参数）”：</strong>单领域 30–73 工具（全库 159 工具），步数拉到 6–50 步，要求在同一次规划里同时确定每次调用的工具、上下游边和每个参数槽位的精确来源。",
+            "<strong>保留高频重复调用并用“逐实例 F1 + 离线回放”彻底堵死去重刷分：</strong>31–50 步 100% 含重复调用，同一个工具反复出现十几次时，漏掉或错接任意一个实例都会在逐实例 F1 和离线回放里直接暴露。",
+            "<strong>全量真 DAG 且覆盖 6 个异构领域：</strong>相比 DiG-Plan 的 23 题纯链 API-Bank 和 9 题分支汇合 TaskBench-23，Graph50 在 6 个领域提供 4,241 道同时含分支复用与多路汇合的真 DAG。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-arc-00141（50 步 · 仅 9 种工具 · MoMA 真实查询）",
+            title: "9 种工具反复调用 50 次，只靠“猜工具集合”毫无意义",
+            quote: "为建筑专著的第一部分（档案 A–E）和第二部分（档案 F–J）分别找出最早去世的建筑师，以确定最早进入公版领域的时间及两者间隔年数。",
+            code: '调用频次: resolve_clue ×10  |  indexed_relation ×10  |  extract_year ×10\n          minimum ×8        |  earlier_label ×8      |  其余 4 种汇总工具 ×4\n结构密度: 50 步 · 19 个多路汇合节点 · 26 处中间结果复用\n离线真查: ["First-clearing estates: Erich Mendelsohn — Basil Spence", 23]',
+            verdict: "<strong>创新体现：</strong>如果按 DiG-Plan 的集合 <code>ToolF1</code> 打分，只要蒙出这 9 个工具名就接近满分；但在 Graph50 里，50 次调用必须把 10 位建筑师的姓名和年份成对沿淘汰树一路传到底，错接任意一条边就会让最终查出的建筑师或年差出错。"
+          },
+          takeaway: "DiG-Plan 的评测停留在“23 工具、≤4 步为主、只比工具集合不比参数”的浅水区；Graph50 首次把扩散工具图规划推向 6–50 步、高频重复实例与有序参数绑定的真实深水区。"
+        },
+        {
+          id: "worfbench",
+          shortName: "WorFBench",
+          venue: "ICLR 2025",
+          tabFlaw: "85.9% 纯线性链 · 模糊匹配",
+          fullName: "WorFBench（浙大 NLP · Agentic Workflow Generation）",
+          meta: "ICLR 2025 · 官方 gold_traj 共 2,146 题，汇总 ALFWorld / InterCodeSQL / Lumos / OS / Seal-Tools / ToolAlpaca / ToolBench / WebShop / WikiHow 等 9 个来源",
+          summary: "目前最具代表性的“图结构工作流生成”基准，最早系统指出大模型在图规划上比线性规划弱约 15%。但逐一解析其官方全部 2,146 道标准图后，会发现它与可执行工具图规划存在三层本质落差。",
+          pills: [
+            { text: "85.9% 是无分支纯线性链", hi: true },
+            { text: "真分支+汇合仅 4.6% (98 题)", hi: true },
+            { text: "87.4% ≤5 节点", hi: false },
+            { text: "句向量余弦 >0.6 模糊判对", hi: false }
+          ],
+          flaws: [
+            "<strong>名义上是 DAG 基准，实际近九成是单线串行链：</strong>解析官方 9 个子集全部 2,146 道图发现，<strong>87.4%（1,876 题）≤ 5 个节点</strong>，高达 <strong>85.9%（1,843 题）没有任何分支或汇合</strong>（其中 ALFWorld 312/312、WebShop 133/133、OS 20/20 是 100% 纯链）；同时含分支与汇合的真 DAG 仅 <strong>98 题（4.6%）</strong>，且超过一半（50 题）是非 API 的 WikiHow 日常生活攻略。",
+            "<strong>节点是自由自然语言句子，没有工具签名、类型约束与参数传递：</strong>每个节点都是一段自由发挥的英文描述，边只写 <code>(1,2)</code> 编号，不绑定可执行工具名称，也没有输入输出参数槽位，且部分子集直接沿用了上游的生硬拼接任务。",
+            "<strong>评测依赖句向量相似度阈值，难以识别“参数接错”的致命错误：</strong>官方 <code>graph_evaluator.py</code> 用 <code>SentenceTransformer</code> 计算预测节点与参考节点的余弦相似度，<strong>只要大于 0.6 就判节点匹配成功</strong>，对同类型不同来源的参数错绑极不敏感。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 1 · WorFBench toolbench_1（2 步纯链）",
+              title: "自由文本节点 + 线性边，没有 API 签名也没有参数传递",
+              quote: "Task: Check if the domain 'example.com' is available for creating branded short links. If available, create a new short link...",
+              code: 'Node:\n  1: Check the availability of the domain \'example.com\' for creating branded short links...\n  2: Attempt to create a new short link with the domain \'example.com\' to check its availability...\nEdge: (START,1) (1,2) (2,END)',
+              verdict: "<strong>缺陷拆解：</strong>整道题只有 2 个自然语言句子节点和一条直线边，既没有绑定结构化工具参数，也不存在上游结果向多个下游分支的复用，无法做确定性程序执行。"
+            },
+            {
+              badge: "原库反例 2 · WorFBench seal_tools_1（3 步硬串）",
+              title: "三件毫不相干的操作被强行标成串行依赖边",
+              quote: "来自 Seal-Tools 的安全任务子集：先移动鼠标到 (41, 35)，再扫描 IP，再加密社保号。",
+              code: 'Node: 1: Move mouse cursor to X=41, Y=35  |  2: Scan IP 192.168.95.226  |  3: Encrypt SSN with key qwerty123\nEdge: (START,1) (1,2) (2,3) (3,END)',
+              verdict: "<strong>缺陷拆解：</strong>移动鼠标、扫描 IP、AES 加密三步完全没有数据依赖，只因文字里写了 First / Next / Finally 就被标成串行边 <code>(1,2)(2,3)</code>。"
+            }
+          ],
+          innovations: [
+            "<strong>真 DAG 密度提升超过 20 倍：</strong>Graph50 有 <strong>97.7%（4,241/4,343）</strong> 的题目同时包含分支复用（出度 ≥2）与多路汇合（入度 ≥2），对比 WorFBench 的 4.6%，并且全部是结构化工具调用而非生活攻略。",
+            "<strong>严格的工具类型签名与有序参数槽位：</strong>每个节点都对应目录里的真实工具名、明确输入输出类型和精确的 <code>$k</code> 参数引用，完全可以交给求解器检查可行性并交由程序执行。",
+            "<strong>用确定性离线回放替代 0.6 余弦模糊匹配：</strong>不靠语义相似度“差不多就算对”，参数来源接错一步、顺序颠倒一位，程序回放立即判错。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-doc-00028（8 步 · 文档与语音双渠道）",
+            title: "同为文本类型，错把“全文”和“摘要”接反立刻判错",
+            quote: "把一份州级气候报告做成纸质手册（摘要 + 基于全文的居民问答）和电话热线录音（降噪问候 + 摘要语音朗读）。",
+            code: 'S1 = fetch_text(气候报告网址)         // 完整报告文本（同时流向 S2 和 S3）\nS2 = digest($1)                      // 简明摘要文本（同时流向 S4 和 S5）\nS3 = passage_answer($1, 居民问题)     // 必须查全文 $1，接 $2 会丢细节\nS5 = synthesize_voice($2)            // 必须读摘要 $2，接 $1 会冗长超标\nS8 = audio_text(join_recordings(denoise(问候), $5), append_text($2, $3))',
+            verdict: "<strong>创新体现：</strong>如果换成 WorFBench 的自由文本 + 0.6 余弦相似度，“基于报告回答问题”和“基于摘要回答问题”相似度极高，很容易混过关；但在 Graph50 的符号回放里，<code>$1</code> 与 <code>$2</code> 指向不同表达式，接错直接零容忍。"
+          },
+          takeaway: "WorFBench 偏重高层自然语言大纲且 85.9% 是线性链；Graph50 聚焦可执行的底层工具图，把真 DAG 比例做到 97.7%，并用确定性参数绑定与回放取代模糊句向量打分。"
+        },
+        {
+          id: "complextoolplan",
+          shortName: "ComplexTool-Plan",
+          venue: "AAAI 2026",
+          tabFlaw: "0% 参数 · 无参接口连边",
+          fullName: "ComplexTool-Plan / Beyond-ReAct（AAAI 2026）",
+          meta: "AAAI 2026（weixiaolong94-hub/Beyond-React）· 3,000 训练 + 500 Easy + 500 Hard · 主打“超越 ReAct 的全局 DAG 规划”",
+          summary: "2025 底至 2026 初最新的全局工具 DAG 规划基准，与我们“先做全局工具图规划而非逐轮 ReAct”的研究思路高度同向。但实测其全部训练与测试数据后，能发现它在参数建模、重复调用和边真实性上的根本缺口。",
+          pills: [
+            { text: "输出只有边串，0% 参数绑定", hi: true },
+            { text: "17.6%–22.4% 边连向无参工具", hi: true },
+            { text: "固定编号，0% 重复调用", hi: false },
+            { text: "Hard 集最长仅 9 节点", hi: false }
+          ],
+          flaws: [
+            "<strong>只输出编号边串，彻底抽空参数规划与重复调用：</strong>全部 4,000 道训练与评测题的输出都只有单一字段 <code>{\"DAG\": \"1->4, 1->8, ...\"}</code>——<strong>0% 参数值、0% 参数来源</strong>。且每题预先把 2–18 个候选工具编成唯一数字序号，<strong>结构上根本无法表达同一工具被调用两次</strong>。",
+            "<strong>规模偏短，且大量依赖边连向 <code>properties={}</code> 的无参数接口：</strong>Easy 集最长 4 节点（74.6% 纯链），Hard 集最长 9 节点（仅 15.4% 同时含分支汇合）。核查每道题的 <code>inputSchema</code> 发现：<strong>Easy 集 22.4%（180/804）、Hard 集 17.6%（428/2,428）的边直接指向无任何输入参数的只读接口</strong>（Easy 有 17.0%、Hard 有 6.2% 整张图 100% 是无参边）。",
+            "<strong>评测只做字符串集合 F1，不校验可执行性：</strong><code>evaluate/accuracy.py</code> 只把 <code>\"u->v\"</code> 放进 Python 集合算 Node/Edge F1，既不检验类型匹配，也不跑执行回放。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 · evaluate_hard.json 第 0 题（6 节点 6 边）",
+              title: "全部 6 个工具均无任何输入参数，却画出了“复杂汇合 DAG”",
+              quote: "用户想了解体育博彩网站的导航项、促销横幅、今日焦点赛、全部赛事、特别比赛和税费规则。",
+              code: '标准输出: {"DAG": "1->4, 1->8, 4->6, 8->6, 2->6, 6->7"}\n核查全部 6 个工具的 inputSchema:\n  1 getbreadcrumbnavitem      -> required=[], properties={}\n  2 get_banners_new           -> required=[], properties={}\n  4 gettspmatches             -> required=[], properties={}\n  8 getallgames               -> required=[], properties={}\n  6 getspecialcompetitionview -> required=[], properties={}\n  7 gettaxrulesv2             -> required=[], properties={}',
+              verdict: "<strong>缺陷拆解：</strong>6 个工具全是不接受任何参数的无参 GET 接口，“查促销横幅(2)”和“查全部游戏(8)”不可能给“查特别比赛(6)”传出任何字段，<code>2->6, 8->6, 6->7</code> 本质上是主观想象的浏览顺序，而非真实数据依赖。"
+            }
+          ],
+          innovations: [
+            "<strong>每条边都由真实类型匹配的参数槽位驱动，0% 无参假边：</strong>在 Graph50 中，所有依赖边都是从 <code>$k</code> 参数引用直接诱导出来的——下游工具确实需要上游产出的特定类型对象，否则校验引擎直接拒绝入库。",
+            "<strong>工具检索空间更大、图更长、支持高频重复调用：</strong>单领域候选工具 30–73 个（而非每题只塞 2–10 个现成编号），单题长至 50 步，同一工具可被反复实例化并接入不同上游分支。",
+            "<strong>完整覆盖“工具选择 + 拓扑边 + 有序参数值 + 执行验证”全链条：</strong>不只考画拓扑草图，而是考能真正跑出正确结果的完整可执行工具图。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-av-00784（满格 50 步 · 73 候选工具中选 17 种）",
+            title: "50 步、15 处汇合、超 70 条实打实的音视频与文本数据流边",
+            quote: "制作海上风电冬季维护的双语安全简报包（1 条完整配音字幕视频 + 1 份配套书面参考手册），需整合 2 份公告、4 段带噪技师语音和 1 段讲解视频。",
+            code: '核心重复实例: append_text ×12 | digest ×5 | passage_answer ×5 | denoise ×4 | transcribe_audio ×4\n真实数据传递: 4 段录音各自 denoise -> transcribe -> digest -> passage_answer；\n              英文主音轨与法文补充音轨分别合成拼接后注入无声动画，再烧录字幕、叠加片头，\n              最终用 film_text($45, $49) 将成片与汇总后的书面参考单打包交付。',
+            verdict: "<strong>创新体现：</strong>50 步里没有任何一条靠脑补画出来的“顺序边”——每条边都对应视频帧、音轨或文本的真实上下游传递，少了任意一步都会在程序回放中直接报错。"
+          },
+          takeaway: "ComplexTool-Plan 只在小工具池（≤10 步）上预测无参数的纯编号拓扑，且约两成边连向无参接口；Graph50 把任务做实为 50 步全参数、可重复调用、100% 真实数据流驱动的可执行图。"
+        },
+        {
+          id: "sealtools",
+          shortName: "Seal-Tools",
+          venue: "2024",
+          tabFlaw: "95.7% 零依赖 · 跨界拼盘",
+          fullName: "Seal-Tools（多工具与嵌套调用基准）",
+          meta: "2024 · 12,022 训练 + 700 开发 + 700 域内测 + 654 域外测 · 4,076 个自建 API",
+          summary: "常被引用作“多工具嵌套调用（Nested Tool Calling）”的基准，还被 WorFBench 直接纳入子集。实际扫描全部 14,076 条数据后，会发现它真正的嵌套依赖非常稀少，绝大多数多工具题其实是互不相关的跨领域拼盘。",
+          pills: [
+            { text: "仅 4.1%–4.3% 含嵌套依赖", hi: true },
+            { text: "测试集多路汇合 = 0 题", hi: true },
+            { text: "域内测 99.0% ≤4 步（最长 6 步）", hi: false },
+            { text: "无真实执行回放环境", hi: false }
+          ],
+          flaws: [
+            "<strong>超九成五的“多工具题”零依赖，测试集多路汇合为 0：</strong>全库最多 6 次调用（域内测试集 <strong>99.0% ≤ 4 步</strong>）。存在哪怕 1 条 <code>API_call_i</code> 数据依赖的样本，在训练集、域内测、域外测中分别只占 <strong>4.2%（501/12,022）、4.3%（30/700）和 4.1%（27/654）</strong>；两套测试集里<strong>多路输入汇合均为 0 题</strong>，重复调用同一工具几乎绝迹（1/700 与 2/654）。",
+            "<strong>强行拼接无关领域的指令，缺乏统一现实语境：</strong>为了凑 3–6 次调用，系统随机抽取不同领域的 API 拼成一段列表式请求，各步骤之间没有共同目标，模型只需逐条翻译成独立 JSON。",
+            "<strong>仅做静态参数字面匹配，没有程序执行验收：</strong>API 都是大模型自拟的虚构定义，缺少执行器核验逻辑自洽性。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 1 · test_in_domain-difficult-287（3 步 · 0 条依赖边）",
+              title: "房价数据集 + 基因编辑大肠杆菌 + 纽约房产分析，三界硬拼",
+              quote: "Please split the housing_data dataset into training and testing sets... Next, optimize the metabolic pathway for insulin production in E. coli using CRISPR-Cas9... Finally, analyze real estate data in New York...",
+              code: '1. splitDataset(dataset="housing_data", target_variable="price", test_size=0.3)\n2. optimizeMetabolicPathway(organism="E. coli", product="insulin", tool="CRISPR-Cas9")\n3. analyzeRealEstateData(location="New York", property_type="apartments", ...)\n依赖边数: 0 条（三条独立请求拼在一段话里）',
+              verdict: "<strong>缺陷拆解：</strong>虽然挂着 <code>difficult</code> 标签，实际上就是三道互不相干的单步题按顺序粘贴在一起，根本不需要跨步骤推理或全局规划。"
+            },
+            {
+              badge: "原库反例 2 · test_in_domain-difficult-237（少数嵌套样本）",
+              title: "即便有引用关系，语义也常出现“在 IT 项目里安排打扫房间”",
+              quote: "在 HR 部门创建名为 Project Nexus 的 IT 项目，然后往这个项目里加一个叫 'Clean the house' 的任务分配给 Emily，再移除一名成员。",
+              code: 'createITProject("Project Nexus", "HR") -> API_call_0\naddTask(project_id="API_call_0", task_name="Clean the house", assigned_to="Emily")',
+              verdict: "<strong>缺陷拆解：</strong>缺乏独立的场景自然度与实用性复审，导致少量嵌套样本也带有明显的合成违和感。"
+            }
+          ],
+          innovations: [
+            "<strong>把独立种子真正“焊”进同一个连贯场景，100% 有真实汇合：</strong>我们的五类改造方式（<code>expand / cross / merge / prefix / recursive</code>）要求多条支路必须在共用底图、交叉参考或末端汇合处真正交织，测试集多路汇合率达 <strong>100%</strong>。",
+            "<strong>独立审稿打分 + 返修闭环，专门拦截生硬拼盘：</strong>每道草稿都要过独立审稿视角（自然度、忠实度、实用性全部 ≥4/5 分），初审凡是被指出“像在罗列工具”或“牵强凑步数”的草稿一律打回返修（共拦下并返修 3,780 稿，救回 642 题）。",
+            "<strong>引入真实精确计算与换数扰动校验：</strong>在数值分析领域，不光检查结构合理，还会直接算出精确分数并替换 3 组数字重跑验证。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-ana-00340（17 步 · 多路汇合 · 真实算术验证）",
+            title: "两道原本独立的数学题，在“短板瓶颈定价”处自然汇合",
+            quote: "把 GSM8K 的“冰茶柠檬水调配”和“摘草莓”两道独立应用题，融合成社区草莓冰茶义卖的保本定价决策。",
+            code: '饮料支路 (S1–S10): 算 4 桶 40 加仑原料总成本 = $470，液体最多倒出 320 份\n草莓支路 (S11–S15): 算 8 人摘 2,400 颗草莓，每杯配 9 颗向下取整仅够 266 份\n汇合定价 (S16–S17): S16 = min($10, $15) = 266 份 -> S17 = divide($9, $16) = 235/133 美元\n防蒙验证: 自动换 3 组不同配比与人数重算，全部精确匹配才通过',
+            verdict: "<strong>创新体现：</strong>如果像 Seal-Tools 那样互不相干，两边各算各的就结束了；在 Graph50 里，漏掉草莓支路直接拿 470 ÷ 320 定价就会亏本，两条支路在业务逻辑和数值计算上缺一不可。"
+          },
+          takeaway: "Seal-Tools 里 95% 以上的多工具题是零依赖的跨界拼盘；Graph50 通过结构化图变换与独立自然度审稿返修，确保每道多源题目都围绕统一目标形成高密度真实汇合。"
+        },
+        {
+          id: "ultratool",
+          shortName: "UltraTool",
+          venue: "ACL 2024",
+          tabFlaw: "78.5% 无工具水步",
+          fullName: "UltraTool（ACL 2024 · 规划-造工具-用工具全流程）",
+          meta: "ACL 2024（JoeYing1019/UltraTool）· 1,000 英文 + 1,000 中文测试题 · 覆盖规划、造工具与工具使用",
+          summary: "ACL 2024 代表性工具评测集，亮点是把“自然语言规划”从工具调用里独立出来评测。但打开其完整测试集统计每一步是否真正调用工具，会发现“计划看起来长、实际调用很短”的反差非常明显。",
+          pills: [
+            { text: "78.5% 计划步骤不调工具", hi: true },
+            { text: "87.7% 实际仅 1–3 次调用", hi: true },
+            { text: "仅 1.3% 显式输出引用", hi: false },
+            { text: "规划靠 GPT-4 主观打分", hi: false }
+          ],
+          flaws: [
+            "<strong>近八成计划步骤是无工具过场词，真实工具调用很短：</strong>统计英文 <code>test.json</code> 全部 1,000 题的 11,079 条步骤，高达 <strong>78.5%（8,698 步）标注为 <code>null</code> 或 <code>No tool required</code></strong>（如“收集信息”“确认成功”）。剔除水步后，<strong>87.7%（877/1,000）的题目只调用 1–3 次工具</strong>（中位数仅 2 次，最大 11 次）。",
+            "<strong>以线性提纲为主、参数常见模糊占位词：</strong>仅 1.3%（13/1,000）的步骤含显式变量传递线索，缺少有向依赖图结构；部分工具调用直接填写诸如 <code>'specific server address'</code> 之类的占位文本。",
+            "<strong>规划评测依赖 GPT-4 主观打 1–5 分：</strong>缺少确定性的程序执行器或图结构校验，不同裁判模型、提示词版本都会影响分数复现。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 · UltraTool test.json 第 7 题（英文测试集）",
+              title: "层层嵌套的冗长提纲里塞满“无需工具”，参数直接填占位文字",
+              quote: "用户要求：修改服务器上的配置文件 config. 中的数据库连接串，并删除旧备份文件。",
+              code: '1. Modify the configuration file               -> tool: "null"\n1.1 Connect to the server                      -> tool: "No tool required"\n1.1.1 Obtain server address information        -> tool: "No tool required"\n1.1.2 Use SSH to connect to the server         -> tool: ssh_connect(server_address="specific server address")\n1.2 Locate and modify the configuration file   -> tool: "No tool required"\n1.2.1 Obtain configuration file path           -> tool: "No tool required"',
+              verdict: "<strong>缺陷拆解：</strong>看似拆出了十多步，真正调工具的寥寥无几，且连参数都写着 <code>\"specific server address\"</code> 这种不可执行的占位描述，难以客观评估模型是否真正接对了中间结果。"
+            }
+          ],
+          innovations: [
+            "<strong>0% 过场水步，每一步都是实打实的可执行工具调用：</strong>Graph50 的 6–50 步全部是带明确输入输出签名的具体工具调用，中位数达 18 次真实调用（UltraTool 实际调用中位数仅 2 次）。",
+            "<strong>全部输入具体化，变量传递全显式：</strong>每道题的所有初始输入都在 <code>inputs</code> 中明确给出具体值或路径，中间结果通过 <code>$k</code> 精确传递，无模糊占位词。",
+            "<strong>100% 确定性客观评测，摆脱主观 LLM 裁判：</strong>无需昂贵且有波动的 GPT-4 打分，全库通过精确 F1 与离线回放（含真实算术计算与 MoMA 馆藏查询）给出完全可复现的客观指标。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-ana-00009（44 步 · 0 水步 · 30 处汇合）",
+            title: "44 步全为真实计算调用，30 处多路汇合与 16 处中间值复用",
+            quote: "光纤网络两年扩容预算评审：根据 Northshore 与 Oakridge 两个片区的住宅/商业用户基数与年复合增速，依次算出净增单户光卡资本开支与总用户两年增长率。",
+            code: '全部 44 步均为真实工具调用（add ×18, multiply ×11, subtract ×6, halve ×2, to_fraction ×2...）\n前 6 步拆出两片区基数 -> 中段按复利推进两年 -> 末端汇合:\n  S41 = percentage_change($40, $39)  |  S42 = add($29, $30)\n  S43 = divide($36, $42)             |  S44 = number_pair($43, $41)\n确定性输出: [187.040748163, 25.517045455]（附 3 组换数重跑校验）',
+            verdict: "<strong>创新体现：</strong>44 步里没有一句“获取信息/确认完成”式的空泛文字，每一步都产出下一个公式所需的精确数值，对错完全由数学程序客观判定。"
+          },
+          takeaway: "UltraTool 侧重开放式自然语言提纲（78.5% 非工具水步，实际调用中位数 2 步，靠 GPT-4 打分）；Graph50 聚焦零水步、长程高密度的结构化工具图，实现 100% 确定性客观验收。"
+        },
+        {
+          id: "complexfuncbench",
+          shortName: "ComplexFuncBench",
+          venue: "THUDM 2025",
+          tabFlaw: "单一差旅 · 无静态 DAG",
+          fullName: "ComplexFuncBench（THUDM 2025 · 复杂函数调用基准）",
+          meta: "2025（THUDM/ComplexFuncBench）· 1,000 题 · 覆盖租车、酒店、机票、景点与跨差旅 5 类场景",
+          summary: "2025 年非常有代表性的复杂函数调用基准，重点考验多步调用、隐式参数推理和长文本抽取，重复调用率也达到了 70.1%。但把它放在“复杂工具图全局规划”的视角下审视，任务定位和场景边界依然有明显空白。",
+          pills: [
+            { text: "100% 局限在差旅预订场景", hi: true },
+            { text: "无静态全局 DAG 拓扑标注", hi: true },
+            { text: "每题候选工具均值仅 5.8 个", hi: false },
+            { text: "62.4% ≤5 步（最长 11 步）", hi: false }
+          ],
+          flaws: [
+            "<strong>领域高度单一、候选工具池极小：</strong>全部 1,000 题都绑定在 Booking.com 差旅生态（租车 150 / 酒店 150 / 机票 150 / 景点 150 / 跨差旅 400）。每题提供的候选函数池只有 <strong>3–10 个（平均 5.8 个）</strong>，工具选择压力远低于真实多领域工作流。",
+            "<strong>步数上限仍偏短，且属于多轮在线交互抽取而非执行前全局规划：</strong>总调用次数 <strong>62.4% ≤ 5 步，最长仅 11 步</strong>。每轮调用都先等 API 返回大段 JSON，模型再从中抽字段发下一轮请求——它主要评测<strong>在线观察后的字段抽取</strong>，而不提供执行前的静态全局 DAG 拓扑标注。",
+            "<strong>无法直接评测规划器的全局图结构与依赖边预测能力：</strong>由于缺少显式的节点间依赖边（<code>$k</code>）和复杂多路汇合图结构，难以拆解比较自回归模型与扩散模型在“先全局构图再执行”范式上的差异。"
+          ],
+          badExamples: [
+            {
+              badge: "原库反例 · ComplexFuncBench Cross-30（7 次调用 · 仅 7 个候选函数）",
+              title: "三轮在线查经纬度与房型，工具池极小且没有静态全局依赖图",
+              quote: "计划在悉尼机场租车、市区还车，并查找还车点 50 公里内住一晚的酒店房型。",
+              code: '候选工具池: 仅 7 个 Booking 差旅 API\n第 1 轮调用: [Search_Car_Location, Search_Car_Location, Search_Hotel_Destination] -> 等返回经纬度\n第 2 轮调用: [Search_Car_Rentals, Search_Hotels_By_Coordinates] -> 等返回酒店 ID 列表\n第 3 轮调用: [Get_Room_List_With_Availability, Get_Room_List_With_Availability]\n静态全局 DAG 边标注: 无',
+              verdict: "<strong>缺陷拆解：</strong>这类任务本质上是在线信息检索与长 JSON 过滤，不需要提前统筹 20–50 个跨类型工具之间的分支、共享底图与汇合顺序，也无法算 <code>e-F1</code> 等图结构指标。"
+            }
+          ],
+          innovations: [
+            "<strong>横跨 6 大异构领域、单域 30–73 工具（全库 159 工具），步数拉到 50 步：</strong>摆脱单一差旅垂直领域和 5.8 个小工具池的限制，覆盖音视频、图像、文档、日常服务、数值分析、真实博物馆档案 6 类截然不同的任务形态。",
+            "<strong>聚焦“执行前全局规划”，显式给出完整静态 DAG 与有序参数绑定：</strong>不仅保留甚至超越了 ComplexFuncBench 的高重复调用特性（86.7% 含重复，长图 100%），还显式提供每条依赖边与参数位置，可直接量化节点、依赖边、参数类型、参数值及整图执行准确率。",
+            "<strong>完全离线可复现，不依赖易失效的外部商业 API：</strong>所有 4,343 题自带离线验证器与本地快照，任何团队都能在零外部网络依赖下 100% 复现评测。"
+          ],
+          goodExample: {
+            badge: "Graph50 正例 · F50-vis-00486（47 步 · 28 种工具 · 21 处汇合）",
+            title: "从 73 个图像工具中一次统筹 28 种工具，全局规划两条宽屏成片流",
+            quote: "为舞台剧蒙特利尔巡演一次性规划两套宽屏影片（剧场黄昏天幕 + 大堂双语预告），两者共享由四幅海景画按左右翼逐级拼接而成的宽屏地平线底图。",
+            code: '候选工具池: 73 个图像领域工具 -> 本题调用 47 步、涉及 28 种不同工具\n高频复用:   panorama ×6 | edit_image ×4 | transfer_style ×4 | document_answer ×3\n全局结构:   21 个多路汇合节点 + 9 处中间结果复用 -> 末端 film_pair($41, $46) 有序双片交付\n离线验收:   符号来源树 100% 确定性比对，零外部 API 失效风险',
+            verdict: "<strong>创新体现：</strong>模型必须在执行前就看清四幅底图如何两两拼接、再分叉服务两套影片、最后如何按序成对交付——这正是全局工具图规划区别于在线差旅查库的核心挑战。"
+          },
+          takeaway: "ComplexFuncBench 在单领域（差旅）小工具池上评测多轮在线 API 抽取；Graph50 补齐了“跨 6 大领域、大工具池、最高 50 步、离线可复现的静态全局工具图规划”这块关键拼图。"
+        }
+      ];
+
+      const benchTabsEl = document.getElementById("benchTabs");
+      const benchStageEl = document.getElementById("benchStage");
+
+      function renderBench(idx) {
+        const b = BENCH_COMPARISONS[idx];
+        benchTabsEl.querySelectorAll(".bench-tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+
+        const pillsHtml = b.pills
+          .map((p) => `<span class="metric-pill ${p.hi ? "hi" : ""}">${p.text}</span>`)
+          .join("");
+
+        const flawsHtml = b.flaws.map((f) => `<li>${f}</li>`).join("");
+        const innovHtml = b.innovations.map((f) => `<li>${f}</li>`).join("");
+
+        const badCardsHtml = b.badExamples
+          .map(
+            (ex) => `
+              <div class="ex-card bad">
+                <div class="ex-head">
+                  <span class="ex-badge">${ex.badge}</span>
+                  <span class="ex-title">${ex.title}</span>
+                </div>
+                <p class="ex-quote">${ex.quote}</p>
+                <pre class="ex-code">${escHtml(ex.code)}</pre>
+                <div class="ex-verdict">${ex.verdict}</div>
+              </div>`
+          )
+          .join("");
+
+        const good = b.goodExample;
+        const goodCardHtml = `
+          <div class="ex-card good">
+            <div class="ex-head">
+              <span class="ex-badge">${good.badge}</span>
+              <span class="ex-title">${good.title}</span>
+            </div>
+            <p class="ex-quote">${good.quote}</p>
+            <pre class="ex-code">${escHtml(good.code)}</pre>
+            <div class="ex-verdict">${good.verdict}</div>
+          </div>`;
+
+        benchStageEl.innerHTML = `
+          <div class="case-header">
+            <div>
+              <div class="hero-kicker" style="margin-bottom:6px;">
+                <span class="hero-kicker-line"></span>
+                <span>0${idx + 1} / 0${BENCH_COMPARISONS.length} · ${b.meta}</span>
+              </div>
+              <h4 class="case-title">${b.fullName}</h4>
+              <p class="case-goal">${b.summary}</p>
+            </div>
+            <div class="case-metrics">${pillsHtml}</div>
+          </div>
+
+          <div class="bench-compare">
+            <div class="bench-col flaw">
+              <div class="bench-col-head">
+                <span>现有数据集实测缺陷与真实反例</span>
+                <span>直接核查原始文件</span>
+              </div>
+              <ul class="point-list">${flawsHtml}</ul>
+              <div class="ex-stack">${badCardsHtml}</div>
+            </div>
+
+            <div class="bench-col ours">
+              <div class="bench-col-head">
+                <span>Graph50 相对创新与对照正例</span>
+                <span>已全量离线回放验收</span>
+              </div>
+              <ul class="point-list">${innovHtml}</ul>
+              <div class="ex-stack">${goodCardHtml}</div>
+            </div>
+          </div>
+
+          <div class="bench-takeaway">
+            <strong>论文写作可直接复用的一句话定位（Related Work / Dataset）</strong>
+            ${b.takeaway}
+          </div>
+        `;
+      }
+
+      benchTabsEl.innerHTML = BENCH_COMPARISONS.map(
+        (b, i) => `
+          <button class="bench-tab ${i === 0 ? "active" : ""}" role="tab" data-bench-idx="${i}">
+            <div class="bt-top"><span>0${i + 1}</span><span>${b.venue}</span></div>
+            <span class="bt-name" title="${b.fullName}">${b.shortName}</span>
+            <span class="bt-flaw">${b.tabFlaw}</span>
+          </button>`
+      ).join("");
+
+      benchTabsEl.querySelectorAll(".bench-tab").forEach((btn) => {
+        btn.addEventListener("click", () => renderBench(Number(btn.getAttribute("data-bench-idx"))));
+      });
+      renderBench(0);
+
+      /* ----------------------------------------------------------------------
+         4b. §04.4 数据分布柱状图
          ---------------------------------------------------------------------- */
       const HORIZON_DATA = [
         { band: "6–10 步", sub: "入门档", total: 923, repeat: 475 },
@@ -2898,7 +3728,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       }).join("");
 
       /* ----------------------------------------------------------------------
-         5. §04.4 六个领域的真实示例
+         5. §04.5 六个领域的真实示例
          ---------------------------------------------------------------------- */
       const CASES = [
         {
