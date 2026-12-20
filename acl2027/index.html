@@ -1,0 +1,3878 @@
+---
+layout: null
+sitemap: false
+---
+{% raw %}
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-density="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>ACL 2027 · GraphDiffPlan &amp; Graph50 Submission Workbench</title>
+
+  <!-- Editorial Typography: Newsreader (Serif) + Inter (UI Sans) + JetBrains Mono (Tabular Meta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — SWISS EDITORIAL / DISTILL & TUFTE INSPIRED
+       ========================================================================== */
+    :root {
+      --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+      --sidebar-w: 256px;
+      --topbar-h: 56px;
+      --radius-xs: 2px;
+      --page-pad-x: 36px;
+      --page-pad-y: 32px;
+      --section-gap: 44px;
+      --card-pad: 22px;
+
+      /* Light Mode — Warm Archival Paper & Ink */
+      --bg-canvas: #F6F3EC;
+      --bg-surface: #FCFBF7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --bg-slot: #F3EFE6;
+      --bg-weekend: rgba(134, 128, 117, 0.055);
+
+      --ink-primary: #181715;
+      --ink-secondary: #534F47;
+      --ink-muted: #868075;
+      --ink-faint: #B5AFA3;
+
+      --rule-strong: #1C1B18;
+      --rule-mid: #CCC6B9;
+      --rule-light: #E2DDD2;
+      --rule-dashed: #C5BEB0;
+
+      /* Restrained Editorial Accents */
+      --accent-vermilion: #C63D22;
+      --accent-vermilion-soft: rgba(198, 61, 34, 0.10);
+      --accent-slate: #295A68;
+      --accent-slate-soft: rgba(41, 90, 104, 0.11);
+      --accent-ochre: #AE7B24;
+      --accent-ochre-soft: rgba(174, 123, 36, 0.12);
+      --accent-moss: #3B6B4C;
+      --accent-moss-soft: rgba(59, 107, 76, 0.11);
+
+      --shadow-subtle: 0 1px 2px rgba(24, 23, 21, 0.04);
+      --shadow-float: 0 6px 20px rgba(24, 23, 21, 0.10);
+
+      --hatch-pattern: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(24, 23, 21, 0.065) 5px,
+        rgba(24, 23, 21, 0.065) 6px
+      );
+      --grid-guide: rgba(198, 61, 34, 0.07);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #121210;
+      --bg-surface: #181714;
+      --bg-elevated: #1F1E1A;
+      --bg-subtle: #25231E;
+      --bg-slot: #1C1B18;
+      --bg-weekend: rgba(236, 232, 223, 0.032);
+
+      --ink-primary: #ECE8DF;
+      --ink-secondary: #A9A396;
+      --ink-muted: #7B766C;
+      --ink-faint: #4E4A43;
+
+      --rule-strong: #DCD6C9;
+      --rule-mid: #3C3932;
+      --rule-light: #2A2823;
+      --rule-dashed: #454139;
+
+      --accent-vermilion: #E25B3E;
+      --accent-vermilion-soft: rgba(226, 91, 62, 0.16);
+      --accent-slate: #5BA0B3;
+      --accent-slate-soft: rgba(91, 160, 179, 0.16);
+      --accent-ochre: #D6A246;
+      --accent-ochre-soft: rgba(214, 162, 70, 0.16);
+      --accent-moss: #65A37B;
+      --accent-moss-soft: rgba(101, 163, 123, 0.16);
+
+      --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.30);
+      --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+      --hatch-pattern: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        rgba(236, 232, 223, 0.07) 5px,
+        rgba(236, 232, 223, 0.07) 6px
+      );
+      --grid-guide: rgba(226, 91, 62, 0.10);
+    }
+
+    [data-density="compact"] {
+      --page-pad-x: 24px;
+      --page-pad-y: 22px;
+      --section-gap: 28px;
+      --card-pad: 16px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 14px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 1px 5px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--rule-light);
+      border-radius: var(--radius-xs);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* ==========================================================================
+       3. APP SHELL: LEFT FIXED SIDEBAR + TOP OVERVIEW BAR + MAIN CANVAS
+       ========================================================================== */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 20px;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--ink-primary);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .blueprint-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--accent-vermilion);
+      color: var(--accent-vermilion);
+      border-radius: var(--radius-xs);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nav-group-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 8px 7px;
+      border-bottom: 1px solid var(--rule-light);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item a {
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: var(--radius-xs);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      border-left: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item.sub a {
+      padding: 5px 10px 5px 20px;
+      font-size: 12px;
+      grid-template-columns: 30px 1fr;
+    }
+
+    .nav-item a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .nav-item a.active {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 500;
+      border-left-color: var(--accent-vermilion);
+    }
+
+    .nav-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .nav-item a.active .nav-idx {
+      color: var(--accent-vermilion);
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-mid);
+    }
+
+    .nav-item a.active .nav-dot {
+      background-color: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+    }
+
+    .sidebar-meta-box {
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule-light);
+      gap: 8px;
+    }
+
+    .sidebar-meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sidebar-meta-key {
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar-meta-val {
+      color: var(--ink-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .sidebar-meta-val.urgent {
+      color: var(--accent-vermilion);
+    }
+
+    .sidebar-footer {
+      padding: 13px 16px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      border: 1px solid var(--rule-mid);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    .seg-btn {
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--rule-mid);
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .seg-btn.active {
+      background-color: var(--ink-primary);
+      color: var(--bg-elevated);
+    }
+
+    /* --- Workspace --- */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      height: var(--topbar-h);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--rule-mid);
+      padding: 0 var(--page-pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 25;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--rule-mid);
+      border-radius: var(--radius-xs);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coord-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .coord-tag strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .topbar-strip {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--rule-light);
+      background-color: var(--bg-canvas);
+      height: 32px;
+    }
+
+    .strip-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      height: 100%;
+      border-right: 1px solid var(--rule-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .strip-cell:last-child {
+      border-right: none;
+    }
+
+    .strip-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    .strip-val {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .strip-val.accent {
+      color: var(--accent-vermilion);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--rule-mid);
+      border-radius: var(--radius-xs);
+      background-color: var(--bg-elevated);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .icon-btn.active {
+      border-color: var(--accent-vermilion);
+      color: var(--accent-vermilion);
+      background-color: var(--accent-vermilion-soft);
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Main Canvas */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--page-pad-y) var(--page-pad-x) 76px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--section-gap);
+    }
+
+    .grid-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0 0 0 var(--sidebar-w);
+      z-index: 40;
+      display: none;
+      justify-content: center;
+      padding: 0 var(--page-pad-x);
+    }
+
+    body.show-grid .grid-overlay {
+      display: flex;
+    }
+
+    .grid-overlay-inner {
+      width: 100%;
+      max-width: calc(1320px - var(--page-pad-x) * 2);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      height: 100%;
+    }
+
+    .grid-overlay-col {
+      background-color: var(--grid-guide);
+      border-left: 1px dashed var(--accent-vermilion-soft);
+      border-right: 1px dashed var(--accent-vermilion-soft);
+    }
+
+    /* Scope Filtering */
+    body[data-scope="timeline"] .scope-dataset,
+    body[data-scope="timeline"] .scope-pending { display: none; }
+    body[data-scope="dataset"] .scope-timeline,
+    body[data-scope="dataset"] .scope-pending { display: none; }
+
+    /* ==========================================================================
+       4. SHARED EDITORIAL PRIMITIVES
+       ========================================================================== */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+    }
+
+    .subsection {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-mid);
+      flex-wrap: wrap;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-vermilion);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .sub-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .section-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .frame {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--shadow-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .frame-head {
+      padding: 11px var(--card-pad);
+      border-bottom: 1px solid var(--rule-light);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .frame-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .frame-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background-color: var(--ink-muted);
+      display: inline-block;
+    }
+
+    .frame-label.vermilion::before { background-color: var(--accent-vermilion); }
+    .frame-label.slate::before { background-color: var(--accent-slate); }
+    .frame-label.ochre::before { background-color: var(--accent-ochre); }
+    .frame-label.moss::before { background-color: var(--accent-moss); }
+
+    .frame-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule-light);
+      padding: 2px 7px;
+      background-color: var(--bg-elevated);
+    }
+
+    .frame-body {
+      padding: var(--card-pad);
+    }
+
+    .slot-bar {
+      height: 10px;
+      background-color: var(--bg-subtle);
+      border-radius: 1px;
+    }
+    .slot-bar.sm { height: 8px; }
+
+    /* ==========================================================================
+       5. §01 HERO MASTHEAD & LIVE COUNTDOWN
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-elevated);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .hero-left {
+      padding: 26px 28px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-vermilion);
+    }
+
+    .hero-kicker-line {
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-vermilion);
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subline {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .hero-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-light);
+      padding-top: 15px;
+      gap: 14px;
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-right: 1px solid var(--rule-light);
+      padding-right: 12px;
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .meta-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .meta-v {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .meta-v.sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .hero-right {
+      padding: 26px 28px;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-vermilion);
+    }
+
+    .live-badge i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-vermilion);
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .countdown-digits {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+    }
+
+    .cd-unit {
+      padding: 13px 8px;
+      border-right: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cd-unit:last-child { border-right: none; }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit.primary .cd-num { color: var(--accent-vermilion); }
+
+    .cd-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .deadline-note {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phase-rail-wrap { display: flex; flex-direction: column; gap: 7px; }
+    .phase-rail-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .phase-segments {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .phase-seg { display: flex; flex-direction: column; gap: 5px; }
+    .phase-seg-bar {
+      height: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--rule-mid);
+    }
+    .phase-seg.is-now .phase-seg-bar {
+      background-color: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+    }
+    .phase-seg.is-buffer .phase-seg-bar { background-image: var(--hatch-pattern); }
+    .phase-seg-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. §02 TIMELINE & GANTT CHART
+       ========================================================================== */
+    .gantt-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .lg-swatch { width: 14px; height: 8px; display: inline-block; }
+    .lg-swatch.critical { background-color: var(--accent-vermilion); }
+    .lg-swatch.parallel { background-color: var(--accent-slate); }
+    .lg-swatch.writing { background-color: var(--ink-primary); }
+    .lg-swatch.post { border: 1px dashed var(--ink-secondary); background-image: var(--hatch-pattern); }
+    .lg-diamond {
+      width: 8px; height: 8px;
+      background-color: var(--accent-ochre);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .gantt-container {
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+      overflow-x: auto;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .gantt-table {
+      min-width: 980px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 278px 1fr;
+      position: relative;
+    }
+
+    .gantt-corner {
+      padding: 12px 16px;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--rule-mid);
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gantt-ruler {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 17), 1fr);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .ruler-cell {
+      padding: 9px 2px;
+      border-right: 1px solid var(--rule-light);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ruler-cell.is-weekend { background-color: var(--bg-weekend); }
+    .ruler-cell.is-ddl { background-color: var(--accent-vermilion-soft); }
+    .ruler-cell:last-child { border-right: none; }
+    .ruler-major { font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+    .ruler-cell.is-ddl .ruler-major { color: var(--accent-vermilion); }
+    .ruler-minor { font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-muted); }
+
+    .gantt-phase-left {
+      padding: 9px 16px;
+      background-color: var(--bg-subtle);
+      border-right: 1px solid var(--rule-mid);
+      border-bottom: 1px solid var(--rule-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .gantt-phase-span { font-size: 9.5px; font-weight: 400; color: var(--ink-muted); white-space: nowrap; }
+
+    .gantt-phase-right {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--rule-mid);
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 17), 1fr);
+      position: relative;
+    }
+    .gantt-phase-right .grid-col-bg { border-right: 1px solid var(--rule-light); }
+    .gantt-phase-right .grid-col-bg:last-child { border-right: none; }
+
+    .gantt-track-left {
+      padding: 11px 16px 11px 20px;
+      border-right: 1px solid var(--rule-mid);
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-elevated);
+      cursor: pointer;
+    }
+    .gantt-track-left:hover, .gantt-track-left.is-selected { background-color: var(--bg-surface); }
+
+    .track-meta { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .track-id { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); flex-shrink: 0; }
+    .track-name { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 1px 5px;
+      border: 1px solid var(--rule-mid);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gantt-track-right {
+      position: relative;
+      border-bottom: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 17), 1fr);
+      min-height: 44px;
+      align-items: center;
+    }
+    .gantt-track-right .grid-col-bg { height: 100%; border-right: 1px solid var(--rule-light); }
+    .gantt-track-right .grid-col-bg.is-weekend { background-color: var(--bg-weekend); }
+    .gantt-track-right .grid-col-bg.is-ddl { background-color: var(--accent-vermilion-soft); }
+    .gantt-track-right .grid-col-bg:last-child { border-right: none; }
+
+    .gantt-bar {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      border-radius: var(--radius-xs);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+      z-index: 2;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .gantt-bar:hover, .gantt-bar.is-selected {
+      transform: translateY(calc(-50% - 1px));
+      box-shadow: var(--shadow-float);
+      z-index: 6;
+    }
+    .gantt-bar.critical { background-color: var(--accent-vermilion); color: #FFFFFF; }
+    .gantt-bar.parallel { background-color: var(--accent-slate); color: #FFFFFF; }
+    .gantt-bar.writing { background-color: var(--ink-primary); color: var(--bg-elevated); }
+    .gantt-bar.post {
+      background-color: var(--bg-surface);
+      background-image: var(--hatch-pattern);
+      border: 1px dashed var(--ink-secondary);
+      color: var(--ink-primary);
+    }
+
+    .gantt-milestone {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      background-color: var(--accent-ochre);
+      border: 2px solid var(--bg-elevated);
+      transform: translate(-50%, -50%) rotate(45deg);
+      z-index: 4;
+      box-shadow: 0 0 0 1px var(--accent-ochre);
+      cursor: pointer;
+    }
+    .gantt-milestone.hard-ddl {
+      background-color: var(--accent-vermilion);
+      box-shadow: 0 0 0 1px var(--accent-vermilion);
+    }
+
+    .today-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1.5px dashed var(--accent-vermilion);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .today-flag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateX(-50%);
+      background-color: var(--accent-vermilion);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+    }
+
+    .gantt-inspector {
+      padding: 12px 18px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--rule-mid);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+    .insp-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-elevated);
+      white-space: nowrap;
+    }
+    .insp-text { color: var(--ink-secondary); line-height: 1.5; }
+    .insp-text strong { color: var(--ink-primary); }
+    .insp-dates { font-family: var(--font-mono); font-size: 11px; color: var(--accent-vermilion); white-space: nowrap; }
+
+    /* ==========================================================================
+       7. §03 MILESTONE RAIL
+       ========================================================================== */
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+    }
+    .ms-card {
+      padding: 18px 20px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ms-card:last-child { border-right: none; }
+    .ms-card:hover { background-color: var(--bg-surface); }
+    .ms-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .ms-card.is-current .ms-top { color: var(--accent-vermilion); font-weight: 600; }
+    .ms-glyph { width: 9px; height: 9px; border: 1.5px solid var(--rule-mid); transform: rotate(45deg); }
+    .ms-card.is-current .ms-glyph { border-color: var(--accent-vermilion); background-color: var(--accent-vermilion); }
+    .ms-card.is-ddl .ms-glyph { border-color: var(--accent-ochre); background-color: var(--accent-ochre); }
+    .ms-title { font-family: var(--font-serif); font-size: 16px; font-weight: 500; line-height: 1.3; }
+    .ms-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.55; }
+    .ms-bottom {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       8. §04 DEDICATED DATASET SECTION — GRAPH50 (SEMANTIC TOOLGRAPH)
+       ========================================================================== */
+    /* Top KPI Ribbon (6-Column Swiss Hairline Strip) */
+    .ds-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .ds-kpi {
+      padding: 16px 16px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ds-kpi:last-child { border-right: none; }
+
+    .ds-kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .ds-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .ds-kpi-val.accent { color: var(--accent-vermilion); }
+    .ds-kpi-val.slate { color: var(--accent-slate); }
+
+    .ds-kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    /* 4.1 Background Asymmetric Grid */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 20px;
+    }
+
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .bg-findings {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .finding-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .finding-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .finding-idx {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-style: italic;
+      color: var(--accent-vermilion);
+      line-height: 1.1;
+    }
+
+    .finding-body h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .finding-body p {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .finding-body strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Tufte Callout Box */
+    .tufte-note {
+      border-left: 2.5px solid var(--accent-vermilion);
+      background-color: var(--bg-surface);
+      padding: 12px 15px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .tufte-note .tn-head {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-vermilion);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 4.2 Construction Pipeline Flow */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-elevated);
+    }
+
+    .pipe-step {
+      padding: 15px 14px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .pipe-step:last-child { border-right: none; }
+
+    .pipe-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-vermilion);
+      letter-spacing: 0.06em;
+    }
+
+    .pipe-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .pipe-desc {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .pipe-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--rule-light);
+    }
+
+    /* Booktabs Academic Table */
+    .booktabs-wrap { overflow-x: auto; }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    table.booktabs thead th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--rule-strong);
+      background-color: var(--bg-surface);
+      white-space: nowrap;
+    }
+
+    table.booktabs thead th.num,
+    table.booktabs tbody td.num { text-align: right; }
+
+    table.booktabs tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--rule-light);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    table.booktabs tbody td.strong { color: var(--ink-primary); font-weight: 500; }
+    table.booktabs tbody td.mono-cell { font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tbody tr:hover td { background-color: var(--bg-surface); }
+
+    /* 4.3 Distribution Bar Charts (Swiss Editorial Hairline Bars) */
+    .dist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .dist-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 122px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dist-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .dist-lbl small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .dist-track {
+      height: 18px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--rule-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dist-fill {
+      height: 100%;
+      background-color: var(--ink-primary);
+      position: relative;
+    }
+
+    .dist-fill.slate { background-color: var(--accent-slate); }
+    .dist-fill.vermilion { background-color: var(--accent-vermilion); }
+
+    .dist-overlay-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background-color: var(--accent-vermilion);
+      opacity: 0.9;
+    }
+
+    .dist-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: right;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .dist-val span {
+      color: var(--ink-muted);
+      font-size: 10px;
+    }
+
+    /* Split Target Strip */
+    .split-plan-bar {
+      display: grid;
+      grid-template-columns: 62fr 12fr 18fr 8fr;
+      border: 1px solid var(--rule-strong);
+      margin-top: 14px;
+    }
+
+    .sp-seg {
+      padding: 10px 12px;
+      border-right: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sp-seg:last-child { border-right: none; }
+    .sp-seg.train { background-color: var(--bg-surface); }
+    .sp-seg.dev { background-color: var(--accent-slate-soft); }
+    .sp-seg.test { background-color: var(--accent-vermilion-soft); }
+    .sp-seg.diag { background-image: var(--hatch-pattern); }
+
+    .sp-k { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .sp-v { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink-primary); }
+    .sp-s { font-size: 10.5px; color: var(--ink-secondary); }
+
+    /* 4.4 Interactive 6-Domain Case Explorer */
+    .case-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--rule-strong);
+      border-bottom: none;
+      background-color: var(--bg-surface);
+    }
+
+    .case-tab {
+      padding: 12px 12px;
+      border-right: 1px solid var(--rule-mid);
+      border-bottom: 1px solid var(--rule-strong);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color 0.15s ease;
+    }
+
+    .case-tab:last-child { border-right: none; }
+    .case-tab:hover { background-color: var(--bg-subtle); }
+
+    .case-tab.active {
+      background-color: var(--bg-elevated);
+      border-bottom-color: var(--bg-elevated);
+      box-shadow: inset 0 3px 0 var(--accent-vermilion);
+    }
+
+    .ct-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .case-tab.active .ct-top { color: var(--accent-vermilion); font-weight: 600; }
+
+    .ct-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .ct-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+    }
+
+    .case-stage {
+      border: 1px solid var(--rule-strong);
+      border-top: none;
+      background-color: var(--bg-elevated);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-light);
+      flex-wrap: wrap;
+    }
+
+    .case-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 5px;
+    }
+
+    .case-goal {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      line-height: 1.6;
+    }
+
+    .case-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .metric-pill.hi {
+      border-color: var(--accent-vermilion);
+      color: var(--accent-vermilion);
+      background-color: var(--accent-vermilion-soft);
+      font-weight: 600;
+    }
+
+    /* Seed vs Transformed Two-Column Contrast */
+    .case-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule-mid);
+    }
+
+    .compare-col {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-col.seed {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--rule-mid);
+    }
+
+    .compare-col.new {
+      background-color: var(--bg-elevated);
+    }
+
+    .cmp-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .compare-col.seed .cmp-kicker { color: var(--ink-muted); }
+    .compare-col.new .cmp-kicker { color: var(--accent-slate); }
+
+    .seed-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .seed-list li {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      padding-left: 12px;
+      border-left: 2px solid var(--rule-mid);
+    }
+
+    .seed-list li code {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      color: var(--ink-primary);
+    }
+
+    .cmp-field {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .cmp-field strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* DAG Stages / Step Flow */
+    .dag-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .dag-stage-card {
+      border: 1px solid var(--rule-mid);
+      background-color: var(--bg-surface);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dag-stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-slate);
+      font-weight: 600;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .dag-stage-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dag-step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dag-step-list li {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 6px;
+    }
+
+    .dag-step-list li.is-focus {
+      color: var(--ink-primary);
+      background-color: var(--accent-vermilion-soft);
+      padding: 3px 6px;
+      margin: 0 -6px;
+      border-left: 2px solid var(--accent-vermilion);
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .dag-step-list li.is-focus .step-badge {
+      color: var(--accent-vermilion);
+      font-weight: 600;
+    }
+
+    /* Case Bottom Insight & Repair Strip */
+    .case-insights {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 14px;
+    }
+
+    .insight-box {
+      padding: 13px 16px;
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--accent-vermilion);
+      background-color: var(--bg-surface);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .insight-box.repair {
+      border-left-color: var(--accent-ochre);
+    }
+
+    .insight-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--accent-vermilion);
+    }
+
+    .insight-box.repair strong { color: var(--accent-ochre); }
+
+    /* ==========================================================================
+       9. §05–§06 REMAINING EMPTY SLOTS
+       ========================================================================== */
+    .pill-wire {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--rule-mid);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      border-radius: var(--radius-xs);
+    }
+
+    .check-list { display: flex; flex-direction: column; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-box-wire {
+      width: 15px; height: 15px;
+      border: 1.5px solid var(--rule-mid);
+      border-radius: 1px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .check-box-wire.checked { background-color: var(--ink-primary); border-color: var(--ink-primary); }
+    .check-box-wire.checked::after {
+      content: "";
+      width: 7px; height: 4px;
+      border-left: 1.5px solid var(--bg-elevated);
+      border-bottom: 1.5px solid var(--bg-elevated);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .log-stream { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .log-stream::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background-color: var(--rule-mid); }
+    .log-entry { position: relative; display: flex; flex-direction: column; gap: 6px; }
+    .log-entry::before {
+      content: ""; position: absolute; left: -19px; top: 4px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background-color: var(--bg-elevated); border: 1.5px solid var(--ink-muted);
+    }
+    .log-entry.latest::before { border-color: var(--accent-vermilion); background-color: var(--accent-vermilion); }
+    .log-date { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); }
+
+    .colophon {
+      margin-top: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE ADAPTATION
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .hero-grid, .split-7-5, .split-6-6, .case-compare, .case-insights { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 1px solid var(--rule-mid); }
+      .compare-col.seed { border-right: none; border-bottom: 1px solid var(--rule-mid); }
+      .ds-kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .ds-kpi:nth-child(3) { border-right: none; }
+      .ds-kpi:nth-child(1), .ds-kpi:nth-child(2), .ds-kpi:nth-child(3) { border-bottom: 1px solid var(--rule-mid); }
+      .pipeline-rail { grid-template-columns: repeat(3, 1fr); }
+      .pipe-step:nth-child(3) { border-right: none; }
+      .pipe-step:nth-child(1), .pipe-step:nth-child(2), .pipe-step:nth-child(3) { border-bottom: 1px solid var(--rule-mid); }
+      .case-tabs { grid-template-columns: repeat(3, 1fr); }
+      .case-tab:nth-child(3) { border-right: none; }
+      .milestone-grid { grid-template-columns: repeat(2, 1fr); }
+      .ms-card:nth-child(2) { border-right: none; }
+      .ms-card:nth-child(1), .ms-card:nth-child(2) { border-bottom: 1px solid var(--rule-mid); }
+      .topbar-strip { display: none; }
+      .gantt-inspector { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; left: 0; top: 0; width: var(--sidebar-w);
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-float);
+      }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-overlay { inset: 0; }
+      .canvas-wrap { padding: 20px 18px 56px; }
+      .topbar { padding: 0 18px; }
+      .split-plan-bar { grid-template-columns: 1fr 1fr; }
+      .sp-seg:nth-child(2) { border-right: none; }
+      .sp-seg:nth-child(1), .sp-seg:nth-child(2) { border-bottom: 1px solid var(--rule-mid); }
+    }
+
+    @media (max-width: 600px) {
+      .ds-kpi-strip, .pipeline-rail, .case-tabs, .milestone-grid { grid-template-columns: 1fr; }
+      .ds-kpi, .pipe-step, .case-tab, .ms-card { border-right: none !important; border-bottom: 1px solid var(--rule-mid); }
+      .hero-meta-bar { grid-template-columns: 1fr; }
+      .meta-cell { border-right: none; border-bottom: 1px solid var(--rule-light); padding: 0 0 10px 0; }
+      .dist-row { grid-template-columns: 82px 1fr 96px; gap: 8px; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .grid-overlay { display: none !important; }
+      .shell { display: block; }
+      .canvas-wrap { max-width: 100%; padding: 0; }
+      body { background: #FFFFFF; color: #000000; }
+    }
+  </style>
+</head>
+<body data-scope="all">
+  <!-- Optional 12-Column Swiss Grid Guide Overlay -->
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="grid-overlay-inner">
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- ======================================================================
+         LEFT FIXED NAVIGATION SIDEBAR
+         ====================================================================== -->
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2.5" y="2.5" width="19" height="19" />
+            <line x1="2.5" y1="9.5" x2="21.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="9.5" y2="21.5" />
+            <rect x="13" y="13" width="5" height="5" fill="var(--accent-vermilion)" stroke="none" />
+          </svg>
+          <div class="brand-meta">
+            <span class="brand-code">ACL 2027 // PLAN</span>
+            <span class="brand-sub">GRAPHDIFFPLAN</span>
+          </div>
+        </div>
+        <span class="blueprint-pill">ARR</span>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div>
+          <div class="nav-group-label">
+            <span>时间规划视图</span>
+            <span>SCHEDULE</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#sec-overview" class="active">
+                <span class="nav-idx">§01</span>
+                <span>总览与截稿倒计时</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#sec-timeline">
+                <span class="nav-idx">§02</span>
+                <span>投稿时间轴 / 甘特图</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#sec-milestones">
+                <span class="nav-idx">§03</span>
+                <span>四道硬性里程碑</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-group-label">
+            <span>数据集专题槽</span>
+            <span>GRAPH50</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#sec-dataset">
+                <span class="nav-idx">§04</span>
+                <span>Graph50 数据集总览</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+            <li class="nav-item sub">
+              <a href="#ds-background">
+                <span class="nav-idx">4.1</span>
+                <span>构造背景与动机</span>
+              </a>
+            </li>
+            <li class="nav-item sub">
+              <a href="#ds-method">
+                <span class="nav-idx">4.2</span>
+                <span>构造方法与闭环</span>
+              </a>
+            </li>
+            <li class="nav-item sub">
+              <a href="#ds-dist">
+                <span class="nav-idx">4.3</span>
+                <span>数据分布与划分</span>
+              </a>
+            </li>
+            <li class="nav-item sub">
+              <a href="#ds-cases">
+                <span class="nav-idx">4.4</span>
+                <span>六大领域 Case 展示</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-group-label">
+            <span>待填扩展槽位</span>
+            <span>SLOTS</span>
+          </div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#sec-slot-b">
+                <span class="nav-idx">§05</span>
+                <span>实验三线表矩阵槽</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#sec-slot-c">
+                <span class="nav-idx">§06</span>
+                <span>清单与日志流槽</span>
+                <span class="nav-dot"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-group-label">
+            <span>ACL 2027 官方日历</span>
+            <span>DATES</span>
+          </div>
+          <div class="sidebar-meta-box">
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">ARR DDL</span>
+              <span class="sidebar-meta-val urgent">2027-01-04 AoE</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">北京时间</span>
+              <span class="sidebar-meta-val urgent">01-05 19:59</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">审稿注册</span>
+              <span class="sidebar-meta-val">2027-01-06</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">Rebuttal</span>
+              <span class="sidebar-meta-val">02-14 ~ 02-18</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">Commit</span>
+              <span class="sidebar-meta-val">2027-03-15</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">Notify</span>
+              <span class="sidebar-meta-val">2027-05-07</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">Kyoto</span>
+              <span class="sidebar-meta-val">08-17 ~ 08-22</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>排版密度</span>
+        <div class="seg-control" role="group" aria-label="Layout Density">
+          <button class="seg-btn active" data-density-btn="comfortable">舒适</button>
+          <button class="seg-btn" data-density-btn="compact">紧凑</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         RIGHT WORKSPACE
+         ====================================================================== -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="coord-tag">
+            <strong>ACL 2027</strong> // SCHEDULE &amp; GRAPH50 DATASET
+          </div>
+        </div>
+
+        <div class="topbar-strip" aria-label="Live Status Strip">
+          <div class="strip-cell">
+            <span class="strip-label">ARR T-Minus</span>
+            <span class="strip-val accent" id="topCountdown">-- D : -- H : -- M</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-label">Graph50</span>
+            <span class="strip-val">4,343 TASKS · 6–50 STEPS</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-label">Gate 1</span>
+            <span class="strip-val">12/23 算法+数据冻结</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="seg-control" role="group" aria-label="Canvas Scope">
+            <button class="seg-btn active" data-scope-btn="all">全览</button>
+            <button class="seg-btn" data-scope-btn="timeline">时间图</button>
+            <button class="seg-btn" data-scope-btn="dataset">数据集</button>
+          </div>
+
+          <button class="icon-btn" id="gridToggleBtn" title="切换 12 栏参考网格线">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="3" width="18" height="18" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+              <line x1="15" y1="3" x2="15" y2="21" />
+            </svg>
+            <span>网格线</span>
+          </button>
+
+          <button class="icon-btn" id="themeToggleBtn" title="切换浅色/深色模式">
+            <svg id="themeIconSun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span id="themeToggleLabel">深色</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="canvas-wrap">
+        <!-- ==================================================================
+             §01 HERO MASTHEAD & LIVE COUNTDOWN
+             ================================================================== -->
+        <section id="sec-overview" class="section scope-timeline">
+          <div class="hero-grid">
+            <div class="hero-left">
+              <div class="hero-title-block">
+                <div class="hero-kicker">
+                  <span class="hero-kicker-line"></span>
+                  <span>§ 01 · ACL 2027 (KYOTO) · VIA ARR JAN 2027 CYCLE</span>
+                </div>
+
+                <h1 class="hero-headline">
+                  Beyond Sequential Planning: Exploiting Diffusion Language Models for Complex Tool-Graph Planning
+                </h1>
+
+                <p class="hero-subline">
+                  17 天冲刺投稿时间图（2026-12-20 → 2027-01-05 19:59 北京时间）、ARR→ACL 全周期节点，以及核心基准 <strong>Graph50（4,343 题 · 6–50 步）</strong> 的完整构造档案。
+                </p>
+              </div>
+
+              <div class="hero-meta-bar">
+                <div class="meta-cell">
+                  <span class="meta-k">Target Venue</span>
+                  <span class="meta-v">ACL 2027 · Long Paper</span>
+                  <span class="meta-v sub">Kyoto, Japan · 8 pp + Lim.</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-k">ARR Hard Deadline</span>
+                  <span class="meta-v" style="color: var(--accent-vermilion);">2027-01-04 23:59 AoE</span>
+                  <span class="meta-v sub">北京时间 01-05 19:59</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-k">Dataset Asset</span>
+                  <span class="meta-v">Graph50 · 4,343 Tasks</span>
+                  <span class="meta-v sub">6 Domains · 159 Tools · 50 Steps</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="countdown-header">
+                <span>ARR Jan 2027 Countdown</span>
+                <span class="live-badge"><i></i>LIVE · AOE</span>
+              </div>
+
+              <div class="countdown-digits" aria-label="Live Countdown to ACL 2027 ARR Deadline">
+                <div class="cd-unit primary">
+                  <span class="cd-num" id="cdDays">--</span>
+                  <span class="cd-lbl">Days</span>
+                </div>
+                <div class="cd-unit">
+                  <span class="cd-num" id="cdHours">--</span>
+                  <span class="cd-lbl">Hours</span>
+                </div>
+                <div class="cd-unit">
+                  <span class="cd-num" id="cdMins">--</span>
+                  <span class="cd-lbl">Mins</span>
+                </div>
+                <div class="cd-unit">
+                  <span class="cd-num" id="cdSecs">--</span>
+                  <span class="cd-lbl">Secs</span>
+                </div>
+              </div>
+
+              <div class="deadline-note">
+                <span>审稿人注册截止：2027-01-06</span>
+                <span>ACL Commitment：2027-03-15</span>
+              </div>
+
+              <div class="phase-rail-wrap">
+                <div class="phase-rail-top">
+                  <span>冲刺四阶段 + 审稿周期</span>
+                  <span>CURRENT: P01</span>
+                </div>
+                <div class="phase-segments">
+                  <div class="phase-seg is-now">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">P1 冻结</span>
+                  </div>
+                  <div class="phase-seg">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">P2 主实验</span>
+                  </div>
+                  <div class="phase-seg">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">P3 消融</span>
+                  </div>
+                  <div class="phase-seg">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">P4 提交</span>
+                  </div>
+                  <div class="phase-seg is-buffer">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">ARR→ACL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             §02 ACL 2027 TIMELINE & GANTT CHART
+             ================================================================== -->
+        <section id="sec-timeline" class="section scope-timeline">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">§ 02</span>
+              <h2 class="section-title">ACL 2027 投稿时间轴与甘特图</h2>
+              <span class="section-subtitle">Sprint (17 Days) &amp; Full ARR→ACL Lifecycle</span>
+            </div>
+
+            <div class="section-controls">
+              <div class="gantt-legend">
+                <span class="legend-item"><i class="lg-swatch critical"></i>关键路径（算法/实验）</span>
+                <span class="legend-item"><i class="lg-swatch parallel"></i>并行轨道（数据/工程）</span>
+                <span class="legend-item"><i class="lg-swatch writing"></i>论文写作与合规</span>
+                <span class="legend-item"><i class="lg-swatch post"></i>审稿/周期阶段</span>
+                <span class="legend-item"><i class="lg-diamond"></i>硬里程碑</span>
+              </div>
+
+              <div class="seg-control" role="group" aria-label="Gantt Scale">
+                <button class="seg-btn active" data-scale-btn="sprint">冲刺投稿 · 按日 (12/20–01/05)</button>
+                <button class="seg-btn" data-scale-btn="lifecycle">全周期 · 按月 (26/12–27/08)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gantt-container">
+            <div class="gantt-table" id="ganttTable"></div>
+
+            <div class="gantt-inspector" id="ganttInspector">
+              <span class="insp-badge" id="inspBadge">提示</span>
+              <div class="insp-text" id="inspText"></div>
+              <span class="insp-dates" id="inspDates"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             §03 MILESTONE RAIL (FOUR HARD GATES)
+             ================================================================== -->
+        <section id="sec-milestones" class="section scope-timeline">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">§ 03</span>
+              <h2 class="section-title">四道硬性里程碑（Hard Gates）</h2>
+              <span class="section-subtitle">Go / No-Go Freeze Checkpoints</span>
+            </div>
+            <span class="section-subtitle">STRICT FREEZE DISCIPLINE</span>
+          </div>
+
+          <div class="milestone-grid">
+            <article class="ms-card is-current">
+              <div class="ms-top">
+                <span>M1 · 2026-12-23 (周三)</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">算法与 50 步数据冻结</h3>
+              <p class="ms-desc">
+                自适应并行去噪在 30 步四项 F1 全面领先全局最低熵；Graph50 4,343 题按语义簇完成防泄漏划分（Dev 180 / Test 480），50 步画布与 DP 求解器提速通过验证。
+              </p>
+              <div class="ms-bottom">
+                <span>GATE 01 · CODE FREEZE</span>
+                <span>DAY 4</span>
+              </div>
+            </article>
+
+            <article class="ms-card">
+              <div class="ms-top">
+                <span>M2 · 2027-01-01 (周五)</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">全量实验封板入稿</h3>
+              <p class="ms-desc">
+                50 步 3 种子主表、复杂度扩展曲线、同求解器 AR &amp; DiG-Plan 竞品对照、双向注意力干预、并行粒度消融及长度外推全部跑完，停止新开 GPU 任务。
+              </p>
+              <div class="ms-bottom">
+                <span>GATE 02 · EXP FREEZE</span>
+                <span>DAY 13</span>
+              </div>
+            </article>
+
+            <article class="ms-card is-ddl">
+              <div class="ms-top">
+                <span>M3 · 2027-01-05 19:59 CST</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">ARR 正式截稿提交</h3>
+              <p class="ms-desc">
+                目标 01-04 晚提前上传首版 PDF、匿名代码包与 ARR Checklist（留 24h 缓冲）；01-05 19:59（01-04 AoE）终稿锁定；01-06 完成全体作者审稿人注册。
+              </p>
+              <div class="ms-bottom">
+                <span>GATE 03 · HARD DDL</span>
+                <span>DAY 17</span>
+              </div>
+            </article>
+
+            <article class="ms-card">
+              <div class="ms-top">
+                <span>M4 · 2027-02-14 ~ 03-15</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">Rebuttal 与 Commit</h3>
+              <p class="ms-desc">
+                02-06 审稿截止 → 02-14~18 Author Response 窗口补回应实验 → 03-09 发布 Meta-Review → 03-15 前 Commit 至 ACL 2027（05-07 放榜，05-21 Camera-Ready）。
+              </p>
+              <div class="ms-bottom">
+                <span>GATE 04 · POST-ARR</span>
+                <span>KYOTO 08/20</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             §04 DEDICATED DATASET SECTION: GRAPH50 (SEMANTIC TOOLGRAPH)
+             ================================================================== -->
+        <section id="sec-dataset" class="section scope-dataset">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">§ 04</span>
+              <h2 class="section-title">核心数据集专题：Graph50（Semantic ToolGraph）</h2>
+              <span class="section-subtitle">Paper Contribution 1 · 构造背景 / 方法 / 分布 / 六领域 Case</span>
+            </div>
+            <span class="section-subtitle">SYNCED 2026-12-17 · 100% REPLAY VERIFIED</span>
+          </div>
+
+          <!-- Top 6-Column Verified Dataset KPI Strip -->
+          <div class="ds-kpi-strip" aria-label="Graph50 Core Metrics">
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Total Validated</span>
+              <span class="ds-kpi-val accent">4,343</span>
+              <span class="ds-kpi-sub">旧库 3,024 + 新增 1,319</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Call Horizon</span>
+              <span class="ds-kpi-val">6–50</span>
+              <span class="ds-kpi-sub">31–50步 560 题 · 50步 56 题</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Domains / Tools</span>
+              <span class="ds-kpi-val slate">6 / 159</span>
+              <span class="ds-kpi-sub">单题最多 32 种不同工具</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Repeated Calls</span>
+              <span class="ds-kpi-val">86.7%</span>
+              <span class="ds-kpi-sub">3,767 题（31–50步 100%）</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Repair Recovery</span>
+              <span class="ds-kpi-val">48.7%</span>
+              <span class="ds-kpi-sub">新增中 642/1,319 经返修通过</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi-lbl">Audit Quality</span>
+              <span class="ds-kpi-val">100%</span>
+              <span class="ds-kpi-sub">自然/忠实/实用均 ≥4/5 分</span>
+            </div>
+          </div>
+
+          <!-- ────────────────────────────────────────────────────────────────
+               4.1 构造背景与实证动机
+               ──────────────────────────────────────────────────────────────── -->
+          <div id="ds-background" class="subsection">
+            <div class="sub-head">
+              <div class="section-title-group">
+                <span class="section-num">4.1</span>
+                <h3 class="sub-title">构造背景与实证动机</h3>
+                <span class="section-subtitle">Why Build Graph50 on Top of TaskBench / GSM8K / MoMA?</span>
+              </div>
+              <span class="section-subtitle">EMPIRICAL GAPS IN EXISTING BENCHMARKS</span>
+            </div>
+
+            <div class="split-7-5">
+              <!-- Left 7 cols: Three Empirical Gaps -->
+              <div class="frame">
+                <div class="frame-head">
+                  <span class="frame-label vermilion">现有基准的三处定量缺口（已对 17,331 条 TaskBench 全量审计）</span>
+                  <span class="frame-tag">MOTIVATION</span>
+                </div>
+                <div class="frame-body">
+                  <div class="bg-findings">
+                    <div class="finding-item">
+                      <span class="finding-idx">01</span>
+                      <div class="finding-body">
+                        <h4>图规模与拓扑复杂度极低：真实多分支合流图几乎稀缺</h4>
+                        <p>
+                          全量审计 <strong>TaskBench（17,331 条）</strong> 显示：<strong>84.4%</strong> 的任务仅有 1–4 步，仅 <strong>7.0%</strong> 达到 6 步，最长仅 8 步。在 Multimedia 与 HuggingFace（13,013 条）中，同时满足“≥6 步 + 多上游汇合 + 唯一最终交付 + 中间结果复用”的任务仅有 <strong>78 条（0.6%）</strong>，无法有效拉大扩散规划与自回归规划的复杂度差异。
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="finding-item">
+                      <span class="finding-idx">02</span>
+                      <div class="finding-body">
+                        <h4>单工具种子高度重复：仅靠文本哈希无法阻断语义泄漏</h4>
+                        <p>
+                          使用 <code>BGE-small-en-v1.5</code> 与工具图结构联合聚类（余弦阈值 0.90），17,331 条原始种子实际仅归并为 <strong>12,751 个独立需求簇</strong>。其中 6,361 条单工具种子的合并率高达 <strong>65.71%</strong>（缩至 2,181 簇），而链式（3.97%）与原生 DAG（1.79%）保留更高多样性。这一发现直接指导 Graph50 改用<strong>语义簇隔离采样与划分</strong>。
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="finding-item">
+                      <span class="finding-idx">03</span>
+                      <div class="finding-body">
+                        <h4>同类型参数歧义爆炸 &amp; 官方集合评测盲区</h4>
+                        <p>
+                          复杂工具图的真正难点在“选对工具之后”：穷举实测表明，即便固定全部正确工具与调用顺序，8 步题 <code>R1764010</code> 仍有 <strong>1,411,200</strong> 种类型合法参数接法（仅 1 种满足语义），9 步题 <code>T6841004</code> 有 <strong>260,742</strong> 种。且 TaskBench 官方采用按工具名去重的集合 F1，在 <strong>86.7% 含重复调用</strong> 的长图中会严重掩盖漏调用与错绑定。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 5 cols: Benchmark Contrast Table + Tufte Note -->
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="frame">
+                  <div class="frame-head">
+                    <span class="frame-label slate">原版 TaskBench vs Graph50 核心指标对照</span>
+                    <span class="frame-tag">COMPARISON</span>
+                  </div>
+                  <div class="booktabs-wrap">
+                    <table class="booktabs">
+                      <thead>
+                        <tr>
+                          <th>维度</th>
+                          <th>TaskBench (原版)</th>
+                          <th>Graph50 (Ours)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="strong">调用步数</td>
+                          <td class="mono-cell">1–8 步（84.4% ≤4）</td>
+                          <td class="mono-cell strong" style="color:var(--accent-vermilion);">6–50 步（560题 &gt;30）</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">复杂 DAG 占比</td>
+                          <td class="mono-cell">0.6% (78/13,013)</td>
+                          <td class="mono-cell strong">全量含分支/合流/复用</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">重复工具调用</td>
+                          <td class="mono-cell">集合去重不区分</td>
+                          <td class="mono-cell strong">86.7%（31–50步 100%）</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">原始数据来源</td>
+                          <td>HF / MM / Daily</td>
+                          <td class="strong">TaskBench + GSM8K + MoMA</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">验证与评测</td>
+                          <td>计划集合 F1（无执行）</td>
+                          <td class="strong">TaskBench F1 + 实例 F1 + 符号/真实执行</td>
+                        </tr>
+                        <tr>
+                          <td class="strong">去重防泄漏</td>
+                          <td>文本/ID 去重</td>
+                          <td class="strong">BGE 语义簇 + 成对语义判重</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="tufte-note">
+                  <span class="tn-head">演进路线说明（阶段一 → 阶段二 → 阶段三）</span>
+                  数据集历经三代演进：① 早期 100 题手工改造（STG v0.1）→ ② 程序化合成 6–10 步可控原型（用于双向注意力机制验证）→ ③ <strong>批量真实种子改造（Graph50，4,343 题）</strong>，既继承公开基准的真实业务多样性，又在长度与耦合度上实现数量级跃升。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ────────────────────────────────────────────────────────────────
+               4.2 构造方法与质量闭环
+               ──────────────────────────────────────────────────────────────── -->
+          <div id="ds-method" class="subsection">
+            <div class="sub-head">
+              <div class="section-title-group">
+                <span class="section-num">4.2</span>
+                <h3 class="sub-title">构造方法、五类图变换与质量闭环</h3>
+                <span class="section-subtitle">Automated Pipeline on D1 (200 Concurrency · gemini-4-neon-bd xhigh)</span>
+              </div>
+              <span class="section-subtitle">PROGRAM EXECUTION + INDEPENDENT AUDIT + REPAIR</span>
+            </div>
+
+            <!-- 6-Stage Production Pipeline Rail -->
+            <div class="pipeline-rail" aria-label="Graph50 Production Pipeline">
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 01</span>
+                <span class="pipe-title">多源语义簇采样</span>
+                <p class="pipe-desc">基于 12,751 独立语义簇抽样 TaskBench（优先链式/DAG），联合 GSM8K 算术链与 MoMA 真实馆藏，禁止同簇跨题复用。</p>
+                <span class="pipe-foot">本轮规划 4,677 任务 · 7,266 簇</span>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 02</span>
+                <span class="pipe-title">五类拓扑改造生成</span>
+                <p class="pipe-desc">按目标步数档（9 档，含精确 50 步配额）指定改造算子，由 <code>gemini-4-neon-bd (xhigh)</code> 同步产出自然需求与结构化调用图。</p>
+                <span class="pipe-foot">200 并发 · 1s 无限重试</span>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 03</span>
+                <span class="pipe-title">程序回放与执行校验</span>
+                <p class="pipe-desc">确定性检查步数落档、无环引用、输入全覆盖、类型匹配与最终输出回放；数值题额外过 3 组输入扰动测试。</p>
+                <span class="pipe-foot">4,649/4,677 可执行通过</span>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 04</span>
+                <span class="pipe-title">独立语义复核</span>
+                <p class="pipe-desc">独立审稿 Prompt 严格打分：<code>natural / faithful / useful</code> 均须 ≥4/5，且 <code>exact / grounded / method</code> 全真。</p>
+                <span class="pipe-foot">过滤生硬拼凑与冗余步</span>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 05</span>
+                <span class="pipe-title">针对性返修闭环</span>
+                <p class="pipe-desc">首轮未通过校验或审稿的草稿携带具体意见进入重写与二次独立复审，显著提升复杂长图的业务自然度。</p>
+                <span class="pipe-foot">挽回 642 题（占新增 48.7%）</span>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">STEP 06</span>
+                <span class="pipe-title">向量去重与全量回放</span>
+                <p class="pipe-desc">融合原文与掩码向量检索全库最近邻，余弦 ≥0.90 触发成对语义判重；全库 4,343 题统一二次回放落盘。</p>
+                <span class="pipe-foot">最大余弦 0.9175 · 零冲突</span>
+              </div>
+            </div>
+
+            <!-- 5 Graph Transformation Methods + Domain Execution Table -->
+            <div class="split-7-5">
+              <div class="frame">
+                <div class="frame-head">
+                  <span class="frame-label slate">五种工具图结构改造算子与实测产量</span>
+                  <span class="frame-tag">5 TRANSFORMATIONS</span>
+                </div>
+                <div class="booktabs-wrap">
+                  <table class="booktabs">
+                    <thead>
+                      <tr>
+                        <th>改造方法</th>
+                        <th>核心图拓扑机制</th>
+                        <th class="num">全库 (4,343)</th>
+                        <th class="num">31–50步</th>
+                        <th class="num">本轮保留率</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="strong">单源细化<br><code>expand</code></td>
+                        <td>将单条抽象种子展开为多分支细粒度子图（如摘要同时服务热线与手册）</td>
+                        <td class="num mono-cell strong">3,149</td>
+                        <td class="num mono-cell">90</td>
+                        <td class="num mono-cell" style="color:var(--accent-moss);">37.4% (321/858)</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">跨分支依赖<br><code>cross</code></td>
+                        <td>分支 A 的中间产物参与分支 B 决策并保留自身用途，强考验双向全局约束</td>
+                        <td class="num mono-cell strong">388</td>
+                        <td class="num mono-cell strong" style="color:var(--accent-vermilion);">161</td>
+                        <td class="num mono-cell">31.8% (328/1,031)</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">后端汇合<br><code>merge</code></td>
+                        <td>两条独立来源分支分别加工后在末端交叉比较、瓶颈约束或联合交付</td>
+                        <td class="num mono-cell strong">339</td>
+                        <td class="num mono-cell">108</td>
+                        <td class="num mono-cell">27.0% (272/1,007)</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">共享前缀<br><code>prefix</code></td>
+                        <td>两道任务复用同一上游加工结果（共享底图/共享译文）后再分叉交付</td>
+                        <td class="num mono-cell strong">304</td>
+                        <td class="num mono-cell">106</td>
+                        <td class="num mono-cell">26.9% (248/923)</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">递归组合<br><code>recursive</code></td>
+                        <td>三道种子与多份素材多级嵌套汇总，专门构建 30–50 步多汇合超长 DAG</td>
+                        <td class="num mono-cell strong">163</td>
+                        <td class="num mono-cell">95</td>
+                        <td class="num mono-cell">17.5% (150/858)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="frame">
+                <div class="frame-head">
+                  <span class="frame-label ochre">六领域离线验证机制与双口径评测</span>
+                  <span class="frame-tag">VERIFICATION</span>
+                </div>
+                <div class="booktabs-wrap">
+                  <table class="booktabs">
+                    <thead>
+                      <tr>
+                        <th>领域</th>
+                        <th>验证机制</th>
+                        <th>真实运算</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="strong">图像 / 音视频 / 文档</td>
+                        <td>符号执行与数据来源追踪（比较操作表达式与实参顺序）</td>
+                        <td class="mono-cell">符号追踪</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">日常服务 (Daily)</td>
+                        <td>本地离线服务模拟与操作回执链追踪</td>
+                        <td class="mono-cell">模拟回执</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">数值分析 (GSM8K)</td>
+                        <td>精确有理数运算 + 3 组正数扰动验证防硬编码</td>
+                        <td class="mono-cell" style="color:var(--accent-moss);">✓ 真实计算</td>
+                      </tr>
+                      <tr>
+                        <td class="strong">档案检索 (MoMA)</td>
+                        <td>本地馆藏快照两跳真实实体/字段查询与比较</td>
+                        <td class="mono-cell" style="color:var(--accent-moss);">✓ 真实检索</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="frame-body" style="padding-top:12px;">
+                  <div class="tufte-note">
+                    <span class="tn-head">论文双口径评测协议（12-17 确认）</span>
+                    <strong>主表</strong>沿用 TaskBench 官方四项集合指标（<code>n-F1 / e-F1 / t-F1 / v-F1</code>，以 <code>e-F1</code> 与 <code>v-F1</code> 为主指标）；<strong>附表</strong>新增<strong>区分调用实例与参数位置的精确 F1</strong> 及 <strong>Symbolic Execution Accuracy</strong>，杜绝重复工具调用下的评分虚高。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ────────────────────────────────────────────────────────────────
+               4.3 数据分布与防泄漏划分规划
+               ──────────────────────────────────────────────────────────────── -->
+          <div id="ds-dist" class="subsection">
+            <div class="sub-head">
+              <div class="section-title-group">
+                <span class="section-num">4.3</span>
+                <h3 class="sub-title">全库数据分布与正式划分规划</h3>
+                <span class="section-subtitle">4,343 Validated Tasks · Exact Breakdown by Horizon &amp; Domain</span>
+              </div>
+              <span class="section-subtitle">NOT YET SPLIT · CLUSTER-ISOLATED SPLIT DUE 12/23</span>
+            </div>
+
+            <div class="split-6-6">
+              <!-- Left Chart: Length Horizon Distribution -->
+              <div class="frame">
+                <div class="frame-head">
+                  <span class="frame-label vermilion">按工具调用步数分档分布（全库 4,343 题）</span>
+                  <span class="frame-tag">深色 = 总量 · 红条 = 含重复调用</span>
+                </div>
+                <div class="frame-body">
+                  <div class="dist-list" id="horizonChart"></div>
+                  <div class="tufte-note" style="margin-top:16px;">
+                    <span class="tn-head">结构难度特征</span>
+                    16 步以上长图合计 <strong>2,519 题（58.0%）</strong>；31–50 步超长图 <strong>560 题</strong>（其中恰好 50 步 <strong>56 题</strong>：数值 23、档案 18、音视频 7、图像 5、日常 2、文档 1），且 31 步以上 <strong>100% 包含重复工具调用</strong>。
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Chart: 6-Domain Distribution -->
+              <div class="frame">
+                <div class="frame-head">
+                  <span class="frame-label slate">按六大任务领域分布（全库 vs 31–50 步超长图）</span>
+                  <span class="frame-tag">石青 = 全库 · 红段 = 31–50 步</span>
+                </div>
+                <div class="frame-body">
+                  <div class="dist-list" id="domainChart"></div>
+                  <div class="tufte-note" style="margin-top:16px;">
+                    <span class="tn-head">防混杂预警（正式评测关键约束）</span>
+                    31–50 步的 560 题中，<strong>数值分析（209）与档案检索（82）合计占 52.0%</strong>。做 Exp2 复杂度扩展曲线时，必须同时报告<strong>分档均值</strong>与<strong>同领域/同改造方式匹配对比</strong>，防止领域构成变化混淆长度效应。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Planned Official Split Blueprint -->
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label">正式训练 / 开发 / 盲测划分规划（Phase 1 · 12/23 前按语义簇冻结）</span>
+                <span class="frame-tag">剔除已训 856 + 开发 8 + 验证 70 → 干净池 3,409 题</span>
+              </div>
+              <div class="frame-body" style="padding-top:14px;">
+                <p style="font-size:12.5px; color:var(--ink-secondary); line-height:1.6;">
+                  所有划分严格以 <strong>TaskBench 原始需求语义簇</strong> 与 <strong>跨簇高相似近邻</strong> 为原子单位隔离；跨分区多种子题整体移出盲测候选，确保零语义泄漏与零参考图重叠。
+                </p>
+                <div class="split-plan-bar">
+                  <div class="sp-seg train">
+                    <span class="sp-k">Train Set</span>
+                    <span class="sp-v">3,000 – 3,600</span>
+                    <span class="sp-s">6–50 步混合训练（含历史 856 题回归起点重训）</span>
+                  </div>
+                  <div class="sp-seg dev">
+                    <span class="sp-k">New Dev Set</span>
+                    <span class="sp-v">180 题</span>
+                    <span class="sp-s">6 档 × 30 · 调参与选规则</span>
+                  </div>
+                  <div class="sp-seg test">
+                    <span class="sp-k">Blind Test Set</span>
+                    <span class="sp-v">480 题</span>
+                    <span class="sp-s">6 档 × 80 · 正式主表盲测</span>
+                  </div>
+                  <div class="sp-seg diag">
+                    <span class="sp-k">Legacy Diag</span>
+                    <span class="sp-v">70 题</span>
+                    <span class="sp-s">冻结历史对照</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ────────────────────────────────────────────────────────────────
+               4.4 详细 CASE 展示（六大领域真实样例交互浏览器）
+               ──────────────────────────────────────────────────────────────── -->
+          <div id="ds-cases" class="subsection">
+            <div class="sub-head">
+              <div class="section-title-group">
+                <span class="section-num">4.4</span>
+                <h3 class="sub-title">六大领域真实 Case 深度展示（原题种子 → 改造 DAG 全流程）</h3>
+                <span class="section-subtitle">Interactive 6-Case Explorer · 6 Domains · 5 Methods · 8 to 50 Steps</span>
+              </div>
+              <span class="section-subtitle">CLICK TAB TO INSPECT EACH CASE</span>
+            </div>
+
+            <div>
+              <div class="case-tabs" id="caseTabs" role="tablist" aria-label="Graph50 6-Domain Case Tabs"></div>
+              <div class="case-stage" id="caseStage" role="tabpanel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             §05–§06 REMAINING EXTENSIBLE EMPTY SLOTS
+             ================================================================== -->
+        <section id="sec-slot-b" class="section scope-pending">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">§ 05</span>
+              <h2 class="section-title">实验三线表矩阵槽</h2>
+              <span class="section-subtitle">Reserved Slot · 待后续填充 Exp 1–6 状态与指标</span>
+            </div>
+            <span class="section-subtitle">EMPTY SLOT</span>
+          </div>
+
+          <div class="frame">
+            <div class="frame-head">
+              <span class="frame-label">SLOT B1 · 结构化实验追踪表</span>
+              <span class="frame-tag">PENDING</span>
+            </div>
+            <div class="booktabs-wrap">
+              <table class="booktabs" aria-label="Empty Experiment Table Slot">
+                <thead>
+                  <tr>
+                    <th style="width: 72px;">ID</th>
+                    <th>COL 01 · EXPERIMENT</th>
+                    <th>COL 02 · SCOPE</th>
+                    <th>COL 03 · STATUS</th>
+                    <th class="num">COL 04 · E-F1</th>
+                    <th class="num">COL 05 · V-F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono-cell">E-01</td>
+                    <td><div class="slot-bar sm" style="width: 68%"></div></td>
+                    <td><div class="slot-bar sm" style="width: 48%"></div></td>
+                    <td><span class="pill-wire">SLOT</span></td>
+                    <td class="num mono-cell">— —</td>
+                    <td class="num mono-cell">— —</td>
+                  </tr>
+                  <tr>
+                    <td class="mono-cell">E-02</td>
+                    <td><div class="slot-bar sm" style="width: 80%"></div></td>
+                    <td><div class="slot-bar sm" style="width: 56%"></div></td>
+                    <td><span class="pill-wire">SLOT</span></td>
+                    <td class="num mono-cell">— —</td>
+                    <td class="num mono-cell">— —</td>
+                  </tr>
+                  <tr>
+                    <td class="mono-cell">E-03</td>
+                    <td><div class="slot-bar sm" style="width: 62%"></div></td>
+                    <td><div class="slot-bar sm" style="width: 44%"></div></td>
+                    <td><span class="pill-wire">SLOT</span></td>
+                    <td class="num mono-cell">— —</td>
+                    <td class="num mono-cell">— —</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-slot-c" class="section scope-pending">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-num">§ 06</span>
+              <h2 class="section-title">清单与日志流槽</h2>
+              <span class="section-subtitle">Reserved Slot · 待后续填充投稿 Checklist 与每日记录</span>
+            </div>
+            <span class="section-subtitle">EMPTY SLOT</span>
+          </div>
+
+          <div class="split-6-6">
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label">SLOT C1 · 检查清单容器</span>
+                <span class="frame-tag">PENDING</span>
+              </div>
+              <div class="frame-body">
+                <div class="check-list">
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <div class="slot-bar sm" style="flex:1; max-width: 72%"></div>
+                    <span class="pill-wire">SLOT</span>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <div class="slot-bar sm" style="flex:1; max-width: 84%"></div>
+                    <span class="pill-wire">SLOT</span>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <div class="slot-bar sm" style="flex:1; max-width: 64%"></div>
+                    <span class="pill-wire">SLOT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label vermilion">SLOT C2 · 进展与决策流容器</span>
+                <span class="frame-tag">PENDING</span>
+              </div>
+              <div class="frame-body">
+                <div class="log-stream">
+                  <div class="log-entry latest">
+                    <span class="log-date">YYYY-MM-DD · ENTRY SLOT</span>
+                    <div class="slot-bar sm" style="width: 84%"></div>
+                  </div>
+                  <div class="log-entry">
+                    <span class="log-date">YYYY-MM-DD · ENTRY SLOT</span>
+                    <div class="slot-bar sm" style="width: 72%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          <span>ACL 2027 (KYOTO) · GRAPHDIFFPLAN &amp; GRAPH50 WORKBENCH</span>
+          <span>4,343 VERIFIED TASKS · ARR DDL 2027-01-04 23:59 AOE (01-05 19:59 CST)</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      /* ----------------------------------------------------------------------
+         1. LIVE COUNTDOWN (2027-01-04 23:59:59 AoE = 2027-01-05 19:59:59 CST)
+         ---------------------------------------------------------------------- */
+      const DEADLINE_UTC_MS = Date.UTC(2027, 0, 5, 11, 59, 59);
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins");
+      const cdSecs = document.getElementById("cdSecs");
+      const topCountdown = document.getElementById("topCountdown");
+
+      function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); }
+
+      function updateCountdown() {
+        const diff = Math.max(0, DEADLINE_UTC_MS - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = pad2(d);
+        cdHours.textContent = pad2(h);
+        cdMins.textContent = pad2(m);
+        cdSecs.textContent = pad2(s);
+        topCountdown.textContent = `${pad2(d)} D : ${pad2(h)} H : ${pad2(m)} M`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         2. THEME / DENSITY / SCOPE / GRID CONTROLS
+         ---------------------------------------------------------------------- */
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeLabel = document.getElementById("themeToggleLabel");
+      const sunIcon = document.getElementById("themeIconSun");
+      const moonIcon = document.getElementById("themeIconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeLabel.textContent = isDark ? "浅色" : "深色";
+        sunIcon.style.display = isDark ? "block" : "none";
+        moonIcon.style.display = isDark ? "none" : "block";
+        try { localStorage.setItem("plan-layout-theme", theme); } catch (_) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem("plan-layout-theme"); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll("[data-density-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.setAttribute("data-density", btn.getAttribute("data-density-btn"));
+          document.querySelectorAll("[data-density-btn]").forEach((b) =>
+            b.classList.toggle("active", b === btn)
+          );
+        });
+      });
+
+      document.querySelectorAll("[data-scope-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          body.setAttribute("data-scope", btn.getAttribute("data-scope-btn"));
+          document.querySelectorAll("[data-scope-btn]").forEach((b) =>
+            b.classList.toggle("active", b === btn)
+          );
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      const gridBtn = document.getElementById("gridToggleBtn");
+      gridBtn.addEventListener("click", () => {
+        gridBtn.classList.toggle("active", body.classList.toggle("show-grid"));
+      });
+
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        body.classList.toggle("sidebar-open");
+      });
+
+      /* ----------------------------------------------------------------------
+         3. §02 GANTT TIMELINE RENDERER
+         ---------------------------------------------------------------------- */
+      const SPRINT_COLS = [
+        { major: "12/20", minor: "日", weekend: true },
+        { major: "12/21", minor: "一" },
+        { major: "12/22", minor: "二" },
+        { major: "12/23", minor: "三" },
+        { major: "12/24", minor: "四" },
+        { major: "12/25", minor: "五" },
+        { major: "12/26", minor: "六", weekend: true },
+        { major: "12/27", minor: "日", weekend: true },
+        { major: "12/28", minor: "一" },
+        { major: "12/29", minor: "二" },
+        { major: "12/30", minor: "三" },
+        { major: "12/31", minor: "四" },
+        { major: "01/01", minor: "五" },
+        { major: "01/02", minor: "六", weekend: true },
+        { major: "01/03", minor: "日", weekend: true },
+        { major: "01/04", minor: "一" },
+        { major: "01/05", minor: "DDL", ddl: true }
+      ];
+
+      function getSprintNowPct() {
+        const start = Date.UTC(2026, 11, 19, 16, 0, 0);
+        const end = Date.UTC(2027, 0, 5, 16, 0, 0);
+        const now = Date.now();
+        if (now <= start) return 0.6;
+        if (now >= end) return 99.4;
+        return ((now - start) / (end - start)) * 100;
+      }
+
+      const SPRINT_PHASES = [
+        {
+          title: "PHASE 1 · 算法破局与工程冻结",
+          span: "12/20 – 12/23 (4天)",
+          tracks: [
+            {
+              id: "1.1", name: "图结构感知自适应并行去噪", tag: "4090/5090", type: "critical",
+              start: 0, dur: 4, barText: "30步权重验证 → 四项超越全局最低熵", dates: "12/20 – 12/23",
+              detail: "复用已有 30 步 Dream LoRA，实现按显式依赖拓扑控制并行度与联动重遮罩；目标 e-F1/v-F1 稳定反超全局最低熵，12/23 冻结算法代码。",
+              milestone: { pos: 3.9, label: "M1 · 算法与数据冻结 (12/23)" }
+            },
+            {
+              id: "1.2", name: "Graph50 划分 + 50步画布/DP优化", tag: "D1 / CPU", type: "parallel",
+              start: 0, dur: 4, barText: "语义簇防泄漏切分 · 求解器提速 · 双口径评分", dates: "12/20 – 12/23",
+              detail: "并行在 D1/CPU 完成 4,343 题按语义簇切分（Dev 180 / Test 480），将画布与引用编码扩展到 50 步，优化多媒体 DP 求解器 12× 瓶颈并锁定双口径评分器。"
+            }
+          ]
+        },
+        {
+          title: "PHASE 2 · 50步主训练与竞品对照",
+          span: "12/24 – 12/28 (5天)",
+          tracks: [
+            {
+              id: "2.1", name: "50步全量 LoRA 训练（3种子）", tag: "4×80GB", type: "critical",
+              start: 4, dur: 2, barText: "Dream + Qwen3 BF16", dates: "12/24 – 12/25",
+              detail: "统一 50 步训练集与目录，完成 Dream-Coder-7B 与 Qwen3-8B 各 3 独立种子训练并在 Dev 180 校验。"
+            },
+            {
+              id: "2.2", name: "主实验 + 复杂度曲线 + DiG-Plan对照", tag: "480盲测", type: "critical",
+              start: 6, dur: 3, barText: "Exp1 主表 · Exp2 复杂度 · 同求解器AR / DiG-Plan", dates: "12/26 – 12/28",
+              detail: "480 盲测集完成主表与六档复杂度扩展实验；补齐同求解器 AR 与 DiG-Plan 范式公平对照。"
+            },
+            {
+              id: "2.3", name: "论文框架 + Intro / Related / Method 初稿", tag: "LaTeX", type: "writing",
+              start: 5, dur: 4, barText: "ACL模板 · 动机三段式 · Graph50 & Method", dates: "12/25 – 12/28",
+              detail: "搭建 ACL LaTeX，完成 Intro、Related Work（DiG-Plan / Bitter Lesson / DEMASK / OrchDAG）、Graph50 与 GraphDiffPlan 方法章节。"
+            }
+          ]
+        },
+        {
+          title: "PHASE 3 · 机制验证、消融与实验封板",
+          span: "12/29 – 01/01 (4天)",
+          tracks: [
+            {
+              id: "3.1", name: "机制干预 + 并行消融 + 外推/效率/二骨干", tag: "4×80GB", type: "critical",
+              start: 9, dur: 3, barText: "Exp3 双向干预 · Exp4 并行粒度 · Exp5/6 · 第二骨干", dates: "12/29 – 12/31",
+              detail: "完成下游注意力屏蔽干预、并行粒度 1/2/4/8/自适应消融、6–30→31–50 长度外推、延迟测量与第二骨干验证。"
+            },
+            {
+              id: "3.2", name: "图表定稿、显著性检验与实验章节", tag: "LaTeX", type: "writing",
+              start: 10, dur: 3, barText: "主架构图 · 复杂度曲线 · 统计检验 · 实验封板", dates: "12/30 – 01/01",
+              detail: "绘制架构图、复杂度曲线与案例去噪图，完成 paired bootstrap 与 Holm 校正；01/01 晚全面封板。",
+              milestone: { pos: 12.9, label: "M2 · 全量实验封板 (01/01)" }
+            }
+          ]
+        },
+        {
+          title: "PHASE 4 · 论文打磨、合规检查与提交",
+          span: "01/02 – 01/05 (4天)",
+          tracks: [
+            {
+              id: "4.1", name: "8页正文精修 + Limitations & Appendix", tag: "审稿自检", type: "writing",
+              start: 13, dur: 2, barText: "篇幅压实 · 逻辑/图表一致性 · 附录", dates: "01/02 – 01/03",
+              detail: "严格压至 ACL 8 页正文上限，补齐必需的 Limitations、Ethics Statement 与 Appendix。"
+            },
+            {
+              id: "4.2", name: "匿名代码包 + Checklist + 提前提交", tag: "OpenReview", type: "critical",
+              start: 15, dur: 2, barText: "01/04首交 · 01/05 19:59终稿", dates: "01/04 – 01/05 19:59 CST",
+              detail: "匿名排查、打包可复现代码与样本、填 ARR Checklist；01/04 晚提前首交留 24h 缓冲，01/05 19:59 截稿，01/06 注册审稿人。",
+              milestone: { pos: 16.75, label: "M3 · ARR 截稿 01/05 19:59 CST", hardDdl: true }
+            }
+          ]
+        }
+      ];
+
+      const LIFECYCLE_COLS = [
+        { major: "26/12", minor: "冲刺" }, { major: "27/01", minor: "截稿", ddl: true },
+        { major: "27/02", minor: "回复" }, { major: "27/03", minor: "Commit" },
+        { major: "27/04", minor: "评审" }, { major: "27/05", minor: "放榜" },
+        { major: "27/06", minor: "准备" }, { major: "27/07", minor: "准备" },
+        { major: "27/08", minor: "京都" }
+      ];
+
+      function getLifecycleNowPct() {
+        const start = Date.UTC(2026, 11, 1);
+        const end = Date.UTC(2027, 8, 1);
+        return Math.min(99.5, Math.max(0.5, ((Date.now() - start) / (end - start)) * 100));
+      }
+
+      const LIFECYCLE_PHASES = [
+        {
+          title: "STAGE A · 投稿冲刺与 ARR 提交", span: "2026-12 – 2027-01",
+          tracks: [{
+            id: "A1", name: "17天冲刺：算法 + 50步实验 + 论文成稿", tag: "冲刺期", type: "critical",
+            start: 0.62, dur: 0.55, barText: "12/20 – 01/05", dates: "2026-12-20 – 2027-01-05",
+            detail: "17 天完成算法冻结、50 步实验、8 页定稿与 01/05 19:59 提交；01/06 全体作者注册审稿人。",
+            milestone: { pos: 1.18, label: "ARR 截稿 01/04 AoE & 01/06 注册", hardDdl: true }
+          }]
+        },
+        {
+          title: "STAGE B · ARR 审稿与 Rebuttal", span: "2027-01 – 2027-03",
+          tracks: [
+            {
+              id: "B1", name: "同行评审期（同步预备补强实验）", tag: "ARR Review", type: "post",
+              start: 1.2, dur: 1.0, barText: "Reviews Due 02/06", dates: "2027-01-06 – 2027-02-06",
+              detail: "可补充第二骨干完整重训或真实可执行子集，为 Rebuttal 储备新实验。"
+            },
+            {
+              id: "B2", name: "Author Response（Rebuttal）窗口", tag: "关键窗口", type: "critical",
+              start: 2.45, dur: 0.25, barText: "02/14–18", dates: "2027-02-14 – 2027-02-18",
+              detail: "逐条回应审稿意见并补实验证据，争取提升 Meta-Review 推荐等级。",
+              milestone: { pos: 2.58, label: "Rebuttal 02/14 – 02/18" }
+            },
+            {
+              id: "B3", name: "Meta-Review 发布与 ACL Commitment", tag: "决策点", type: "parallel",
+              start: 3.25, dur: 0.30, barText: "03/09 → 03/15", dates: "2027-03-09 – 2027-03-15",
+              detail: "03/09 查看最终 ARR 审稿与 Meta-Review，03/15 截止前完成 ACL 2027 Commitment。",
+              milestone: { pos: 3.5, label: "ACL 2027 Commitment DDL (03/15)", hardDdl: true }
+            }
+          ]
+        },
+        {
+          title: "STAGE C · 放榜、终稿与京都参会", span: "2027-05 – 2027-08",
+          tracks: [
+            {
+              id: "C1", name: "录用通知 & Camera-Ready 终稿", tag: "终稿期", type: "writing",
+              start: 5.2, dur: 0.55, barText: "05/07 放榜 → 05/21 终稿", dates: "2027-05-07 – 2027-05-21",
+              detail: "05/07 放榜；05/21 完成终稿并准备开源 Graph50 题库与 GraphDiffPlan 代码。",
+              milestone: { pos: 5.7, label: "Camera-Ready DDL (05/21)" }
+            },
+            {
+              id: "C2", name: "ACL 2027 会议（日本京都）", tag: "Kyoto", type: "parallel",
+              start: 8.5, dur: 0.35, barText: "08/17–22", dates: "2027-08-17 – 2027-08-22",
+              detail: "Tutorials 08/17、Workshops 08/18–19、Main Conference 08/20–22，地点日本京都。",
+              milestone: { pos: 8.68, label: "ACL 2027 Main Conference (08/20–22)" }
+            }
+          ]
+        }
+      ];
+
+      const ganttTable = document.getElementById("ganttTable");
+      const inspBadge = document.getElementById("inspBadge");
+      const inspText = document.getElementById("inspText");
+      const inspDates = document.getElementById("inspDates");
+
+      function updateInspector(badge, title, detail, dates) {
+        inspBadge.textContent = badge;
+        inspText.innerHTML = `<strong>${title}</strong> — ${detail}`;
+        inspDates.textContent = dates;
+      }
+
+      function renderGantt(mode) {
+        const isSprint = mode === "sprint";
+        const cols = isSprint ? SPRINT_COLS : LIFECYCLE_COLS;
+        const phases = isSprint ? SPRINT_PHASES : LIFECYCLE_PHASES;
+        const total = cols.length;
+        const nowPct = isSprint ? getSprintNowPct() : getLifecycleNowPct();
+        ganttTable.style.setProperty("--cols", total);
+
+        let html = `
+          <div class="gantt-corner">
+            <span>${isSprint ? "阶段 / 并行任务轨道" : "ARR → ACL 全周期轨道"}</span>
+            <span>资源</span>
+          </div>
+          <div class="gantt-ruler">
+            ${cols.map((c) => `
+              <div class="ruler-cell ${c.weekend ? "is-weekend" : ""} ${c.ddl ? "is-ddl" : ""}">
+                <span class="ruler-major">${c.major}</span>
+                <span class="ruler-minor">${c.minor}</span>
+              </div>`).join("")}
+          </div>
+        `;
+
+        const colBgHtml = cols
+          .map((c) => `<div class="grid-col-bg ${c.weekend ? "is-weekend" : ""} ${c.ddl ? "is-ddl" : ""}"></div>`)
+          .join("");
+
+        phases.forEach((ph, pIdx) => {
+          html += `
+            <div class="gantt-phase-left">
+              <span>${ph.title}</span>
+              <span class="gantt-phase-span">${ph.span}</span>
+            </div>
+            <div class="gantt-phase-right">
+              ${colBgHtml}
+              <div class="today-line" style="left:${nowPct.toFixed(2)}%;">
+                ${pIdx === 0 ? `<span class="today-flag">NOW</span>` : ""}
+              </div>
+            </div>
+          `;
+          ph.tracks.forEach((tr) => {
+            const leftPct = (tr.start / total) * 100;
+            const widthPct = (tr.dur / total) * 100;
+            const msHtml = tr.milestone
+              ? `<div class="gantt-milestone ${tr.milestone.hardDdl ? "hard-ddl" : ""}"
+                      style="left:${((tr.milestone.pos / total) * 100).toFixed(2)}%;"
+                      data-insp-badge="MILESTONE"
+                      data-insp-title="${tr.milestone.label}"
+                      data-insp-detail="${tr.detail}"
+                      data-insp-dates="${tr.dates}"
+                      title="${tr.milestone.label}"></div>`
+              : "";
+
+            html += `
+              <div class="gantt-track-left"
+                   data-insp-badge="TRACK ${tr.id}"
+                   data-insp-title="${tr.name}"
+                   data-insp-detail="${tr.detail}"
+                   data-insp-dates="${tr.dates}">
+                <div class="track-meta">
+                  <span class="track-id">${tr.id}</span>
+                  <span class="track-name" title="${tr.name}">${tr.name}</span>
+                </div>
+                <span class="track-tag">${tr.tag}</span>
+              </div>
+              <div class="gantt-track-right">
+                ${colBgHtml}
+                <div class="gantt-bar ${tr.type}"
+                     style="left:calc(${leftPct.toFixed(2)}% + 2px); width:calc(${widthPct.toFixed(2)}% - 4px);"
+                     data-insp-badge="TRACK ${tr.id} · ${tr.tag}"
+                     data-insp-title="${tr.name}"
+                     data-insp-detail="${tr.detail}"
+                     data-insp-dates="${tr.dates}">
+                  <span>${tr.barText}</span>
+                </div>
+                ${msHtml}
+                <div class="today-line" style="left:${nowPct.toFixed(2)}%;"></div>
+              </div>
+            `;
+          });
+        });
+
+        ganttTable.innerHTML = html;
+        ganttTable.querySelectorAll("[data-insp-title]").forEach((el) => {
+          const act = () => {
+            ganttTable.querySelectorAll(".is-selected").forEach((s) => s.classList.remove("is-selected"));
+            el.classList.add("is-selected");
+            updateInspector(
+              el.getAttribute("data-insp-badge"),
+              el.getAttribute("data-insp-title"),
+              el.getAttribute("data-insp-detail"),
+              el.getAttribute("data-insp-dates")
+            );
+          };
+          el.addEventListener("mouseenter", act);
+          el.addEventListener("click", act);
+        });
+
+        if (isSprint) {
+          updateInspector("SPRINT · 17天", "ACL 2027 截稿冲刺视图", "当前首要瓶颈是 M1（12/23）前让自适应并行去噪反超全局最低熵，并同步完成 Graph50 语义簇划分与 50 步求解器优化。", "2026-12-20 → 2027-01-05 19:59 CST");
+        } else {
+          updateInspector("ARR → ACL", "全周期里程碑视图", "01/04 AoE 截稿后，01/06 审稿人注册 → 02/14–18 Rebuttal → 03/09 Meta-Review → 03/15 Commit 至 ACL 2027。", "2026-12 → 2027-08");
+        }
+      }
+      renderGantt("sprint");
+
+      document.querySelectorAll("[data-scale-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderGantt(btn.getAttribute("data-scale-btn"));
+          document.querySelectorAll("[data-scale-btn]").forEach((b) =>
+            b.classList.toggle("active", b === btn)
+          );
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. §04.3 GRAPH50 EXACT DISTRIBUTION CHARTS (4,343 VERIFIED)
+         ---------------------------------------------------------------------- */
+      const HORIZON_DATA = [
+        { band: "6–10 步", sub: "Level 1", total: 923, repeat: 475 },
+        { band: "11–15 步", sub: "Level 2", total: 901, repeat: 779 },
+        { band: "16–20 步", sub: "Level 3", total: 830, repeat: 825 },
+        { band: "21–30 步", sub: "Level 4–5", total: 1129, repeat: 1128 },
+        { band: "31–40 步", sub: "Level 6–7", total: 338, repeat: 338 },
+        { band: "41–50 步", sub: "Level 8–9 · 56×50步", total: 222, repeat: 222 }
+      ];
+
+      const DOMAIN_DATA = [
+        { name: "音视频处理", code: "av", total: 1372, long31: 136 },
+        { name: "日常服务", code: "daily", total: 814, long31: 34 },
+        { name: "图像处理", code: "visual", total: 719, long31: 34 },
+        { name: "文档处理", code: "documents", total: 657, long31: 65 },
+        { name: "数值分析", code: "analytics", total: 538, long31: 209 },
+        { name: "档案检索", code: "archive", total: 243, long31: 82 }
+      ];
+
+      const maxH = Math.max(...HORIZON_DATA.map((d) => d.total));
+      document.getElementById("horizonChart").innerHTML = HORIZON_DATA.map((d) => {
+        const wTotal = ((d.total / maxH) * 100).toFixed(1);
+        const wRep = ((d.repeat / maxH) * 100).toFixed(1);
+        const repPct = ((d.repeat / d.total) * 100).toFixed(0);
+        return `
+          <div class="dist-row">
+            <div class="dist-lbl">${d.band}<small>${d.sub}</small></div>
+            <div class="dist-track" title="${d.band}：总计 ${d.total} 题，含重复调用 ${d.repeat} 题 (${repPct}%)">
+              <div class="dist-fill" style="width:${wTotal}%"></div>
+              <div class="dist-overlay-bar" style="width:${wRep}%"></div>
+            </div>
+            <div class="dist-val">${d.total.toLocaleString()} <span>(${repPct}% 复调)</span></div>
+          </div>`;
+      }).join("");
+
+      const maxD = Math.max(...DOMAIN_DATA.map((d) => d.total));
+      document.getElementById("domainChart").innerHTML = DOMAIN_DATA.map((d) => {
+        const wTotal = ((d.total / maxD) * 100).toFixed(1);
+        const wLong = ((d.long31 / maxD) * 100).toFixed(1);
+        const share = ((d.total / 4343) * 100).toFixed(1);
+        return `
+          <div class="dist-row">
+            <div class="dist-lbl">${d.name}<small>${d.code} · ${share}%</small></div>
+            <div class="dist-track" title="${d.name}：总计 ${d.total} 题，其中 31–50 步 ${d.long31} 题">
+              <div class="dist-fill slate" style="width:${wTotal}%"></div>
+              <div class="dist-overlay-bar" style="width:${wLong}%"></div>
+            </div>
+            <div class="dist-val">${d.total.toLocaleString()} <span>(31+步 ${d.long31})</span></div>
+          </div>`;
+      }).join("");
+
+      /* ----------------------------------------------------------------------
+         5. §04.4 INTERACTIVE 6-DOMAIN CASE EXPLORER (VERIFIED REAL CASES)
+         ---------------------------------------------------------------------- */
+      const CASES = [
+        {
+          id: "F50-vis-00473",
+          shortTab: "图像处理",
+          domain: "图像处理 · visual",
+          method: "共享前缀 (prefix)",
+          stepsLabel: "2+3 步 → 9 步",
+          steps: 9,
+          distinctTools: 8,
+          verify: "符号执行与来源追踪",
+          title: "一张山谷底图，白天与夜晚两个版本",
+          goal: "动画美术团队需要同一山谷的日夜对照设定：先将河流替换为密林底图，白天参考水粉画风，夜间依据第二幕完整剧本摘要调色，最终按左日右夜拼接并附资产标签。",
+          seedMeta: "2 条 TaskBench-HF 种子（共 5 步 · 4 工具）",
+          seeds: [
+            { tag: "种子 A · taskbench_hf_15941210", text: "把山水画中的河流替换为森林。", chain: "Text Generation → Image Editing(example.jpg)" },
+            { tag: "种子 B · taskbench_hf_31872072", text: "概括月夜森林短文、提取关键词，并据此调整图片颜色。", chain: "Summarization → Token Classification → Image Editing(example.jpg)" }
+          ],
+          newSummary: "两条原本独立的图像编辑任务改为共享同一份地形修改结果（S1 密林底图），且剧本摘要（S3）同时服务资产标签与夜景调色说明；原工具与新工具 edit_image 参数顺序反转，无法机械照搬。",
+          newOutput: "一张左日右夜拼接对照图（panorama(S7, S6)）配一份源自剧本摘要的关键词标签（image_caption(S8, S4)）。",
+          exactCalls: [
+            { s: "S1", tool: "edit_image", args: "原图, 河流改森林指令", desc: "只修改一次地形，得到共用的密林底图", focus: false },
+            { s: "S2", tool: "fetch_text", args: "剧本网址", desc: "获取第二幕完整剧本", focus: false },
+            { s: "S3", tool: "digest", args: "$S2", desc: "生成剧本摘要（被 S4 与 S5 共享）", focus: false },
+            { s: "S4", tool: "keyphrases", args: "$S3", desc: "提取资产库关键词标签", focus: false },
+            { s: "S5", tool: "append_text", args: "调色要求, $S3", desc: "组装保留地形的完整夜景调色说明", focus: false },
+            { s: "S6", tool: "edit_image", args: "$S1, $S5", desc: "以密林底图和调色说明生成夜景", focus: true },
+            { s: "S7", tool: "transfer_style", args: "$S1, 水粉参考图", desc: "以同一张密林底图和水粉参考图生成日景", focus: true },
+            { s: "S8", tool: "panorama", args: "$S7, $S6", desc: "左日右夜拼接（顺序不可颠倒）", focus: true },
+            { s: "S9", tool: "image_caption", args: "$S8, $S4", desc: "交付对照图与资产标签", focus: false }
+          ],
+          insight: "S6 与 S7 是两条共享底图 S1 的平行分支：若 S7 误接 S6 的输出，日景会继承夜景色调；若 S8 参数顺序颠倒成 (S6, S7) 也会被符号执行判错。同时 S4 与 S5 共享摘要 S3，类型同为 text 但职责完全不同。",
+          repair: "初稿为 7 步，仅概括两句短文并用关键词调色。独立复审认为场景偏弱；返修后引入完整剧本作为摘要源并补充明确调色指令，升级为 9 步合格图。"
+        },
+        {
+          id: "F50-doc-00028",
+          shortTab: "文档处理",
+          domain: "文档处理 · documents",
+          method: "单源细化 (expand)",
+          stepsLabel: "1 步 → 8 步",
+          steps: 8,
+          distinctTools: 8,
+          verify: "符号执行与来源追踪",
+          title: "一份气候报告，两种居民简报",
+          goal: "将单步气候短文摘要扩展为居民双渠道发布包：书面手册含报告摘要与“具体应对措施”答复，电话热线则先播放降噪后的问候语再朗读摘要，最后配对交付。",
+          seedMeta: "1 条 TaskBench-HF 种子（1 步 · 1 工具）",
+          seeds: [
+            { tag: "种子 A · taskbench_hf_36694758", text: "概括一段关于飓风、干旱、热浪及应对措施的短文。", chain: "Summarization (单节点，无上下游依赖)" }
+          ],
+          newSummary: "旧题的最终输出在新题中退居为可复用的中间节点（S2 摘要同时流向手册排版 S4 与语音合成 S5），而新增问答节点 S3 必须绕过摘要直接读取报告全文 S1。",
+          newOutput: "热线录音（降噪问候 + 摘要语音）与书面材料（摘要在前、应对答复在后）的配对交付包（audio_text(S7, S4)）。",
+          exactCalls: [
+            { s: "S1", tool: "fetch_text", args: "州级气候报告 URL", desc: "下载完整州级极端天气报告全文", focus: false },
+            { s: "S2", tool: "digest", args: "$S1", desc: "生成简明摘要（同时流向 S4 与 S5）", focus: false },
+            { s: "S3", tool: "passage_answer", args: "$S1, 居民问题", desc: "依据报告全文回答具体应对措施", focus: true },
+            { s: "S4", tool: "append_text", args: "$S2, $S3", desc: "按“摘要在前、答复在后”排版书面材料", focus: false },
+            { s: "S5", tool: "synthesize_voice", args: "$S2", desc: "仅将简明摘要合成为热线语音", focus: true },
+            { s: "S6", tool: "denoise", args: "热线问候录音", desc: "去除标准问候录音的背景噪声", focus: false },
+            { s: "S7", tool: "join_recordings", args: "$S6, $S5", desc: "先播问候语、再播摘要语音", focus: false },
+            { s: "S8", tool: "audio_text", args: "$S7, $S4", desc: "将热线音频与书面手册配成一套交付", focus: false }
+          ],
+          insight: "S1（全文）与 S2（摘要）都是合法的 text 类型：S3 必须引用 S1 全文（若错引 S2 摘要，应对措施可能已在摘要中丢失），相反 S5 只应朗读 S2 摘要。极典型地体现了“类型合法但语义错误”的参数来源竞争。",
+          repair: "初稿也是 8 步，但强行串联摘要改写与图库配图，复审批评像工具罗列；返修重构为热线与纸质手册双渠道后，三项评分达 5/5/5 满分。"
+        },
+        {
+          id: "F50-ana-00340",
+          shortTab: "数值分析",
+          domain: "数值分析 · analytics",
+          method: "独立分支汇合 (merge)",
+          stepsLabel: "2 道算术 → 17 步",
+          steps: 17,
+          distinctTools: 5,
+          verify: "精确有理数 + 3 组扰动",
+          title: "草莓冰茶义卖，怎样定价才不亏",
+          goal: "4 个 10 加仑桶按每批 2/3 加仑冰茶（$5/gal）配 2 加仑柠檬水（$14/gal）调配，每加仑倒 8 品脱；8 人各采 6 篮 × 50 颗草莓，每份配 9 颗。求覆盖全部饮料成本的精确保本价。",
+          seedMeta: "2 条 GSM8K 算术种子（无原生工具标注）",
+          seeds: [
+            { tag: "种子 A · GSM-624", text: "按 1/4 杯冰茶配 1¼ 杯柠檬水，装满 18 杯壶需多少柠檬水？", chain: "1/4 + 1¼ = 1½ → 18÷1½ = 12 → 12×1¼ = 15 杯" },
+            { tag: "种子 B · GSM-3369", text: "每人摘 6 篮 × 50 颗，4 人共摘多少颗草莓？", chain: "6×50 = 300 → 1+3 = 4 → 300×4 = 1,200 颗" }
+          ],
+          newSummary: "两条独立数学分支各自推导出总成本（$470）、液体可售份数上限（320 份）与草莓配料份数上限（266 份），在末端汇合取瓶颈最小值并计算保本单价。",
+          newOutput: "精确分数 470 ÷ 266 = 235/133 美元（约 $1.7669），并经 3 组正数输入扰动测试验证计算图泛化性。",
+          stages: [
+            {
+              head: "S1 – S10 · 分支 A", title: "液体体积、成本与可售份数",
+              items: [
+                { s: "S1–S4", text: "算总体积 4×10=40 加仑，单批 2/3+2=8/3，共 15 批" },
+                { s: "S5–S6", text: "拆出柠檬水 30 加仑、冰茶 10 加仑" },
+                { s: "S7–S9", text: "算成本 30×14 + 10×5 = 470 美元（分母分子之一）" },
+                { s: "S10", text: "算液体可倒上限 40×8 = 320 份", focus: true }
+              ]
+            },
+            {
+              head: "S11 – S15 · 分支 B", title: "采摘总量与配料瓶颈上限",
+              items: [
+                { s: "S11–S13", text: "每人 6×50=300 颗，共 1+7=8 人，合计 2,400 颗" },
+                { s: "S14", text: "divide(2400, 9) = 266⅔ 份" },
+                { s: "S15", text: "floor(266⅔) = 266 完整份（真正短板）", focus: true }
+              ]
+            },
+            {
+              head: "S16 – S17 · 汇合定价", title: "取短板上限求精确保本价",
+              items: [
+                { s: "S16", text: "minimum($S10=320, $S15=266) = 266 份", focus: true },
+                { s: "S17", text: "divide($S9=470, $S16=266) = 235/133 美元", focus: true }
+              ]
+            }
+          ],
+          insight: "全部 17 步只涉及 5 种同类型数值算子（add / multiply / divide / minimum / floor），所有中间结果均为 number 类型。若错误用液体上限 320 除成本得 $1.47，卖出 266 份就会亏损——强考验全局数值变量绑定。",
+          repair: "首次审核即一次性通过：两条独立种子在末端产生两者都无法单独回答的瓶颈定价约束，无冗余步骤。"
+        },
+        {
+          id: "F50-dai-01255",
+          shortTab: "日常服务",
+          domain: "日常服务 · daily",
+          method: "跨分支依赖 (cross)",
+          stepsLabel: "1+3 步 → 24 步",
+          steps: 24,
+          distinctTools: 16,
+          verify: "本地离线模拟回执链",
+          title: "国际象棋与经典电影之夜",
+          goal: "将查棋艺、查电影、播片和拨号改造成一场主题活动全流程筹备：产出新手讲义、社交预告、融合两主题的主持人开场音频以及场地就绪邮件与发帖双回执归档。",
+          seedMeta: "2 条 TaskBench-Daily 种子（共 4 步 · 3 工具）",
+          seeds: [
+            { tag: "种子 A · taskbench_daily_23734731", text: "用搜索引擎查找最佳国际象棋策略。", chain: "search_by_engine (1 步)" },
+            { tag: "种子 B · taskbench_daily_30106342", text: "播放指定影片、拨打电话、搜索历史最佳电影。", chain: "play_movie → make_voice_call → search_by_engine (仅标注顺序，无数据依赖)" }
+          ],
+          newSummary: "原种子 B 三个动作无任何参数传递；改造后下游节点真正消费上游中间产物：电影概览（S8）同时驱动主持人跨主题融合（S10）与社交预告（S16），场地检查结果经打印/试播/通话三路合流发邮件。",
+          newOutput: "主持人开场欢迎音频（S15）与包含邮件确认回执、发帖回执的最终归档包（S24）。",
+          stages: [
+            {
+              head: "S1 – S6 · 棋艺支路", title: "准备新手讲义与打印确认",
+              items: [
+                { s: "S1–S3", text: "检索棋艺策略 → 压缩棋艺摘要（S2）+ 完整结果提术语（S3）" },
+                { s: "S4–S6", text: "浅显改写 → 拼讲义 → 模拟打印保留打印回执（S6）" }
+              ]
+            },
+            {
+              head: "S7 – S15 · 跨分支汇合", title: "双主题融合生成主持人音频",
+              items: [
+                { s: "S7–S9", text: "检索经典电影 → 电影概览（S8，被 S10 与 S16 复用）+ 提片名导演（S9）", focus: true },
+                { s: "S10–S12", text: "拼合 S2+S8 形成联合材料 → 并行问答与生成讨论主题", focus: true },
+                { s: "S13–S15", text: "组装提纲 → 扩写口播稿 → 合成开场欢迎音频（S15）" }
+              ]
+            },
+            {
+              head: "S16 – S24 · 预告与场地检查", title: "发帖、设备检查与回执归档",
+              items: [
+                { s: "S16–S17", text: "复用 S8+S9 组社交预告 → 模拟发帖保留回执（S17）" },
+                { s: "S18–S21", text: "模拟试播与致电技术人员 → 合并打印回执（S6）与设备确认" },
+                { s: "S22–S24", text: "发场地就绪邮件得邮件回执（S22）→ 合并双回执 → 与音频配对交付", focus: true }
+              ]
+            }
+          ],
+          insight: "S8 电影概览同时流向 S10（双主题主持）与 S16（纯电影预告），不能混入棋艺内容；末端 S23 必须引用邮件发送后的回执（S22）而非邮件正文（S21），二者同为文本却语义角色截然不同。",
+          repair: "初稿 23 步曾把通话回执发回给通话对象，被复审判定不合理；返修后厘清“发给负责人的就绪记录”与“活动方留存回执”的边界，升至 24 步通过。"
+        },
+        {
+          id: "F50-arc-00423",
+          shortTab: "档案检索",
+          domain: "档案检索 · archive",
+          method: "跨分支依赖 (cross)",
+          stepsLabel: "5 份馆藏 → 24 步",
+          steps: 24,
+          distinctTools: 6,
+          verify: "MoMA 本地快照真实查询",
+          title: "五件录像艺术作品，谁的作者出生最早",
+          goal: "为录像艺术课程确定时间线起点：依据 A–E 五份 MoMA 馆藏记录查出各自署名艺术家及登记出生年份，同步选出出生最早者及其四位数出生年（姓名在前），防止误用作品创作年份。",
+          seedMeta: "5 条 MoMA 真实馆藏记录（两跳事实链）",
+          seeds: [
+            { tag: "A · M-120260", text: "Cape May: End of the Season (1981) → Maxi Cohen → 1949" },
+            { tag: "B · M-120204", text: "Lost in the Translation (1984) → Tony Labat → 1951" },
+            { tag: "C · M-120124", text: "Kuniyama-Shinji (1985) → Shoichiro Azuma → 1957" },
+            { tag: "D · M-107603", text: "Warlock(ing) (1971) → Paul Kos → 1942" },
+            { tag: "E · M-107377", text: "Lost Book Found (1996) → Jem Cohen → 1962" }
+          ],
+          newSummary: "5 份记录并行完成三段提取（作品→人名→出生年文本→数值，15 步），再构建淘汰赛比较树同步传递“最小年份”与“对应人名”（9 步），确保两者严格配对。",
+          newOutput: "label_number(S22, S23) → Paul Kos, 1942（而非作品年份 1971）。",
+          stages: [
+            {
+              head: "S1 – S15 · 五路并行查询", title: "作品 → 署名艺术家 → 出生年数值",
+              items: [
+                { s: "S1–S5", text: "resolve_clue(a..e) 依次查出 5 位署名艺术家姓名" },
+                { s: "S6–S10", text: "indexed_relation($S1..$S5) 查 5 条出生年档案记录" },
+                { s: "S11–S15", text: "extract_year($S6..$S10) 抽取出 1949 / 1951 / 1957 / 1942 / 1962" }
+              ]
+            },
+            {
+              head: "S16 – S21 · 分组双路淘汰", title: "年份比较与姓名传递协同推进",
+              items: [
+                { s: "S16–S17", text: "比 A/B：minimum→1949，earlier_label(人A,年A,人B,年B)→Maxi Cohen" },
+                { s: "S18–S19", text: "比 C/D：minimum→1942，earlier_label→Paul Kos" },
+                { s: "S20–S21", text: "C/D 赢家再与 E 比：保留 1942 与 Paul Kos" }
+              ]
+            },
+            {
+              head: "S22 – S24 · 决赛汇合", title: "四参数交叉比较并格式化输出",
+              items: [
+                { s: "S22", text: "earlier_label($S17, $S16, $S21, $S20) → Paul Kos", focus: true },
+                { s: "S23", text: "minimum($S16, $S20) → 1942", focus: true },
+                { s: "S24", text: "label_number($S22, $S23) → Paul Kos, 1942", focus: true }
+              ]
+            }
+          ],
+          insight: "S22 需同时接收四个上游参数（两组赢家姓名与对应年份），若只沿年份分支取最小值将丢失人名；且同一工具有高频重复调用（5 次 resolve_clue、5 次 indexed_relation、5 次 extract_year、4 次 minimum、3 次 earlier_label），集合 F1 完全无法区分错配。",
+          repair: "初稿要求拼接最早出生者与两场放映会年份差，逻辑略牵强；返修保留 24 步但聚焦课程时间线起点，实用度与自然度显著提高。"
+        },
+        {
+          id: "F50-av-00784",
+          shortTab: "音视频·50步",
+          domain: "音视频处理 · av",
+          method: "递归组合 (recursive)",
+          stepsLabel: "3+3+3 步 → 50 步",
+          steps: 50,
+          distinctTools: 17,
+          verify: "符号执行与来源追踪",
+          title: "海上风电冬季检修，双语安全简报（满格 50 步）",
+          goal: "两份技术公告扩成脚本并制无声动画；北/南/东/西四区现场录音提炼风险，与三段安全讲座校订稿合流回答“攀爬前检查措施”；答复改写简明英语配旁白、译法语配字幕并加标题，再与资料单配对交付。",
+          seedMeta: "3 条 TaskBench-MM/HF 种子（合计 9 步 · 9 工具）",
+          seeds: [
+            { tag: "种子 A · taskbench_mm_12252210", text: "下载网页文本 → 扩写 → 生成视频（3 步；核查发现原记录题面/节点/步骤文本存在不一致）。", chain: "Text Downloader → Text Expander → Text-to-Video" },
+            { tag: "种子 B · taskbench_hf_25337403", text: "转写录音 → 生成摘要 → 问答主旨（3 步）。", chain: "ASR → Summarization → Question Answering" },
+            { tag: "种子 C · taskbench_mm_80262334", text: "转写讲座视频，并行校正语法与提取关键词（3 步）。", chain: "Video-to-Text → { Grammar Checker, Keyword Extractor }" }
+          ],
+          newSummary: "三类多模态种子递归扩展为 50 步超长 DAG：依赖深度 13 层、汇合节点 15 个、复用节点 7 个（含 11 次 append_text 拼接），在中间和末端产生多重跨模态合流。",
+          newOutput: "第 45 步双语带标题安全成片（S45）与第 49 步书面资料单（S49）由第 50 步 film_text(S45, S49) 配对交付。",
+          stages: [
+            {
+              head: "S1 – S19 · 四区录音分支", title: "四段现场录音降噪、转写、摘要与风险汇总",
+              items: [
+                { s: "S1–S16", text: "北/南/东/西 4 区各执行 denoise → transcribe_audio → digest → passage_answer" },
+                { s: "S17–S19", text: "二叉树顺序拼接北南、东西，汇总四区现场风险（S19）" }
+              ]
+            },
+            {
+              head: "S20 – S32 · 三段讲座双支路", title: "转写 → 校订稿与原转写关键词并行汇总",
+              items: [
+                { s: "S20–S28", text: "3 段安全讲座各执行 transcribe_film → 并行 grammar_check 与 keyphrases" },
+                { s: "S29–S32", text: "分别拼接三篇校订稿（S30）与三组关键词（S32）" }
+              ]
+            },
+            {
+              head: "S33 – S36 · 第一次核心汇合", title: "风险 + 讲座联合问答 → 简明英文 → 法语字幕",
+              items: [
+                { s: "S33–S34", text: "合并 S19+S30 → passage_answer 回答攀爬前检查措施（S34）" },
+                { s: "S35", text: "plain_language($S34) 生成简明英文稿（同时供 S43 旁白与 S36 翻译）", focus: true },
+                { s: "S36", text: "to_french($S35) 翻译简明稿作法语字幕（不能错引 S34 长答案）", focus: true }
+              ]
+            },
+            {
+              head: "S37 – S45 · 公告动画合流", title: "两份公告扩写生成动画并叠配音、字幕与标题",
+              items: [
+                { s: "S37–S42", text: "下载并扩写两份公告 → 拼合脚本（S41，同时流向 S42 与 S46）→ generate_video", focus: true },
+                { s: "S43–S45", text: "依次叠加 S35 英文旁白、S36 法语字幕与指定片名得成片（S45）" }
+              ]
+            },
+            {
+              head: "S46 – S50 · 书面资料与交付", title: "多路复用组装资料单并与成片配对",
+              items: [
+                { s: "S46–S49", text: "概括 S41 公告脚本，依次拼接 S19 风险、S30 校订讲座与 S32 关键词得资料单（S49）" },
+                { s: "S50", text: "film_text($S45, $S49) 最终双模态交付", focus: true }
+              ]
+            }
+          ],
+          insight: "两处典型跨距离分支复用：① S35 同时决定英语旁白（S43）和法语字幕（S36→S44），若 S36 错引未简化的 S34 长答案，字幕与口播即失配；② S41 完整脚本驱动动画（S42），但书面资料单（S46）只取其摘要。50 步下单向生成极易在远距引用中漂移。",
+          repair: "首次审核一次性通过。作为 50 步递归组合代表，展示了如何用真实安全检修业务把 9 步简单种子扩展为 13 层深度、15 个汇合节点的复杂多模态规划图。"
+        }
+      ];
+
+      const caseTabsEl = document.getElementById("caseTabs");
+      const caseStageEl = document.getElementById("caseStage");
+
+      function renderCase(index) {
+        const c = CASES[index];
+        caseTabsEl.querySelectorAll(".case-tab").forEach((t, i) =>
+          t.classList.toggle("active", i === index)
+        );
+
+        const seedsHtml = c.seeds
+          .map(
+            (s) => `
+            <li>
+              <strong style="color:var(--ink-primary); font-family:var(--font-mono); font-size:10.5px;">${s.tag}</strong><br/>
+              ${s.text}
+              ${s.chain ? `<br/><code>${s.chain}</code>` : ""}
+            </li>`
+          )
+          .join("");
+
+        let stepsSectionHtml = "";
+        if (c.exactCalls) {
+          stepsSectionHtml = `
+            <div>
+              <div class="sub-head" style="margin-bottom:10px;">
+                <span class="frame-label slate">完整逐步工具调用表（高亮行为关键分支/歧义节点）</span>
+                <span class="section-subtitle">${c.steps} CALLS · EXACT ARGS</span>
+              </div>
+              <div class="booktabs-wrap">
+                <table class="booktabs">
+                  <thead>
+                    <tr>
+                      <th style="width:64px;">步骤</th>
+                      <th style="width:165px;">工具名称</th>
+                      <th style="width:210px;">有序输入来源 (Args)</th>
+                      <th>操作语义与下游用途</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${c.exactCalls
+                      .map(
+                        (r) => `
+                      <tr style="${r.focus ? "background-color:var(--accent-vermilion-soft);" : ""}">
+                        <td class="mono-cell strong" style="${r.focus ? "color:var(--accent-vermilion);" : ""}">${r.s}</td>
+                        <td class="mono-cell strong"><code>${r.tool}</code></td>
+                        <td class="mono-cell">${r.args}</td>
+                        <td class="${r.focus ? "strong" : ""}">${r.desc}</td>
+                      </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        } else if (c.stages) {
+          stepsSectionHtml = `
+            <div>
+              <div class="sub-head" style="margin-bottom:10px;">
+                <span class="frame-label slate">改造后复杂 DAG 阶段拆解（红框标注关键汇合与复用步骤）</span>
+                <span class="section-subtitle">${c.steps} CALLS · ${c.stages.length} STAGES</span>
+              </div>
+              <div class="dag-stages-grid">
+                ${c.stages
+                  .map(
+                    (st) => `
+                  <div class="dag-stage-card">
+                    <div class="dag-stage-head"><span>${st.head}</span></div>
+                    <div class="dag-stage-title">${st.title}</div>
+                    <ul class="dag-step-list">
+                      ${st.items
+                        .map(
+                          (it) => `
+                        <li class="${it.focus ? "is-focus" : ""}">
+                          <span class="step-badge">${it.s}</span>
+                          <span>${it.text}</span>
+                        </li>`
+                        )
+                        .join("")}
+                    </ul>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        caseStageEl.innerHTML = `
+          <div class="case-header">
+            <div>
+              <div class="hero-kicker" style="margin-bottom:6px;">
+                <span class="hero-kicker-line"></span>
+                <span>${c.id} · ${c.domain} · ${c.method}</span>
+              </div>
+              <h4 class="case-title">${c.title}</h4>
+              <p class="case-goal">${c.goal}</p>
+            </div>
+            <div class="case-metrics">
+              <span class="metric-pill hi">${c.stepsLabel}</span>
+              <span class="metric-pill">${c.distinctTools} 种工具</span>
+              <span class="metric-pill">${c.verify}</span>
+            </div>
+          </div>
+
+          <div class="case-compare">
+            <div class="compare-col seed">
+              <div class="cmp-kicker">
+                <span>原题种子（Before）</span>
+                <span>${c.seedMeta}</span>
+              </div>
+              <ul class="seed-list">${seedsHtml}</ul>
+            </div>
+            <div class="compare-col new">
+              <div class="cmp-kicker">
+                <span>改造后复杂工具图（After）</span>
+                <span>${c.steps} CALLS · ${c.method}</span>
+              </div>
+              <p class="cmp-field"><strong>核心结构变化：</strong>${c.newSummary}</p>
+              <p class="cmp-field"><strong>最终交付与校验目标：</strong>${c.newOutput}</p>
+            </div>
+          </div>
+
+          ${stepsSectionHtml}
+
+          <div class="case-insights">
+            <div class="insight-box">
+              <strong>为什么考验双向扩散规划（核心难点与参数歧义）</strong>
+              ${c.insight}
+            </div>
+            <div class="insight-box repair">
+              <strong>质量审核与返修溯源</strong>
+              ${c.repair}
+            </div>
+          </div>
+        `;
+      }
+
+      caseTabsEl.innerHTML = CASES.map(
+        (c, i) => `
+        <button class="case-tab ${i === 0 ? "active" : ""}" role="tab" data-case-idx="${i}">
+          <span class="ct-top"><span>0${i + 1}</span><span>${c.steps} 步</span></span>
+          <span class="ct-name">${c.shortTab}</span>
+          <span class="ct-meta">${c.method.split(" ")[0]} · ${c.distinctTools}工具</span>
+        </button>`
+      ).join("");
+
+      caseTabsEl.querySelectorAll(".case-tab").forEach((btn) => {
+        btn.addEventListener("click", () => renderCase(Number(btn.getAttribute("data-case-idx"))));
+      });
+      renderCase(0);
+
+      /* ----------------------------------------------------------------------
+         6. CHECKBOXES & SIDEBAR ACTIVE SYNC
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".check-box-wire").forEach((box) => {
+        box.addEventListener("click", () => {
+          box.setAttribute("aria-checked", String(box.classList.toggle("checked")));
+        });
+      });
+
+      const navLinks = Array.from(document.querySelectorAll(".nav-item a"));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          body.classList.remove("sidebar-open");
+          // If user clicks a hidden-scope section from sidebar, switch back to "all"
+          if (body.getAttribute("data-scope") !== "all") {
+            body.setAttribute("data-scope", "all");
+            document.querySelectorAll("[data-scope-btn]").forEach((b) =>
+              b.classList.toggle("active", b.getAttribute("data-scope-btn") === "all")
+            );
+          }
+          navLinks.forEach((l) => l.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = "#" + entry.target.id;
+                navLinks.forEach((l) =>
+                  l.classList.toggle("active", l.getAttribute("href") === id)
+                );
+              }
+            });
+          },
+          { rootMargin: "-18% 0px -68% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
+{% endraw %}
