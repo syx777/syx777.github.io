@@ -10,7 +10,7 @@ sitemap: false
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
-  <title>ACL 2027 投稿计划与进展看板</title>
+  <title>ICML 2027 投稿计划与进展看板</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -432,15 +432,23 @@ sitemap: false
     /* View Scope Filtering */
     body[data-scope="timeline"] .scope-dataset,
     body[data-scope="timeline"] .scope-draft,
+    body[data-scope="timeline"] .scope-experiments,
     body[data-scope="timeline"] .scope-pending { display: none; }
 
     body[data-scope="dataset"] .scope-timeline,
     body[data-scope="dataset"] .scope-draft,
+    body[data-scope="dataset"] .scope-experiments,
     body[data-scope="dataset"] .scope-pending { display: none; }
 
     body[data-scope="draft"] .scope-timeline,
     body[data-scope="draft"] .scope-dataset,
+    body[data-scope="draft"] .scope-experiments,
     body[data-scope="draft"] .scope-pending { display: none; }
+
+    body[data-scope="experiments"] .scope-timeline,
+    body[data-scope="experiments"] .scope-dataset,
+    body[data-scope="experiments"] .scope-draft,
+    body[data-scope="experiments"] .scope-pending { display: none; }
 
     /* ==========================================================================
        4. SHARED EDITORIAL PRIMITIVES
@@ -1216,7 +1224,7 @@ sitemap: false
     }
 
     /* ==========================================================================
-       9. §05 PAPER DRAFT WORKBENCH (ACL 2027 LATEX TEMPLATE)
+       9. §05 PAPER DRAFT WORKBENCH (ICML 2027 LATEX TEMPLATE)
        ========================================================================== */
     .draft-kpi-strip {
       display: grid;
@@ -1339,7 +1347,7 @@ sitemap: false
       max-height: 600px;
     }
 
-    /* Rendered ACL Paper Preview Box */
+    /* Rendered ICML Paper Preview Box */
     .paper-sheet {
       background-color: var(--bg-surface);
       border: 1px solid var(--rule-mid);
@@ -1620,11 +1628,11 @@ sitemap: false
             <rect x="13" y="13" width="5" height="5" fill="var(--accent-vermilion)" stroke="none" />
           </svg>
           <div class="brand-meta">
-            <span class="brand-code">ACL 2027 看板</span>
+            <span class="brand-code">ICML 2027 看板</span>
             <span class="brand-sub">GraphDiffPlan 投稿进展</span>
           </div>
         </div>
-        <span class="blueprint-pill">ARR</span>
+        <span class="blueprint-pill">ICML</span>
       </div>
 
       <div class="sidebar-scroll">
@@ -1699,14 +1707,14 @@ sitemap: false
 
         <div>
           <div class="nav-group-label">
-            <span>后续模块</span>
-            <span>待填写</span>
+            <span>实验与记录</span>
+            <span>进行中</span>
           </div>
           <ul class="nav-list">
             <li class="nav-item">
               <a href="#sec-slot-b">
                 <span class="nav-idx">§06</span>
-                <span>实验进展表</span>
+                <span>实验进展表（Exp 1 完成）</span>
                 <span class="nav-dot"></span>
               </a>
             </li>
@@ -1722,41 +1730,45 @@ sitemap: false
 
         <div>
           <div class="nav-group-label">
-            <span>ACL 2027 重要日期</span>
+            <span>ICML 2027 重要日期</span>
             <span>官方日程</span>
           </div>
           <div class="sidebar-meta-box">
             <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">ARR 截稿</span>
-              <span class="sidebar-meta-val urgent">2027-01-04 AoE</span>
+              <span class="sidebar-meta-key">建议建 OpenReview</span>
+              <span class="sidebar-meta-val">2026-12-31</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">Abstract 截稿</span>
+              <span class="sidebar-meta-val urgent">2027-01-14 AoE</span>
+            </div>
+            <div class="sidebar-meta-row">
+              <span class="sidebar-meta-key">全文截稿</span>
+              <span class="sidebar-meta-val urgent">2027-01-22 AoE</span>
             </div>
             <div class="sidebar-meta-row">
               <span class="sidebar-meta-key">北京时间</span>
-              <span class="sidebar-meta-val urgent">01-05 19:59</span>
+              <span class="sidebar-meta-val urgent">01-23 19:59</span>
             </div>
             <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">审稿人注册</span>
-              <span class="sidebar-meta-val">2027-01-06</span>
+              <span class="sidebar-meta-key">审稿费 ($20)</span>
+              <span class="sidebar-meta-val">2027-01-28 AoE</span>
             </div>
             <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">作者回复期</span>
-              <span class="sidebar-meta-val">02-14 ~ 02-20</span>
+              <span class="sidebar-meta-key">首轮淘汰通知</span>
+              <span class="sidebar-meta-val">2027-02-23</span>
             </div>
             <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">Meta-Review</span>
-              <span class="sidebar-meta-val">2027-03-09</span>
-            </div>
-            <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">提交至 ACL</span>
-              <span class="sidebar-meta-val">2027-03-15</span>
+              <span class="sidebar-meta-key">Rebuttal 讨论</span>
+              <span class="sidebar-meta-val">04-07 ~ 04-13</span>
             </div>
             <div class="sidebar-meta-row">
               <span class="sidebar-meta-key">放榜 / 终稿</span>
-              <span class="sidebar-meta-val">05-07 / 05-21</span>
+              <span class="sidebar-meta-val">05-03 / 05-28</span>
             </div>
             <div class="sidebar-meta-row">
-              <span class="sidebar-meta-key">京都主会</span>
-              <span class="sidebar-meta-val">08-17 ~ 08-22</span>
+              <span class="sidebar-meta-key">里约热内卢</span>
+              <span class="sidebar-meta-val">07-31 ~ 08-06</span>
             </div>
           </div>
         </div>
@@ -1785,13 +1797,13 @@ sitemap: false
             </svg>
           </button>
           <div class="coord-tag">
-            <strong>ACL 2027</strong> · 投稿计划、数据集与论文初稿
+            <strong>ICML 2027</strong> · 投稿计划、数据集与论文初稿
           </div>
         </div>
 
         <div class="topbar-strip" aria-label="顶部进度条">
           <div class="strip-cell">
-            <span class="strip-label">距离截稿</span>
+            <span class="strip-label">距离全文截稿</span>
             <span class="strip-val accent" id="topCountdown">-- 天 -- 时 -- 分</span>
           </div>
           <div class="strip-cell">
@@ -1799,8 +1811,8 @@ sitemap: false
             <span class="strip-val">4,205 题 · 3,605/600</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-label">论文初稿</span>
-            <span class="strip-val">模板已就绪</span>
+            <span class="strip-label">实验与初稿</span>
+            <span class="strip-val">Exp 1 已入稿</span>
           </div>
         </div>
 
@@ -1810,6 +1822,7 @@ sitemap: false
             <button class="seg-btn" data-scope-btn="timeline">时间图</button>
             <button class="seg-btn" data-scope-btn="dataset">数据集</button>
             <button class="seg-btn" data-scope-btn="draft">论文初稿</button>
+            <button class="seg-btn" data-scope-btn="experiments">实验</button>
           </div>
 
           <button class="icon-btn" id="gridToggleBtn" title="显示或隐藏 12 栏排版参考线">
@@ -1844,7 +1857,7 @@ sitemap: false
               <div class="hero-title-block">
                 <div class="hero-kicker">
                   <span class="hero-kicker-line"></span>
-                  <span>ACL 2027（日本京都）· 通过 ARR 2027 年 1 月周期投稿</span>
+                  <span>ICML 2027（巴西里约热内卢）· 第 44 届国际机器学习大会</span>
                 </div>
 
                 <h1 class="hero-headline">
@@ -1852,32 +1865,32 @@ sitemap: false
                 </h1>
 
                 <p class="hero-subline">
-                  这里集中管理我们的 ACL 2027 长文投稿安排：包含未来 17 天的冲刺时间图、完整审稿日程、已于 <strong>2026 年 12 月 21 日正式冻结并完成划分的 WovenPlan 基准（4,205 题，训练 3,605 / 测试 600）</strong>，以及可直接在线查看和试改的 <strong>LaTeX 论文初稿模板</strong>。
+                  这里集中管理我们的 ICML 2027 主会投稿安排：包含未来 31 天冲刺时间图、完整审稿日程、已冻结的 <strong>WovenPlan 基准（4,205 题，训练 3,605 / 测试 600）</strong>、<strong>Exp 1 六模型现成基线实测结果</strong>，以及已接入官方 <code>icml2027.sty</code> 的 <strong>LaTeX 论文初稿工作台</strong>。
                 </p>
               </div>
 
               <div class="hero-meta-bar">
                 <div class="meta-cell">
-                  <span class="meta-k">投稿类型</span>
-                  <span class="meta-v">ACL 2027 长文</span>
-                  <span class="meta-v sub">审稿版正文不超过 8 页</span>
+                  <span class="meta-k">投稿类型与篇幅</span>
+                  <span class="meta-v">ICML 2027 主会论文</span>
+                  <span class="meta-v sub">正文 ≤ 8 页（US Letter 双栏）</span>
                 </div>
                 <div class="meta-cell">
-                  <span class="meta-k">正式截稿时间</span>
-                  <span class="meta-v" style="color: var(--accent-vermilion);">2027-01-05 19:59</span>
-                  <span class="meta-v sub">即 2027-01-04 23:59 AoE</span>
+                  <span class="meta-k">全文截稿时间</span>
+                  <span class="meta-v" style="color: var(--accent-vermilion);">2027-01-23 19:59</span>
+                  <span class="meta-v sub">01-22 AoE（摘要 01-14 AoE）</span>
                 </div>
                 <div class="meta-cell">
                   <span class="meta-k">核心资产进度</span>
-                  <span class="meta-v">WovenPlan · 4,205 题已冻结</span>
-                  <span class="meta-v sub">训练 3,605 / 测试 600 · 模板已就绪</span>
+                  <span class="meta-v">WovenPlan 冻结 · Exp 1 完成</span>
+                  <span class="meta-v sub">官方 ICML 模板与实验初稿已同步</span>
                 </div>
               </div>
             </div>
 
             <div class="hero-right">
               <div class="countdown-header">
-                <span>距离 ARR 1 月周期截稿还剩</span>
+                <span>距离 ICML 2027 全文截稿还剩</span>
                 <span class="live-badge"><i></i>实时计时</span>
               </div>
 
@@ -1901,35 +1914,35 @@ sitemap: false
               </div>
 
               <div class="deadline-note">
-                <span>审稿人注册截止：2027-01-06</span>
-                <span>提交到 ACL 截止：2027-03-15</span>
+                <span>Abstract 截稿：01-15 19:59（锁作者）</span>
+                <span>审稿费 ($20) 截止：2027-01-28</span>
               </div>
 
               <div class="phase-rail-wrap">
                 <div class="phase-rail-top">
-                  <span>整体推进节奏</span>
-                  <span>当前：第一阶段</span>
+                  <span>整体推进节奏（31 天冲刺）</span>
+                  <span>当前：第一阶段 · 解码与开训</span>
                 </div>
                 <div class="phase-segments">
                   <div class="phase-seg is-now">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">定算法/扩画布</span>
+                    <span class="phase-seg-lbl">解码/50步工程</span>
                   </div>
                   <div class="phase-seg">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">跑主实验</span>
+                    <span class="phase-seg-lbl">全量训练/主表</span>
                   </div>
                   <div class="phase-seg">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">补消融/作图</span>
+                    <span class="phase-seg-lbl">消融/交摘要</span>
                   </div>
                   <div class="phase-seg">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">润色提交</span>
+                    <span class="phase-seg-lbl">8页定稿提交</span>
                   </div>
                   <div class="phase-seg is-buffer">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">审稿与参会</span>
+                    <span class="phase-seg-lbl">审稿与里约</span>
                   </div>
                 </div>
               </div>
@@ -1944,21 +1957,21 @@ sitemap: false
           <div class="section-head">
             <div class="section-title-group">
               <span class="section-num">§ 02</span>
-              <h2 class="section-title">ACL 2027 投稿时间图</h2>
-              <span class="section-subtitle">把 17 天冲刺拆成并行的算法、工程与写作线，方便一眼看清每天要干什么</span>
+              <h2 class="section-title">ICML 2027 投稿时间图</h2>
+              <span class="section-subtitle">从 12 月 23 日到 1 月 23 日共 31 天冲刺，按双日分栏拆解算法、实验与写作并行线</span>
             </div>
 
             <div class="section-controls">
               <div class="gantt-legend">
                 <span class="legend-item"><i class="lg-swatch critical"></i>核心算法与实验</span>
-                <span class="legend-item"><i class="lg-swatch parallel"></i>数据与工程准备</span>
+                <span class="legend-item"><i class="lg-swatch parallel"></i>工程与合规准备</span>
                 <span class="legend-item"><i class="lg-swatch writing"></i>论文写作与排版</span>
                 <span class="legend-item"><i class="lg-swatch post"></i>审稿等待期</span>
                 <span class="legend-item"><i class="lg-diamond"></i>关键节点</span>
               </div>
 
               <div class="seg-control" role="group" aria-label="切换时间视图">
-                <button class="seg-btn active" data-scale-btn="sprint">17 天冲刺（按天）</button>
+                <button class="seg-btn active" data-scale-btn="sprint">31 天冲刺（双日）</button>
                 <button class="seg-btn" data-scale-btn="lifecycle">投稿到参会（按月）</button>
               </div>
             </div>
@@ -1983,68 +1996,68 @@ sitemap: false
             <div class="section-title-group">
               <span class="section-num">§ 03</span>
               <h2 class="section-title">四个关键时间节点</h2>
-              <span class="section-subtitle">每个节点按时收口，防止实验拖垮写作时间</span>
+              <span class="section-subtitle">把 Abstract 锁人、实验封板与全文提交分步卡死，留足 8 页定稿缓冲</span>
             </div>
           </div>
 
           <div class="milestone-grid">
             <article class="ms-card is-current">
               <div class="ms-top">
-                <span>节点 1 · 12 月 23 日（周三）</span>
+                <span>节点 1 · 12 月 31 日（周四）</span>
                 <span class="ms-glyph" aria-hidden="true"></span>
               </div>
-              <h3 class="ms-title">算法定型，50 步画布就绪</h3>
+              <h3 class="ms-title">解码验证收口，50 步训练启动</h3>
               <p class="ms-desc">
-                WovenPlan 正式冻结版（4,205 题，训练 3,605 / 测试 600）已于 12 月 21 日完成划分；本节点聚焦在已有 30 步模型上验证按图依赖自适应并行生成（四项指标稳定超过“全局最低熵”基线），并完成 50 步画布扩展与求解器提速。
+                在冻结权重上完成结构化并行解码与约束求解器验证（Exp 2）；同步锁定 50 步画布和结构化掩码训练脚本，并确保全体作者在 12/31 前完成 OpenReview 账号注册。
               </p>
               <div class="ms-bottom">
-                <span>数据已冻结 · 算法收口</span>
-                <span>第 4 天</span>
-              </div>
-            </article>
-
-            <article class="ms-card">
-              <div class="ms-top">
-                <span>节点 2 · 1 月 1 日（周五）</span>
-                <span class="ms-glyph" aria-hidden="true"></span>
-              </div>
-              <h3 class="ms-title">所有实验收尾，数字全部入表</h3>
-              <p class="ms-desc">
-                50 步主实验（3 个随机种子）、复杂度变化曲线、同条件自回归与 DiG-Plan 对比、双向注意力验证、并行步数消融全部跑完，之后不再新开大模型训练。
-              </p>
-              <div class="ms-bottom">
-                <span>实验全面封板</span>
-                <span>第 13 天</span>
+                <span>Exp 2 收口 · 账号就绪</span>
+                <span>第 9 天</span>
               </div>
             </article>
 
             <article class="ms-card is-ddl">
               <div class="ms-top">
-                <span>节点 3 · 1 月 5 日 19:59</span>
+                <span>节点 2 · 1 月 15 日 19:59（01/14 AoE）</span>
                 <span class="ms-glyph" aria-hidden="true"></span>
               </div>
-              <h3 class="ms-title">正式提交 ARR 论文</h3>
+              <h3 class="ms-title">提交 Abstract 并完成实验封板</h3>
               <p class="ms-desc">
-                计划 1 月 4 日晚上先传一版完整 PDF、匿名代码包和核对清单，给自己留 24 小时检查缓冲；1 月 5 日 19:59 最终截稿，1 月 6 日完成审稿人注册确认。
+                完成 600 题测试集全量训练对比（Exp 3）、因果干预、并行步数消融与长度外推；在 1 月 14 日 AoE 前于 OpenReview 提交摘要并锁定作者名单（此后不可增删作者）。
               </p>
               <div class="ms-bottom">
-                <span>ARR 最终截稿</span>
-                <span>第 17 天</span>
+                <span>Abstract 硬截稿 · 实验封板</span>
+                <span>第 24 天</span>
+              </div>
+            </article>
+
+            <article class="ms-card is-ddl">
+              <div class="ms-top">
+                <span>节点 3 · 1 月 23 日 19:59（01/22 AoE）</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">正式提交 ICML 2027 全文并缴费</h3>
+              <p class="ms-desc">
+                严卡 US Letter 8 页正文、表标题置顶与 Type-1 嵌入字体，补齐必选的 AI Disclosure 与 Impact Statement；1 月 21 日晚先传首版兜底，23 日 19:59 截稿，28 日前缴清 $20 审稿费。
+              </p>
+              <div class="ms-bottom">
+                <span>ICML 全文最终截稿</span>
+                <span>第 31 天</span>
               </div>
             </article>
 
             <article class="ms-card">
               <div class="ms-top">
-                <span>节点 4 · 2 月中旬 – 3 月 15 日</span>
+                <span>节点 4 · 4 月 7–13 日 &amp; 5 月 3 日</span>
                 <span class="ms-glyph" aria-hidden="true"></span>
               </div>
-              <h3 class="ms-title">回复审稿意见并确认投 ACL</h3>
+              <h3 class="ms-title">三轮 Rebuttal、放榜与里约参会</h3>
               <p class="ms-desc">
-                2 月 6 日出初审意见，2 月 14–20 日提交文字回复（可补充必要消融结果），3 月 9 日看综合评价，3 月 15 日前正式提交到 ACL 2027（5 月 7 日放榜）。
+                2 月 23 日首轮筛选通知，2 月 24 日–3 月 16 日评审，4 月 7–13 日进行三轮审稿人与作者讨论，5 月 3 日终审放榜，5 月 28 日交 9 页终稿，7 月 31 日–8 月 6 日赴巴西里约热内卢参会。
               </p>
               <div class="ms-bottom">
-                <span>审稿与确认阶段</span>
-                <span>8 月京都参会</span>
+                <span>Rebuttal 与放榜期</span>
+                <span>8 月里约参会</span>
               </div>
             </article>
           </div>
@@ -2300,7 +2313,7 @@ sitemap: false
                       <td>局限于 Booking 差旅，工具池极小，测在线抽取而非执行前全局图规划</td>
                     </tr>
                     <tr class="row-ours">
-                      <td class="strong" style="color:var(--accent-vermilion);">WovenPlan（正式冻结版）<br><span style="font-size:10.5px; color:var(--ink-secondary);">ACL 2027 · 2026-12-21</span></td>
+                      <td class="strong" style="color:var(--accent-vermilion);">WovenPlan（正式冻结版）<br><span style="font-size:10.5px; color:var(--ink-secondary);">ICML 2027 · 2026-12-21</span></td>
                       <td class="strong">4,205 题（3,605 训 / 600 测）<br>6 领域 · 160 实测工具</td>
                       <td class="mono-cell strong" style="color:var(--accent-vermilion);">6–50 步（83,065 次调用）<br>630 题 31–50 步</td>
                       <td class="mono-cell strong" style="color:var(--accent-vermilion);">97.5% 分支+汇合<br>100% 含汇合（均 6.99）</td>
@@ -2613,14 +2626,14 @@ sitemap: false
         </section>
 
         <!-- ==================================================================
-             §05 论文初稿（已导入 acl2027-long-paper 空白模板）
+             §05 论文初稿（已接入 icml2027-paper 官方模板与 Exp 1 初稿）
              ================================================================== -->
         <section id="sec-draft" class="section scope-draft">
           <div class="section-head">
             <div class="section-title-group">
               <span class="section-num">§ 05</span>
-              <h2 class="section-title">论文初稿工作台（ACL 2027 长文模板）</h2>
-              <span class="section-subtitle">已同步 <code>acl2027-long-paper</code> 项目的当前空白模板，后续改稿直接在这里跟踪</span>
+              <h2 class="section-title">论文初稿工作台（ICML 2027 官方模板）</h2>
+              <span class="section-subtitle">已同步 <code>icml2027-paper</code> 项目（含官方 <code>icml2027.sty</code> 及已写好的 Exp 1 实验、附录与参考文献）</span>
             </div>
           </div>
 
@@ -2628,23 +2641,23 @@ sitemap: false
           <div class="draft-kpi-strip" aria-label="论文初稿状态">
             <div class="ds-kpi">
               <span class="ds-kpi-lbl">当前稿件阶段</span>
-              <span class="ds-kpi-val accent" style="font-size:22px;">空白模板已导入</span>
-              <span class="ds-kpi-sub">来源：acl2027-long-paper 项目</span>
+              <span class="ds-kpi-val accent" style="font-size:22px;">Exp 1 已入稿</span>
+              <span class="ds-kpi-sub">来源：icml2027-paper（官方样式）</span>
             </div>
             <div class="ds-kpi">
-              <span class="ds-kpi-lbl">模板文件数</span>
+              <span class="ds-kpi-lbl">项目文件数</span>
               <span class="ds-kpi-val">11 个</span>
               <span class="ds-kpi-sub">9 个章节 .tex + main.tex + custom.bib</span>
             </div>
             <div class="ds-kpi">
-              <span class="ds-kpi-lbl">正文页数红线</span>
+              <span class="ds-kpi-lbl">正文页数与纸张</span>
               <span class="ds-kpi-val slate">≤ 8 页</span>
-              <span class="ds-kpi-sub">审稿版 A4 双栏（终稿 9 页，附录不计）</span>
+              <span class="ds-kpi-sub">US Letter 双栏（终稿 9 页，表题在上）</span>
             </div>
             <div class="ds-kpi">
               <span class="ds-kpi-lbl">编译与同步方式</span>
               <span class="ds-kpi-val" style="font-size:21px;">Overleaf + olcli</span>
-              <span class="ds-kpi-sub">中科大 Overleaf · pdfLaTeX 编译</span>
+              <span class="ds-kpi-sub">中科大 Overleaf · pdfLaTeX（Type-1）</span>
             </div>
           </div>
 
@@ -2653,8 +2666,8 @@ sitemap: false
             <div class="sub-head">
               <div class="section-title-group">
                 <span class="section-num">5.1</span>
-                <h3 class="sub-title">章节结构与当前模板内容</h3>
-                <span class="section-subtitle">左侧切换任意章节；右侧可在「阅读预览」「原始 LaTeX」「在线试改」之间切换，试改会自动暂存在本地浏览器</span>
+                <h3 class="sub-title">章节结构与当前稿件内容</h3>
+                <span class="section-subtitle">左侧切换任意章节（4. 实验与附录已含 Exp 1 实测内容）；右侧支持「阅读预览」「LaTeX 源码」「在线试改」</span>
               </div>
             </div>
 
@@ -2663,7 +2676,7 @@ sitemap: false
               <div class="draft-toc">
                 <div class="draft-toc-head">
                   <span>论文目录结构</span>
-                  <span class="mono" style="font-size:10px; color:var(--ink-muted);" id="draftEditedCount">0 处本地试改</span>
+                  <span class="mono" style="font-size:10px; color:var(--ink-muted);" id="draftEditedCount">已同步 icml2027-paper</span>
                 </div>
                 <div class="draft-toc-list" id="draftTocList"></div>
               </div>
@@ -2673,7 +2686,7 @@ sitemap: false
                 <div class="draft-toolbar">
                   <div class="draft-toolbar-left">
                     <div class="draft-active-title" id="draftActiveTitle">摘要（Abstract）</div>
-                    <div class="draft-active-meta" id="draftActiveMeta">sections/00_abstract.tex · 计入 8 页正文 · 限 200 词</div>
+                    <div class="draft-active-meta" id="draftActiveMeta">sections/00_abstract.tex · 计入 8 页正文 · 单段 4–6 句</div>
                   </div>
 
                   <div class="draft-toolbar-right">
@@ -2683,15 +2696,15 @@ sitemap: false
                       <button class="seg-btn" data-draft-mode="edit">在线试改</button>
                     </div>
                     <button class="icon-btn" id="copyTexBtn" title="复制当前章节 LaTeX 源码">复制源码</button>
-                    <button class="icon-btn" id="resetTexBtn" style="display:none;" title="放弃本节本地试改，恢复原模板">恢复模板</button>
+                    <button class="icon-btn" id="resetTexBtn" style="display:none;" title="放弃本节本地试改，恢复项目版本">恢复原稿</button>
                   </div>
                 </div>
 
                 <div class="draft-viewer" id="draftViewer"></div>
 
                 <div class="draft-tip-bar">
-                  <div><strong>写作与格式提醒：</strong><span id="draftTipText"></span></div>
-                  <span class="mono" style="font-size:10.5px; color:var(--ink-muted);" id="draftSaveStatus">当前显示原模板</span>
+                  <div><strong>ICML 写作与格式提醒：</strong><span id="draftTipText"></span></div>
+                  <span class="mono" style="font-size:10.5px; color:var(--ink-muted);" id="draftSaveStatus">当前显示项目最新内容</span>
                 </div>
               </div>
             </div>
@@ -2702,15 +2715,15 @@ sitemap: false
             <div class="sub-head">
               <div class="section-title-group">
                 <span class="section-num">5.2</span>
-                <h3 class="sub-title">投稿前防拒稿核对与 Overleaf 编译流程</h3>
-                <span class="section-subtitle">整理自 acl2027-long-paper/README.md 中的 ACL 2027 / ARR 最新要求</span>
+                <h3 class="sub-title">ICML 2027 防拒稿核对与 Overleaf 编译流程</h3>
+                <span class="section-subtitle">依据 icml.cc/Conferences/2027 官方 Author Instructions 与 CFP 最新规则整理</span>
               </div>
             </div>
 
             <div class="split-6-6">
               <div class="frame">
                 <div class="frame-head">
-                  <span class="frame-label vermilion">投稿前必查红线清单（可点击勾选，自动保存）</span>
+                  <span class="frame-label vermilion">ICML 2027 投稿前必查红线清单（可点击勾选，自动保存）</span>
                   <span class="frame-tag" id="deskCheckProgress">0 / 8 已确认</span>
                 </div>
                 <div class="frame-body">
@@ -2721,23 +2734,23 @@ sitemap: false
               <div class="frame">
                 <div class="frame-head">
                   <span class="frame-label slate">模板目录与中科大 Overleaf 编译方式</span>
-                  <span class="frame-tag">pdfLaTeX · A4 双栏</span>
+                  <span class="frame-tag">pdfLaTeX · US Letter 双栏</span>
                 </div>
                 <div class="frame-body" style="display:flex; flex-direction:column; gap:12px;">
                   <p style="font-size:12.5px; color:var(--ink-secondary); line-height:1.65;">
-                    模板项目目录为 <code>acl2027-long-paper</code>，其中的 <code>acl.sty</code> 与 <code>acl_natbib.bst</code> 均为官方未修改原版。正文、局限性、伦理说明、致谢、参考文献和附录的排列顺序已在 <code>main.tex</code> 中锁定。
+                    新论文项目目录为 <code>icml2027-paper</code>，直接采用官方未修改原版 <code>icml2027.sty</code> 与 <code>icml2027.bst</code>。正文、必选的 <code>AI Disclosure Statement</code>、<code>Impact Statement</code>、参考文献与附录顺序已在 <code>main.tex</code> 锁定，所有表格标题已按 ICML 规范调整至表格上方。
                   </p>
                   <div class="tufte-note">
                     <span class="tn-head">三种编译模式一键切换（改 main.tex 第 30 行）</span>
-                    投稿审稿用 <code>\usepackage[review]{acl}</code>（自动匿名并带行号页码）；发 arXiv 改 <code>[preprint]</code>；录用终稿改 <code>[final]</code>。
+                    双盲投稿用默认 <code>\usepackage{icml2027}</code>（自动隐藏作者、禁放致谢）；发 arXiv 改 <code>[preprint]</code>；录用终稿改 <code>[accepted]</code>（正文放宽至 9 页）。
                   </div>
                   <div>
                     <div style="font-size:12px; font-weight:600; color:var(--ink-primary);">中科大 Overleaf + olcli 常用命令</div>
-                    <div class="cmd-block"># 1. 打包干净的 Overleaf 压缩包（已自带 acl2027-long-paper-overleaf.zip）
+                    <div class="cmd-block"># 1. 打包干净的 Overleaf 压缩包（已生成 icml2027-paper-overleaf.zip）
 make zip
 
 # 2. 上传到 https://latex.ustc.edu.cn 后，本地用 olcli 双向同步与编译
-olcli pull "ACL2027"
+olcli pull "ICML2027"
 olcli sync        # 推送或拉取改动
 olcli pdf         # 远端编译并下载 PDF
 olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
@@ -2749,62 +2762,174 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         </section>
 
         <!-- ==================================================================
-             §06–§07 预留模块（后续再填）
+             §06 实验进展表（Exp 1 已完成入稿，Exp 2 / Exp 3 持续推进）
              ================================================================== -->
-        <section id="sec-slot-b" class="section scope-pending">
+        <section id="sec-slot-b" class="section scope-experiments">
           <div class="section-head">
             <div class="section-title-group">
               <span class="section-num">§ 06</span>
-              <h2 class="section-title">实验进展表</h2>
-              <span class="section-subtitle">预留位置，等新一轮实验跑出结果后把主表、复杂度曲线和消融成绩填进来</span>
+              <h2 class="section-title">实验进展表（Exp 1 基线已完成）</h2>
+              <span class="section-subtitle">同步自 icml2027-paper/sections/04_experiments.tex · 已完成 6 模型 1,800 条现成规划摸底</span>
             </div>
-            <span class="section-subtitle">待填写</span>
+            <span class="section-subtitle">1 / 3 阶段已完成</span>
           </div>
 
           <div class="frame">
             <div class="frame-head">
-              <span class="frame-label">核心实验与指标记录表</span>
-              <span class="frame-tag">待填写</span>
+              <span class="frame-label vermilion">三阶段核心实验推进总览</span>
+              <span class="frame-tag">Exp 1 已完成 · Exp 2 进行中 · Exp 3 待执行</span>
             </div>
             <div class="booktabs-wrap">
-              <table class="booktabs" aria-label="实验进展预留表">
+              <table class="booktabs" aria-label="实验阶段总览表">
                 <thead>
                   <tr>
                     <th style="width: 72px;">编号</th>
                     <th>实验名称</th>
-                    <th>验证目标</th>
+                    <th>验证目标与设定</th>
                     <th>当前状态</th>
-                    <th class="num">依赖边 e-F1</th>
-                    <th class="num">参数值 v-F1</th>
+                    <th class="num">最优 Edge F1</th>
+                    <th class="num">最优 Exact</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="mono-cell">Exp 1</td>
-                    <td><div class="slot-bar sm" style="width: 68%"></div></td>
-                    <td><div class="slot-bar sm" style="width: 48%"></div></td>
-                    <td><span class="pill-wire">待填</span></td>
+                    <td class="mono-cell strong">Exp 1</td>
+                    <td class="strong">现成 7–8B 模型难度摸底</td>
+                    <td>6 个开源指令模型（3 AR + 3 dLLM）在 <code>WovenPlan-test300</code> 上单次规划（1,800 预测，单卡 RTX 4090 BF16）</td>
+                    <td><span class="df-badge edited">已完成 ✓</span></td>
+                    <td class="num mono-cell strong">54.06%<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">Qwen3-8B</span></td>
+                    <td class="num mono-cell strong">5.00%<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">16–50步 0%</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-cell strong">Exp 2</td>
+                    <td class="strong">冻结权重结构化并行解码</td>
+                    <td>固定 Dream / Dream-Coder 权重，检验按图依赖并行解码与类型/签名约束求解的纯解码增量</td>
+                    <td><span class="pill-wire" style="border-color:var(--accent-vermilion);color:var(--accent-vermilion);">进行中</span></td>
                     <td class="num mono-cell">— —</td>
                     <td class="num mono-cell">— —</td>
                   </tr>
                   <tr>
-                    <td class="mono-cell">Exp 2</td>
-                    <td><div class="slot-bar sm" style="width: 80%"></div></td>
-                    <td><div class="slot-bar sm" style="width: 56%"></div></td>
-                    <td><span class="pill-wire">待填</span></td>
-                    <td class="num mono-cell">— —</td>
-                    <td class="num mono-cell">— —</td>
-                  </tr>
-                  <tr>
-                    <td class="mono-cell">Exp 3</td>
-                    <td><div class="slot-bar sm" style="width: 62%"></div></td>
-                    <td><div class="slot-bar sm" style="width: 44%"></div></td>
-                    <td><span class="pill-wire">待填</span></td>
+                    <td class="mono-cell strong">Exp 3</td>
+                    <td class="strong">同监督 50 步微调与硬对照</td>
+                    <td>3,605 正式训练集同预算训练（Dream vs Qwen3 + 随机/结构掩码 + DiG-Plan 适配版），600 题全量盲测</td>
+                    <td><span class="pill-wire">待执行</span></td>
                     <td class="num mono-cell">— —</td>
                     <td class="num mono-cell">— —</td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <div class="frame">
+            <div class="frame-head">
+              <span class="frame-label slate">Exp 1 实测主表：WovenPlan-test300 六模型现成规划成绩（n=300 / 模型）</span>
+              <span class="frame-tag">AR 贪心 KV Cache · dLLM Fast-dLLM v1 (block 32, th=0.90)</span>
+            </div>
+            <div class="booktabs-wrap">
+              <table class="booktabs" aria-label="Exp 1 六模型主结果表">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th>解码</th>
+                    <th class="num">Parsed</th>
+                    <th class="num">Valid</th>
+                    <th class="num">Exact</th>
+                    <th class="num">Tool F1</th>
+                    <th class="num">Edge F1</th>
+                    <th class="num">Tool-C</th>
+                    <th class="num">Edge-C</th>
+                    <th class="num">Source</th>
+                    <th class="num">s/task</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">Qwen2.5-7B</td>
+                    <td class="mono-cell">AR</td>
+                    <td class="num mono-cell">42.00</td>
+                    <td class="num mono-cell">3.67</td>
+                    <td class="num mono-cell">0.00</td>
+                    <td class="num mono-cell">41.67</td>
+                    <td class="num mono-cell">24.99</td>
+                    <td class="num mono-cell">34.88</td>
+                    <td class="num mono-cell">22.00</td>
+                    <td class="num mono-cell">2.22</td>
+                    <td class="num mono-cell">6.99</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Qwen2.5-Coder-7B</td>
+                    <td class="mono-cell">AR</td>
+                    <td class="num mono-cell">39.00</td>
+                    <td class="num mono-cell">7.00</td>
+                    <td class="num mono-cell">1.00</td>
+                    <td class="num mono-cell">38.96</td>
+                    <td class="num mono-cell">24.58</td>
+                    <td class="num mono-cell">32.51</td>
+                    <td class="num mono-cell">21.45</td>
+                    <td class="num mono-cell">4.23</td>
+                    <td class="num mono-cell strong">6.55</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="strong">Qwen3-8B</td>
+                    <td class="mono-cell">AR</td>
+                    <td class="num mono-cell strong">88.33</td>
+                    <td class="num mono-cell strong">20.33</td>
+                    <td class="num mono-cell strong">5.00</td>
+                    <td class="num mono-cell strong">76.14</td>
+                    <td class="num mono-cell strong">54.06</td>
+                    <td class="num mono-cell strong">68.81</td>
+                    <td class="num mono-cell strong">50.04</td>
+                    <td class="num mono-cell strong">13.25</td>
+                    <td class="num mono-cell">7.50</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Dream-7B</td>
+                    <td class="mono-cell">dLLM</td>
+                    <td class="num mono-cell">51.67</td>
+                    <td class="num mono-cell">5.00</td>
+                    <td class="num mono-cell">1.00</td>
+                    <td class="num mono-cell">47.40</td>
+                    <td class="num mono-cell">27.90</td>
+                    <td class="num mono-cell">34.58</td>
+                    <td class="num mono-cell">21.69</td>
+                    <td class="num mono-cell">3.72</td>
+                    <td class="num mono-cell">8.89</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Dream-Coder-7B</td>
+                    <td class="mono-cell">dLLM</td>
+                    <td class="num mono-cell">41.67</td>
+                    <td class="num mono-cell">9.00</td>
+                    <td class="num mono-cell">3.00</td>
+                    <td class="num mono-cell">46.54</td>
+                    <td class="num mono-cell">31.63</td>
+                    <td class="num mono-cell">36.89</td>
+                    <td class="num mono-cell">26.92</td>
+                    <td class="num mono-cell">7.24</td>
+                    <td class="num mono-cell">14.16</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">LLaDA-8B</td>
+                    <td class="mono-cell">dLLM</td>
+                    <td class="num mono-cell">58.67</td>
+                    <td class="num mono-cell">9.67</td>
+                    <td class="num mono-cell">1.33</td>
+                    <td class="num mono-cell">47.82</td>
+                    <td class="num mono-cell">26.80</td>
+                    <td class="num mono-cell">26.03</td>
+                    <td class="num mono-cell">14.76</td>
+                    <td class="num mono-cell">5.34</td>
+                    <td class="num mono-cell">14.86</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="frame-body" style="padding-top:12px;">
+              <div class="tufte-note">
+                <span class="tn-head">Exp 1 三条核心发现（已写入论文 Section 4）</span>
+                ① <strong>整图规划极难</strong>：最强的 Qwen3-8B 合法率仅 20.33%、全图精确匹配仅 5.00%（15/300），其余模型全在 10% 合法与 3% 精确以下；② <strong>16 步以上全员归零</strong>：全部 1,800 条预测中的 34 次精确匹配全落在 6–15 步，16–50 步共 174 题无一模型解出哪怕 1 题（0/1,044）；③ <strong>计次指标不可或缺</strong>：计入重复调用次数后，LLaDA-8B 的 Tool F1 从 47.82 骤降至 26.03（Tool-C），直接暴露集合 F1 掩盖的调用数膨胀问题。
+              </div>
             </div>
           </div>
         </section>
@@ -2814,28 +2939,30 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
             <div class="section-title-group">
               <span class="section-num">§ 07</span>
               <h2 class="section-title">日常待办与决策记录</h2>
-              <span class="section-subtitle">预留位置，用来记每天的实验改动、踩坑和关键决定</span>
+              <span class="section-subtitle">记录投稿切换、实验里程碑和关键工程决策</span>
             </div>
-            <span class="section-subtitle">待填写</span>
+            <span class="section-subtitle">持续更新</span>
           </div>
 
           <div class="split-6-6">
             <div class="frame">
               <div class="frame-head">
-                <span class="frame-label">每日待办清单</span>
-                <span class="frame-tag">待填写</span>
+                <span class="frame-label">近期优先待办</span>
+                <span class="frame-tag">可点击勾选</span>
               </div>
               <div class="frame-body">
                 <div class="check-list">
                   <div class="check-row">
                     <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
-                    <div class="slot-bar sm" style="flex:1; max-width: 72%; margin-top:5px;"></div>
-                    <span class="pill-wire">待填</span>
+                    <span>12 月 31 日前确认全体作者 OpenReview 账号激活与档案完整</span>
                   </div>
                   <div class="check-row">
                     <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
-                    <div class="slot-bar sm" style="flex:1; max-width: 84%; margin-top:5px;"></div>
-                    <span class="pill-wire">待填</span>
+                    <span>推进 Exp 2 冻结权重结构化并行解码与 50 步训练脚本定型</span>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <span>上传 <code>icml2027-paper-overleaf.zip</code> 至中科大 Overleaf 并验证 US Letter 编译</span>
                   </div>
                 </div>
               </div>
@@ -2844,21 +2971,21 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
             <div class="frame">
               <div class="frame-head">
                 <span class="frame-label vermilion">进展与决策记录</span>
-                <span class="frame-tag">待填写</span>
+                <span class="frame-tag">时间倒序</span>
               </div>
               <div class="frame-body">
                 <div class="log-stream">
                   <div class="log-entry latest">
-                    <span class="log-date">2026-12-21 · WovenPlan 正式冻结版定稿（4,205 题，训练 3,605 / 测试 600，160 工具，83,065 调用），全站同步更新</span>
-                    <div class="slot-bar sm" style="width: 86%"></div>
+                    <span class="log-date">2026-12-23 · 投稿计划切换为 ICML 2027（全文 01-22 AoE / 里约），迁至 /icml2027/ 并同步官方 icml2027.sty 模板</span>
+                    <div class="slot-bar sm" style="width: 90%"></div>
                   </div>
                   <div class="log-entry">
-                    <span class="log-date">2026-12-20 · 实测核查 7 个相似数据集，补齐 §4.2 缺陷拆解与 WovenPlan 创新正反例对照</span>
+                    <span class="log-date">2026-12-22 · 完成 Exp 1（WovenPlan-test300 六模型 1,800 预测基线）并写入论文实验与附录初稿</span>
+                    <div class="slot-bar sm" style="width: 84%"></div>
+                  </div>
+                  <div class="log-entry">
+                    <span class="log-date">2026-12-21 · WovenPlan 正式冻结定稿（4,205 题，训练 3,605 / 测试 600，160 工具，83,065 调用）</span>
                     <div class="slot-bar sm" style="width: 78%"></div>
-                  </div>
-                  <div class="log-entry">
-                    <span class="log-date">2026-12-20 · 看板迁至个人主页 /acl2027/，导入 ACL 2027 论文初稿模板</span>
-                    <div class="slot-bar sm" style="width: 68%"></div>
                   </div>
                 </div>
               </div>
@@ -2867,8 +2994,8 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         </section>
 
         <footer class="colophon">
-          <span>ACL 2027 投稿进展看板 · 仅通过直链访问，未公开至主页导航</span>
-          <span>ARR 截稿：2027-01-04 23:59 AoE（北京时间 2027-01-05 19:59）</span>
+          <span>ICML 2027 投稿进展看板 · 仅通过直链访问，未公开至主页导航</span>
+          <span>Abstract：2027-01-14 AoE · 全文截稿：2027-01-22 23:59 AoE（北京时间 2027-01-23 19:59）</span>
         </footer>
       </main>
     </div>
@@ -2880,9 +3007,9 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       const body = document.body;
 
       /* ----------------------------------------------------------------------
-         1. 实时倒计时（指向 2027-01-04 23:59:59 AoE = 北京时间 01-05 19:59:59）
+         1. 实时倒计时（指向 ICML 2027 全文截稿 2027-01-22 23:59:59 AoE = 北京时间 01-23 19:59:59）
          ---------------------------------------------------------------------- */
-      const DEADLINE_UTC_MS = Date.UTC(2027, 0, 5, 11, 59, 59);
+      const DEADLINE_UTC_MS = Date.UTC(2027, 0, 23, 11, 59, 59);
       const cdDays = document.getElementById("cdDays");
       const cdHours = document.getElementById("cdHours");
       const cdMins = document.getElementById("cdMins");
@@ -2961,31 +3088,30 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       });
 
       /* ----------------------------------------------------------------------
-         3. §02 甘特时间图
+         3. §02 ICML 2027 甘特时间图（31 天双日冲刺 + 9 个月全周期）
          ---------------------------------------------------------------------- */
       const SPRINT_COLS = [
-        { major: "12/20", minor: "日", weekend: true },
-        { major: "12/21", minor: "一" },
-        { major: "12/22", minor: "二" },
-        { major: "12/23", minor: "三" },
-        { major: "12/24", minor: "四" },
-        { major: "12/25", minor: "五" },
-        { major: "12/26", minor: "六", weekend: true },
-        { major: "12/27", minor: "日", weekend: true },
-        { major: "12/28", minor: "一" },
-        { major: "12/29", minor: "二" },
-        { major: "12/30", minor: "三" },
-        { major: "12/31", minor: "四" },
-        { major: "01/01", minor: "五" },
-        { major: "01/02", minor: "六", weekend: true },
-        { major: "01/03", minor: "日", weekend: true },
-        { major: "01/04", minor: "一" },
-        { major: "01/05", minor: "截稿", ddl: true }
+        { major: "12/23", minor: "24" },
+        { major: "12/25", minor: "26", weekend: true },
+        { major: "12/27", minor: "28", weekend: true },
+        { major: "12/29", minor: "30" },
+        { major: "12/31", minor: "01/01" },
+        { major: "01/02", minor: "03", weekend: true },
+        { major: "01/04", minor: "05" },
+        { major: "01/06", minor: "07" },
+        { major: "01/08", minor: "开放" },
+        { major: "01/10", minor: "11", weekend: true },
+        { major: "01/12", minor: "13" },
+        { major: "01/14", minor: "摘要", ddl: true },
+        { major: "01/16", minor: "17", weekend: true },
+        { major: "01/18", minor: "19" },
+        { major: "01/20", minor: "21" },
+        { major: "01/22", minor: "截稿", ddl: true }
       ];
 
       function getSprintNowPct() {
-        const start = Date.UTC(2026, 11, 19, 16, 0, 0);
-        const end = Date.UTC(2027, 0, 5, 16, 0, 0);
+        const start = Date.UTC(2026, 11, 22, 16, 0, 0);
+        const end = Date.UTC(2027, 0, 23, 16, 0, 0);
         const now = Date.now();
         if (now <= start) return 0.6;
         if (now >= end) return 99.4;
@@ -2994,74 +3120,74 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
       const SPRINT_PHASES = [
         {
-          title: "第一阶段 · 调通核心算法，扩充 50 步画布",
-          span: "12/20 – 12/23（4 天）",
+          title: "第一阶段 · 解码机制突破与 50 步训练就绪",
+          span: "12/23 – 12/31（9 天）",
           tracks: [
             {
-              id: "1.1", name: "按图依赖自适应并行生成", tag: "算法调优", type: "critical",
-              start: 0, dur: 4, barText: "先用 30 步模型调通，四项指标反超全局最低熵", dates: "12/20 – 12/23",
-              detail: "直接复用已训练好的 30 步 Dream 权重：彼此独立的分支并行生成，有先后依赖的节点分轮推进，发现冲突时局部重做。目标是让四项指标全面超过全局最低熵基线，12 月 23 日定稿代码。",
-              milestone: { pos: 3.9, label: "节点 1 · 算法定型与画布就绪（12/23）" }
+              id: "1.1", name: "Exp 2：冻结权重结构化并行解码", tag: "解码消融", type: "critical",
+              start: 0, dur: 3.5, barText: "固定 Dream / Dream-Coder 权重，拆解并行调度与约束求解纯增量", dates: "12/23 – 12/29",
+              detail: "基于刚完成的 Exp 1 基线，在 WovenPlan-test300 上固定公开权重，对比全局最低熵、固定并行与按图依赖自适应并行解码 + 类型/签名约束求解器，独立量化解码机制带来的收益。"
             },
             {
-              id: "1.2", name: "WovenPlan 已冻结 + 扩到 50 步画布", tag: "数据/工程", type: "parallel",
-              start: 0, dur: 4, barText: "12/21 已冻结 3,605/600 划分 · 扩 50 步画布与求解器提速", dates: "12/20 – 12/23",
-              detail: "WovenPlan 正式冻结版（4,205 题，训练 3,605 / 测试 600，1,774 个语义家族无泄漏隔离）已于 12 月 21 日定稿；同步完成 50 步规划画布扩展、多媒体约束求解器提速与双口径评分脚本锁定。"
+              id: "1.2", name: "50 步画布/结构掩码工程 + OpenReview 建号", tag: "工程/合规", type: "parallel",
+              start: 0, dur: 4.5, barText: "锁定 3,605 训练流水线 · 12/31 前全员建好 OpenReview 账号", dates: "12/23 – 12/31",
+              detail: "冻结 50 步固定长度画布、随机掩码 vs 结构化混合掩码训练代码与多媒体求解器提速；同步在 12/31 建议截止日前完成全体作者 OpenReview 账号注册与机构邮箱认证。",
+              milestone: { pos: 4.35, label: "节点 1 · Exp 2 收口、开训与全员账号就绪（12/31）" }
             }
           ]
         },
         {
-          title: "第二阶段 · 50 步全量训练与核心对比",
-          span: "12/24 – 12/28（5 天）",
+          title: "第二阶段 · 50 步全量训练、主表与初稿写作",
+          span: "01/01 – 01/10（10 天）",
           tracks: [
             {
-              id: "2.1", name: "50 步模型全量训练（各 3 个种子）", tag: "4×80GB", type: "critical",
-              start: 4, dur: 2, barText: "基于 3,605 正式训练集，Dream-Coder 7B 与 Qwen3 8B 同训", dates: "12/24 – 12/25",
-              detail: "在 4 张 80GB 显卡上，使用正式冻结的 3,605 道训练集（覆盖 6–50 步与全部 160 种工具），完成 Dream 与 Qwen3 各 3 个独立随机种子的 BF16 LoRA 训练，并在训练集内部按语义家族划分验证折确认收敛。"
+              id: "2.1", name: "Exp 3：3,605 训练集同监督全量微调", tag: "4×80GB", type: "critical",
+              start: 4.5, dur: 3.0, barText: "Dream-Coder 7B 与 Qwen3-8B 各 3 种子同预算训练", dates: "01/01 – 01/06",
+              detail: "在正式冻结的 3,605 训练集（覆盖 6–50 步与全部 160 种工具）上完成 Dream 与 Qwen3 各 3 个独立种子微调，并同步跑“普通随机掩码 vs 结构化掩码”2×2 消融。"
             },
             {
-              id: "2.2", name: "主实验 + 复杂度曲线 + 竞品对比", tag: "600 测试集", type: "critical",
-              start: 6, dur: 3, barText: "600 题盲测主表 · 9 档复杂度曲线 · 同求解器 AR / DiG-Plan", dates: "12/26 – 12/28",
-              detail: "在 600 道正式测试集（覆盖 6 领域与 9 个步数档，含 90 道 31–50 步超长题）上跑完论文主表和按复杂度分档的对比曲线；补齐「同样配约束求解器的自回归模型」和「DiG-Plan（扩散选工具 + 自回归补边）」两项硬对照。"
+              id: "2.2", name: "600 题全量盲测主表 + 强基线对照", tag: "600 测试集", type: "critical",
+              start: 7.0, dur: 2.5, barText: "600 题主表 · 9 档长度曲线 · 同约束 AR / DiG-Plan 适配版", dates: "01/06 – 01/10",
+              detail: "在完整 600 题正式测试集（含 90 道 31–50 步超长题）上跑齐系统主表、按复杂度分档曲线、同约束自回归基线、DiG-Plan 适配版及多候选限时对比。"
             },
             {
-              id: "2.3", name: "动手写论文初稿（引言 / 相关工作 / 方法）", tag: "LaTeX", type: "writing",
-              start: 5, dur: 4, barText: "基于下方模板，先把故事、数据集和方法写完整", dates: "12/25 – 12/28",
-              detail: "趁着 GPU 跑实验的间隙，直接在 ACL 模板里写完引言、相关工作（回应 DiG-Plan、Bitter Lesson、DEMASK 等 2026 新工作）、WovenPlan 正式冻结版数据集介绍和 GraphDiffPlan 方法章节。"
+              id: "2.3", name: "补写论文主体初稿（引言 / 相关工作 / 方法）", tag: "LaTeX", type: "writing",
+              start: 6.0, dur: 4.5, barText: "衔接已入稿的 Exp 1，补全故事、WovenPlan 与 GraphDiffPlan", dates: "01/04 – 01/12",
+              detail: "基于已同步到 icml2027-paper 的官方模板与 Exp 1 初稿，并行写完引言、相关工作（回应 DiG-Plan、Bitter Lesson、DiffuPlan 等新工作）、WovenPlan 数据集章节和 GraphDiffPlan 方法推导。"
             }
           ]
         },
         {
-          title: "第三阶段 · 机制验证、消融实验与图表定稿",
-          span: "12/29 – 01/01（4 天）",
+          title: "第三阶段 · 深度机制消融与 Abstract 硬截稿",
+          span: "01/11 – 01/15（5 天）",
           tracks: [
             {
-              id: "3.1", name: "双向注意力验证、并行消融与耗时测试", tag: "4×80GB", type: "critical",
-              start: 9, dur: 3, barText: "屏蔽下游干预 · 并行步数消融 · 长度外推 · 第二骨干", dates: "12/29 – 12/31",
-              detail: "补齐审稿人最关心的机制证据：屏蔽下游注意力的因果干预实验、每轮固定并行 1/2/4/8 步与自适应策略的对比、用 6–30 步模型泛化测试 31–50 步长图、同硬件推理耗时对比，以及第二套基础模型验证。"
+              id: "3.1", name: "双向注意力干预、并行步数消融与长度外推", tag: "4×80GB", type: "critical",
+              start: 9.5, dur: 2.5, barText: "屏蔽下游干预 · 并行步数消融 · 6–30 步外推 31–50 步 · 耗时/NFE", dates: "01/11 – 01/15",
+              detail: "补齐 ICML 审稿人最关注的机制证据：屏蔽下游节点注意力的因果干预实验、每轮固定并行 1/2/4/8 步 vs 自适应对比、6–30 步训测 31–50 步长度外推、同硬件延迟/NFE 对比及 10,000 次配对 Bootstrap 检验。"
             },
             {
-              id: "3.2", name: "绘制全部图表、做显著性检验并写完实验章", tag: "LaTeX", type: "writing",
-              start: 10, dur: 3, barText: "方法总图 · 复杂度曲线 · 统计检验 · 实验全部封板", dates: "12/30 – 01/01",
-              detail: "产出矢量架构图、复杂度曲线和真实案例去噪图，跑完配对 Bootstrap 置信区间与显著性检验；1 月 1 日晚上把所有实验数字锁死入稿，不再新开训练。",
-              milestone: { pos: 12.9, label: "节点 2 · 所有实验数据封板（01/01）" }
+              id: "3.2", name: "提交 OpenReview Abstract（锁定作者）+ 实验封板", tag: "OpenReview", type: "critical",
+              start: 10.5, dur: 1.5, barText: "01/15 19:59 摘要硬截稿 · 锁定作者名单与全部实验数字", dates: "01/13 – 01/15",
+              detail: "北京时间 1 月 15 日 19:59（2027-01-14 23:59 AoE）为 ICML 2027 Abstract 硬截稿，此后严禁增删作者；同步锁定全部主实验与消融数字不再新开大模型训练。",
+              milestone: { pos: 11.75, label: "节点 2 · Abstract 硬截稿 & 实验封板（01/15 19:59）", hardDdl: true }
             }
           ]
         },
         {
-          title: "第四阶段 · 压实篇幅、匿名检查与提前提交",
-          span: "01/02 – 01/05（4 天）",
+          title: "第四阶段 · 8 页精修、合规检查、提交与缴费",
+          span: "01/16 – 01/23（8 天）",
           tracks: [
             {
-              id: "4.1", name: "全文润色压缩至 8 页 + 补全局限性与附录", tag: "全文打磨", type: "writing",
-              start: 13, dur: 2, barText: "严卡 8 页红线 · 补局限性与伦理说明 · 完善附录", dates: "01/02 – 01/03",
-              detail: "通读全文打磨英文表达，确保正文严格在 8 页以内；补齐必选的 Limitations、Ethical Considerations，以及超参、算力和完整案例附录。"
+              id: "4.1", name: "绘制矢量图表、压实 8 页 US Letter + 写强制声明", tag: "全文打磨", type: "writing",
+              start: 12.0, dur: 2.5, barText: "核查表题在上/图题在下 · 补 AI Disclosure 与 Impact Statement", dates: "01/16 – 01/20",
+              detail: "精修英文表达并严卡 US Letter 8 页正文，确保所有图表为 Type-1 嵌入字体、表格标题全在表上方、图标题在下方，完善必选的 AI Disclosure Statement、Impact Statement 与完整附录。"
             },
             {
-              id: "4.2", name: "匿名代码包 + 填写清单 + 提前上传提交", tag: "OpenReview", type: "critical",
-              start: 15, dur: 2, barText: "01/04 晚先传首版 · 01/05 19:59 最终截稿", dates: "01/04 – 01/05 19:59",
-              detail: "用 aclpubcheck 查排版和匿名泄露，打包匿名代码与样例数据，填好 ARR Checklist；1 月 4 日晚上先提交一版兜底，1 月 5 日 19:59 截稿，1 月 6 日确认审稿人注册。",
-              milestone: { pos: 16.75, label: "节点 3 · ARR 最终截稿（01/05 19:59）", hardDdl: true }
+              id: "4.2", name: "双盲自查、提前上传首版、正式提交与缴审稿费", tag: "OpenReview", type: "critical",
+              start: 14.0, dur: 2.0, barText: "01/21 晚传首版 · 01/23 19:59 全文截稿 · 01/28 前缴 $20", dates: "01/20 – 01/23 19:59",
+              detail: "核查单 PDF ≤50MB、零匿名泄露（不含 Acknowledgements）、附录合并同 PDF 与匿名代码包；1 月 21 日晚先提交一版兜底，1 月 23 日 19:59 最终截稿，1 月 28 日 AoE 前完成 $20 审稿费缴纳。",
+              milestone: { pos: 15.75, label: "节点 3 · ICML 2027 全文最终截稿（01/23 19:59）", hardDdl: true }
             }
           ]
         }
@@ -3069,10 +3195,10 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
       const LIFECYCLE_COLS = [
         { major: "26/12", minor: "冲刺" }, { major: "27/01", minor: "截稿", ddl: true },
-        { major: "27/02", minor: "回复" }, { major: "27/03", minor: "确认" },
-        { major: "27/04", minor: "评审" }, { major: "27/05", minor: "放榜" },
-        { major: "27/06", minor: "筹备" }, { major: "27/07", minor: "筹备" },
-        { major: "27/08", minor: "京都" }
+        { major: "27/02", minor: "初筛" }, { major: "27/03", minor: "评审" },
+        { major: "27/04", minor: "讨论" }, { major: "27/05", minor: "放榜" },
+        { major: "27/06", minor: "筹备" }, { major: "27/07", minor: "启程" },
+        { major: "27/08", minor: "里约" }
       ];
 
       function getLifecycleNowPct() {
@@ -3083,50 +3209,44 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
       const LIFECYCLE_PHASES = [
         {
-          title: "第一程 · 冲刺截稿与提交 ARR", span: "2026 年 12 月 – 2027 年 1 月",
+          title: "第一程 · 31 天冲刺、摘要锁人与全文提交", span: "2026 年 12 月 – 2027 年 1 月",
           tracks: [{
-            id: "A1", name: "17 天冲刺：定算法、跑实验、写完并提交", tag: "冲刺期", type: "critical",
-            start: 0.62, dur: 0.55, barText: "12/20 – 01/05 截稿", dates: "2026-12-20 – 2027-01-05",
-            detail: "完成算法调优、50 步主实验与 8 页论文定稿，北京时间 1 月 5 日 19:59 截稿；1 月 6 日前完成审稿人注册确认，一周内补全全员 OpenReview 与 ORCID 信息。",
-            milestone: { pos: 1.18, label: "ARR 截稿（01/05 19:59）& 01/06 注册", hardDdl: true }
+            id: "A1", name: "完成 Exp 2/3、提交摘要与 8 页全文、缴纳 $20 审稿费", tag: "冲刺期", type: "critical",
+            start: 0.72, dur: 1.18, barText: "01/14 摘要 → 01/22 全文 → 01/28 缴费", dates: "2026-12-23 – 2027-01-28",
+            detail: "12/31 前全员建好 OpenReview 账号，01/08 开放投稿，01/14 AoE（01/15 19:59）摘要截稿锁作者，01/22 AoE（01/23 19:59）全文截稿，01/28 AoE 前缴清 $20 审稿费（未缴直接拒稿）。",
+            milestone: { pos: 1.72, label: "全文截稿（01/23 19:59）& 01/28 缴费", hardDdl: true }
           }]
         },
         {
-          title: "第二程 · 同行评审与作者回复", span: "2027 年 1 月 – 3 月",
+          title: "第二程 · 首轮筛选、同行评审与三轮 Rebuttal", span: "2027 年 2 月 – 4 月",
           tracks: [
             {
-              id: "B1", name: "等待初审（期间可提前补强额外实验）", tag: "审稿期", type: "post",
-              start: 1.2, dur: 1.0, barText: "2 月 6 日出初审意见", dates: "2027-01-06 – 2027-02-06",
-              detail: "审稿等待期内可以提前跑完第二组骨干模型或真实可执行子集，给 2 月中的作者回复备好新数据。"
+              id: "B1", name: "首轮拒稿通知 & 同行评审期", tag: "评审期", type: "post",
+              start: 2.74, dur: 0.80, barText: "02/23 初筛 → 02/24–03/16 评审", dates: "2027-02-23 – 2027-03-16",
+              detail: "2 月 23 日发出 First-Stage Rejection 通知；2 月 24 日–3 月 16 日审稿人评审（期间可提前准备第二骨干模型或额外消融以备 Rebuttal）。"
             },
             {
-              id: "B2", name: "作者回复期（Rebuttal）", tag: "关键窗口", type: "critical",
-              start: 2.45, dur: 0.28, barText: "02/14–20", dates: "2027-02-14 – 2027-02-20",
-              detail: "仅支持纯文本回复（禁止外链和插图；1 条总回复 + 每位审稿人 1 条回复，每条上限 5000 字符），针对质疑给出清晰回应和补充数据。",
-              milestone: { pos: 2.58, label: "作者回复期 02/14 – 02/20" }
-            },
-            {
-              id: "B3", name: "查看综合评价并正式投往 ACL 2027", tag: "决定去向", type: "parallel",
-              start: 3.25, dur: 0.30, barText: "03/09 看评价 → 03/15 提交", dates: "2027-03-09 – 2027-03-15",
-              detail: "3 月 9 日发布 Meta-Review，3 月 15 日前完成 ACL 2027 Commitment（该阶段不允许再增删作者）。",
-              milestone: { pos: 3.5, label: "ACL 2027 Commitment 截止（03/15）", hardDdl: true }
+              id: "B2", name: "Rebuttal 与审稿人三轮讨论期", tag: "关键窗口", type: "critical",
+              start: 4.20, dur: 0.28, barText: "04/07–13", dates: "2027-04-07 – 2027-04-13",
+              detail: "ICML 2027 包含三轮交互：作者 Rebuttal、审稿人追问与作者补充回复；随后 4 月 14–22 日进入 Reviewer-AC 讨论阶段。",
+              milestone: { pos: 4.34, label: "Rebuttal 三轮讨论（04/07 – 04/13）", hardDdl: true }
             }
           ]
         },
         {
-          title: "第三程 · 放榜、终稿与京都参会", span: "2027 年 5 月 – 8 月",
+          title: "第三程 · 终审放榜、9 页终稿与里约热内卢参会", span: "2027 年 5 月 – 8 月",
           tracks: [
             {
-              id: "C1", name: "公布录用结果 & 提交 9 页终稿", tag: "终稿期", type: "writing",
-              start: 5.2, dur: 0.55, barText: "05/07 放榜 → 05/21 终稿", dates: "2027-05-07 – 2027-05-21",
-              detail: "5 月 7 日出录用通知（未进主会自动考虑 Findings of ACL）；5 月 21 日截止 Camera-Ready 终稿，准备开源代码与 WovenPlan 基准。",
-              milestone: { pos: 5.7, label: "终稿截止（05/21）" }
+              id: "C1", name: "终审放榜 & 提交 9 页 Camera-Ready 终稿", tag: "终稿期", type: "writing",
+              start: 5.08, dur: 0.84, barText: "05/03 放榜 → 05/28 终稿", dates: "2027-05-03 – 2027-05-28",
+              detail: "5 月 3 日公布终审结果；录用后切换 \\usepackage[accepted]{icml2027}（正文可加 1 页至 9 页，PDF ≤20MB），通过官方 Paper Checker 获取 5 位验证码并提交 PMLR 协议与 Lay Summary，5 月 28 日 AoE 截稿。",
+              milestone: { pos: 5.90, label: "Camera-Ready 截止（05/28 AoE）" }
             },
             {
-              id: "C2", name: "ACL 2027 大会（日本京都）", tag: "参会交流", type: "parallel",
-              start: 8.5, dur: 0.35, barText: "08/17–22", dates: "2027-08-17 – 2027-08-22",
-              detail: "8 月 17 日教程，8 月 18–19 日研讨会，8 月 20–22 日主会报告，地点日本京都。",
-              milestone: { pos: 8.68, label: "ACL 2027 主会（08/20–22）" }
+              id: "C2", name: "ICML 2027 大会（巴西里约热内卢）", tag: "参会交流", type: "parallel",
+              start: 7.95, dur: 0.25, barText: "07/31–08/06", dates: "2027-07-31 – 2027-08-06",
+              detail: "地点 Riocentro, Rio de Janeiro, Brazil：7 月 31 日 Expo，8 月 1 日 Tutorials，8 月 2–4 日主会报告，8 月 5–6 日 Workshops。",
+              milestone: { pos: 8.10, label: "ICML 2027 里约主会（08/02–04）" }
             }
           ]
         }
@@ -3241,9 +3361,9 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         });
 
         if (isSprint) {
-          updateInspector("当前重点", "WovenPlan 已冻结，聚焦第一阶段收口", "WovenPlan 正式版（4,205 题，训练 3,605 / 测试 600）已于 12 月 21 日冻结完成；12 月 23 日前聚焦两件事：让按图依赖自适应并行生成稳定超过全局最低熵基线，并完成 50 步规划画布与求解器提速。悬停或点击上方任意色条可看详情。", "12/20 → 01/05 19:59");
+          updateInspector("当前重点", "已切至 ICML 2027（31 天冲刺），聚焦 Exp 2 解码与 50 步开训", "WovenPlan 已冻结且 Exp 1 现成基线已入稿；12 月 31 日前重点收口 Exp 2 结构化并行解码验证、锁定 50 步训练代码，并完成全员 OpenReview 账号准备。悬停或点击上方色条可看详情。", "12/23 → 01/23 19:59");
         } else {
-          updateInspector("全周期概览", "投稿之后的节奏", "1 月 5 日截稿、1 月 6 日确认审稿人注册 → 2 月中旬作者回复 → 3 月 15 日正式提交到 ACL 2027 → 5 月 7 日出结果 → 8 月下旬京都参会。", "2026-12 → 2027-08");
+          updateInspector("全周期概览", "ICML 2027 投稿到里约参会全流程", "01/14 AoE 摘要截稿 → 01/22 AoE 全文截稿 → 01/28 缴 $20 审稿费 → 02/23 首轮筛选 → 04/07–13 三轮 Rebuttal → 05/03 放榜 → 05/28 交 9 页终稿 → 07/31–08/06 里约热内卢。", "2026-12 → 2027-08");
         }
       }
       renderGantt("sprint");
@@ -4127,10 +4247,10 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       renderCase(0);
 
       /* ----------------------------------------------------------------------
-         6. §05 论文初稿工作台（来自 scratch/acl2027-long-paper 的原版空白模板）
+         6. §05 论文初稿工作台（同步 icml2027-paper 官方模板与已写初稿）
          ---------------------------------------------------------------------- */
-      const DRAFT_FILES = [{"id": "00_abstract", "file": "sections/00_abstract.tex", "title": "摘要（Abstract）", "short": "摘要", "group": "正文", "pageRule": "计入 8 页正文 · 限 200 词", "status": "空白模板", "tip": "控制在 200 词以内，尽量用纯文本，不要放脚注或复杂公式，方便直接复制到 OpenReview 表单。", "tex": "% Abstract guidelines (ACLPUB):\n% - Concise summary of the problem, approach, key empirical findings, and takeaway.\n% - Maximum 200 words.\n% - Plain text only (avoid footnotes or complex LaTeX markup so it transfers\n%   cleanly to OpenReview and ACL Anthology metadata).\nLarge language models (LLMs) have achieved strong performance across natural language processing tasks, yet key challenges remain in [specific problem setting].\nIn this paper, we investigate [core research question] and propose MethodName, a [brief description of approach] that addresses [key limitation of prior work].\nExperiments across [number] benchmarks covering [languages/domains] demonstrate that MethodName outperforms strong baselines by [X.X] points while reducing [cost/error/bias] by [Y\\%].\nFurther analysis reveals [key insight or mechanism], offering practical guidance for [broader NLP problem].\nWe make our anonymized code and evaluation scripts available for reproducibility.\n"}, {"id": "01_introduction", "file": "sections/01_introduction.tex", "title": "1. 引言（Introduction）", "short": "1. 引言", "group": "正文", "pageRule": "计入 8 页正文 · 含 Figure 1", "status": "空白模板", "tip": "讲清楚研究背景、现有方法的不足、我们的核心思路和三条主要贡献；图 1 建议放整篇方法的直观总览图，图标题位于图下方。", "tex": "\\section{Introduction}\n\\label{sec:intro}\n\n% Framing:\n% 1. Clearly establish the NLP/CL problem and why it matters (ARR requires a\n%    substantive contribution to computational processing of human language).\n% 2. Summarize gaps in prior work using proper natbib citations:\n%    - \\citet{key} for textual citations: \"Author (Year) showed...\"\n%    - \\citep{key} for parenthetical citations: \"... (Author, Year).\"\n%    - Avoid self-identifying phrases like \"In our previous work (Smith, 2024)\".\nRecent advances in natural language processing have reshaped how models represent and generate text \\citep{Ando2005,andrew2007scalable}.\nAs discussed by \\citet{Gusfield:97}, structural properties of sequence modeling remain central to robust generalization.\nHowever, existing methods still face [describe concrete gap, failure mode, or open scientific question].\n\nIn this work, we introduce \\textsc{MethodName} (Figure~\\ref{fig:overview}), which tackles [problem] by [core idea].\nSpecifically, our design builds on [key insight 1] and [key insight 2], allowing the model to [main capability] without [undesirable trade-off].\n\nWe evaluate \\textsc{MethodName} on [datasets and languages] under controlled experimental settings (Section~\\ref{sec:experiments}).\nAcross [N] tasks, our approach achieves [headline quantitative result] and exhibits [key qualitative/analytical property].\n\nOur main contributions are summarized as follows:\n\\begin{itemize}\n  \\item \\textbf{Problem Formulation / Analysis:} We systematically characterize [phenomenon] and identify [finding].\n  \\item \\textbf{Method:} We propose \\textsc{MethodName}, a [concise method description] that achieves [property].\n  \\item \\textbf{Empirical Evaluation:} Extensive experiments across [benchmarks/languages] show consistent gains over competitive baselines, supported by ablations and error analysis.\n\\end{itemize}\n\n\\begin{figure}[t]\n  \\centering\n  % Replace the placeholder box below with a vector PDF figure (fonts embedded!):\n  % \\includegraphics[width=\\columnwidth]{figures/overview.pdf}\n  \\fbox{%\n    \\parbox{0.92\\columnwidth}{%\n      \\centering\n      \\vspace*{1.5cm}\n      \\textbf{[Placeholder: Figure 1 --- Method Overview]}\\\\[0.4em]\n      {\\small Replace with vector PDF (\\texttt{figures/overview.pdf}) with embedded fonts and grayscale-safe colors.}\n      \\vspace{1.5cm}\n    }%\n  }\n  \\caption{Overview of \\textsc{MethodName}. Captions are placed below figures in 10pt roman font (handled automatically by \\texttt{acl.sty}).}\n  \\label{fig:overview}\n\\end{figure}\n"}, {"id": "02_related_work", "file": "sections/02_related_work.tex", "title": "2. 相关工作（Related Work）", "short": "2. 相关工作", "group": "正文", "pageRule": "计入 8 页正文 · 不可仅放附录", "status": "空白模板", "tip": "必须放在正文中（只放附录会直接拒稿）。重点梳理工具图规划、自回归模型局限以及扩散语言模型规划三类相关工作。", "tex": "\\section{Related Work}\n\\label{sec:related}\n\n% ARR Policy Reminders:\n% - Do NOT move Related Work exclusively to the appendix (desk-rejection risk).\n% - Cite refereed archival versions whenever a preprint has been published.\n% - Papers appearing < 3 months before the ARR deadline are contemporaneous\n%   (detailed experimental comparison is not obligatory).\n% - If you have concurrent submissions with overlapping authors on a related topic,\n%   cite them anonymously (e.g., \\citealp{anonymous2026concurrent}) and upload\n%   anonymized copies in the OpenReview \"concurrent submissions\" field.\n\n\\paragraph{Topic Area A.}\nPrior work on [Topic Area A] has investigated [methods and findings] \\citep{Ando2005,andrew2007scalable}.\nWhile these approaches demonstrate strong performance on [setting], they assume [assumption] and degrade under [condition].\n\n\\paragraph{Topic Area B.}\nAnother line of research focuses on [Topic Area B] \\citep{rasooli-tetrault-2015}.\nUnlike prior methods that [contrastive difference], our work directly models [your distinguishing contribution] and provides [theoretical/empirical advance].\n"}, {"id": "03_method", "file": "sections/03_method.tex", "title": "3. 方法（Method）", "short": "3. 方法", "group": "正文", "pageRule": "计入 8 页正文 · 含公式占位", "status": "空白模板", "tip": "先用公式清楚定义复杂工具图规划问题，再依次介绍固定长度规划画布、多节点联合掩码训练、按图依赖自适应并行生成和全局约束求解。", "tex": "\\section{Method}\n\\label{sec:method}\n\n\\subsection{Problem Formulation}\n\\label{sec:formulation}\n\nLet $\\mathcal{D} = \\{(x_i, y_i)\\}_{i=1}^{N}$ denote a dataset where each input $x_i$ is a sequence of tokens and $y_i$ is the corresponding target output.\nOur objective is to learn a parameterized model $f_\\theta$ that minimizes the expected task loss while satisfying [constraint/property]:\n\\begin{equation}\n  \\label{eq:objective}\n  \\mathcal{L}(\\theta) = \\frac{1}{N} \\sum_{i=1}^{N} \\ell\\big(f_\\theta(x_i), y_i\\big) + \\lambda \\, \\mathcal{R}(\\theta),\n\\end{equation}\nwhere $\\ell(\\cdot, \\cdot)$ is the task loss, $\\mathcal{R}(\\theta)$ denotes [regularization or alignment term], and $\\lambda \\ge 0$ controls its weight.\n\n\\subsection{\\textsc{MethodName}}\n\\label{sec:architecture}\n\nBuilding on Equation~\\eqref{eq:objective}, \\textsc{MethodName} consists of two main components:\n\\begin{enumerate}\n  \\item \\textbf{Component 1:} Describe how representations or intermediate signals are computed.\n  \\item \\textbf{Component 2:} Describe the training, decoding, or inference procedure and its computational complexity.\n\\end{enumerate}\n\n% Example full-width figure spanning two columns (uncomment when needed):\n% \\begin{figure*}[t]\n%   \\centering\n%   \\includegraphics[width=0.48\\linewidth]{figures/left.pdf}\\hfill\n%   \\includegraphics[width=0.48\\linewidth]{figures/right.pdf}\n%   \\caption{Two-column figure spanning the page width.}\n%   \\label{fig:wide_example}\n% \\end{figure*}\n"}, {"id": "04_experiments", "file": "sections/04_experiments.tex", "title": "4. 实验（Experiments）", "short": "4. 实验", "group": "正文", "pageRule": "计入 8 页正文 · 含主表与消融表", "status": "空白模板", "tip": "表格标题必须放在表格下方；主实验报告 3 个随机种子的均值与标准差，注意说明数据集、模型规模、GPU 算力与评测指标版本。", "tex": "\\section{Experiments}\n\\label{sec:experiments}\n\n% Responsible NLP Checklist Alignment (Sections B & C):\n% Make sure the main paper and/or Appendix clearly report:\n%   - B1-B6: Dataset citations, languages, domains, split sizes, and licenses.\n%   - C1:    Model parameter counts, GPU hardware, and total compute budget (GPU hours).\n%   - C2:    Hyperparameter search space, selection criterion (dev set), and best values.\n%   - C3:    Number of random seeds, mean/std or significance tests, and dev/test reporting.\n%   - C4:    Exact versions and settings of evaluation/preprocessing packages.\n\n\\subsection{Experimental Setup}\n\\label{sec:setup}\n\n\\paragraph{Datasets and Metrics.}\nWe evaluate on [Benchmark 1] (English; train/dev/test splits: $N_{\\text{tr}} / N_{\\text{dev}} / N_{\\text{te}}$) and [Benchmark 2] ([language]; splits: $\\dots$).\nAll datasets are publicly available for research use; complete statistics and license details are documented in Appendix~\\ref{app:artifacts}.\nWe report [Metric 1] and [Metric 2] computed with [package name and version].\n\n\\paragraph{Baselines and Implementation Details.}\nWe compare \\textsc{MethodName} against [Baseline 1], [Baseline 2], and [Baseline 3] using backbone models with [X]B parameters.\nAll hyperparameters are selected on the validation set.\nUnless otherwise noted, results are averaged over 3 random seeds (reporting mean $\\pm$ std).\nFull hyperparameter configurations and compute budgets (total GPU hours and hardware) are detailed in Appendix~\\ref{app:reproducibility}.\n\n\\subsection{Main Results}\n\\label{sec:main_results}\n\nTable~\\ref{tab:main_results} summarizes the performance of \\textsc{MethodName} across all benchmarks.\n% ACLPUB rule: Place table captions BELOW tables, in 10pt roman font (do not override).\n% Accessibility rule: Do not rely solely on color to convey critical distinctions.\n\\begin{table*}[t]\n  \\centering\n  \\begin{tabular}{lcccc}\n    \\toprule\n    \\textbf{Model} & \\textbf{Params} & \\textbf{Benchmark A} & \\textbf{Benchmark B} & \\textbf{Average} \\\\\n    \\midrule\n    Baseline 1 \\citep{Ando2005}            & 7B & 71.2 $\\pm$ 0.4 & 68.5 $\\pm$ 0.5 & 69.9 \\\\\n    Baseline 2 \\citep{andrew2007scalable}  & 7B & 74.0 $\\pm$ 0.3 & 71.1 $\\pm$ 0.4 & 72.6 \\\\\n    \\midrule\n    \\textsc{MethodName} (Ours)             & 7B & \\textbf{78.4 $\\pm$ 0.2} & \\textbf{75.6 $\\pm$ 0.3} & \\textbf{77.0} \\\\\n    \\bottomrule\n  \\end{tabular}\n  \\caption{Main experimental results across benchmarks (mean $\\pm$ standard deviation over 3 random seeds). Best results in each column are highlighted in \\textbf{bold}. Per ACLPUB guidelines, captions are placed below tables.}\n  \\label{tab:main_results}\n\\end{table*}\n\n\\subsection{Ablation Study and Analysis}\n\\label{sec:analysis}\n\n\\begin{table}[t]\n  \\centering\n  \\begin{tabular}{lcc}\n    \\toprule\n    \\textbf{Variant} & \\textbf{Dev} & \\textbf{Test} \\\\\n    \\midrule\n    Full \\textsc{MethodName}   & \\textbf{79.1} & \\textbf{78.4} \\\\\n    \\quad w/o Component 1      & 76.3          & 75.8          \\\\\n    \\quad w/o Component 2      & 77.0          & 76.2          \\\\\n    \\bottomrule\n  \\end{tabular}\n  \\caption{Ablation study on Benchmark A (validation and test splits).}\n  \\label{tab:ablation}\n\\end{table}\n\nAs shown in Table~\\ref{tab:ablation}, removing either Component 1 or Component 2 consistently degrades performance on both the validation and test splits, confirming that both components contribute to the observed gains.\nWe further provide qualitative error analysis and sensitivity studies in Appendix~\\ref{app:additional_results}.\n"}, {"id": "05_conclusion", "file": "sections/05_conclusion.tex", "title": "5. 结论（Conclusion）", "short": "5. 结论", "group": "正文", "pageRule": "8 页正文红线止于本节末尾", "status": "空白模板", "tip": "简洁总结本文方法、主要实验发现和对后续研究的启发。审稿版到这里为止不能超过 8 页，且不要在后面手动分页。", "tex": "\\section{Conclusion}\n\\label{sec:conclusion}\n\nWe presented \\textsc{MethodName}, a [brief summary of method] for [NLP task/problem].\nThrough comprehensive experiments on [benchmarks], we demonstrated that \\textsc{MethodName} improves [metrics] over strong baselines while [secondary benefit].\nOur analysis highlights [key takeaway for the community].\n\n% ==============================================================================\n% PAGE LIMIT BOUNDARY:\n%   - Review version ([review]): Everything up to this line MUST fit within 8 pages.\n%   - Camera-ready ([final]):    Everything up to this line MUST fit within 9 pages.\n% Do NOT insert \\clearpage or \\newpage before Limitations!\n% ==============================================================================\n"}, {"id": "06_limitations", "file": "sections/06_limitations.tex", "title": "局限性（Limitations）", "short": "局限性（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 不分页", "status": "空白模板", "tip": "ARR / ACL 2027 强制要求，缺失直接拒稿。紧接结论之后、参考文献之前，不换页，且绝对不能在这里塞入新实验或新图表。", "tex": "\\section*{Limitations}\n\\label{sec:limitations}\n\n% MANDATORY SECTION (ARR / ACL 2027):\n% - Submissions WITHOUT a dedicated \"Limitations\" section WILL BE DESK REJECTED.\n% - Must appear after Conclusion and before References, WITHOUT page breaks.\n% - Does NOT count toward the 8-page (review) / 9-page (final) content limit.\n% - STRICTLY NO new methods, experiments, figures, or additional analysis here\n%   (abusing this section to bypass page limits causes desk rejection).\n% - Aligns with Responsible NLP Checklist Question A1.\n\nOur study has several methodological and practical limitations that should be considered when interpreting the results:\n\n\\paragraph{Scope of Evaluation.}\nOur experiments are conducted primarily on [English / specific languages and domains] using [model families and parameter scales].\nPerformance on typologically distant low-resource languages, specialized domains, or substantially larger/smaller model scales remains to be verified.\n\n\\paragraph{Assumptions and Confounding Factors.}\n\\textsc{MethodName} relies on [state key modeling or data assumption].\nIn addition, because experiments involve pretrained LLMs, potential pretraining data contamination on public benchmarks cannot be completely ruled out despite our controls.\n\n\\paragraph{Computational Requirements.}\nAlthough \\textsc{MethodName} improves [metric], [training / inference] incurs [describe memory, latency, or GPU-hour overhead], which may limit adoption in compute-constrained environments.\n"}, {"id": "07_ethics", "file": "sections/07_ethics.tex", "title": "伦理说明（Ethical Considerations）", "short": "伦理说明", "group": "文末必备", "pageRule": "不计页数 · 强烈建议 · 不分页", "status": "空白模板", "tip": "说明公开数据来源与许可（TaskBench / GSM8K / MoMA）、潜在风险，以及超出基础语法检查之外的 AI 辅助使用披露。", "tex": "\\section*{Ethical Considerations}\n\\label{sec:ethics}\n\n% OPTIONAL / STRONGLY RECOMMENDED SECTION (ARR / ACL 2027):\n% - ARR recommends titling this section \"Ethical Considerations\" (or \"Ethical considerations\").\n% - Place after Limitations and before References, WITHOUT page breaks.\n% - Does NOT count toward the 8-page (review) / 9-page (final) content limit.\n% - Must NOT contain new experiments, figures, or analysis.\n% - Aligns with Responsible NLP Checklist Questions A2, B2-B4, and D1-D5.\n% - If not applicable to your paper, you may remove this section or briefly state\n%   why no significant ethical risks arise.\n\n\\paragraph{Data, Privacy, and Licenses.}\nAll datasets and pretrained models used in this work are publicly available and used in accordance with their respective licenses and intended research purposes (detailed in Appendix~\\ref{app:artifacts}).\n[If collecting/curating data: Describe PII scrubbing, offensive-content checks, consent, and institutional ethics/IRB approval WITHOUT revealing institution names in review mode.]\n\n\\paragraph{Potential Risks and Misuse.}\nWhile our method is developed for [intended research purpose], [discuss dual-use risks, bias amplification, or unintended harms if deployed directly in high-stakes settings, along with mitigation strategies].\n\n\\paragraph{Use of AI Assistants.}\n% Remember ACL Policy on AI Writing/Coding Assistance:\n% Disclose any generative AI assistance beyond basic grammar/spell checking in\n% the Responsible NLP Checklist (Question E1) and here or in Acknowledgments.\n[State clearly if and how AI assistants were used for coding or writing, or remove if not applicable.]\n"}, {"id": "appendix", "file": "sections/appendix.tex", "title": "附录（Appendices）", "short": "附录", "group": "文末必备", "pageRule": "不计页数 · 须保持双栏 · 匿名", "status": "空白模板", "tip": "放在参考文献之后，合并在同一个 PDF 中，必须保持双栏排版（仅长数学推导可临时单栏），用于补充超参、算力、数据集许可与案例细节。", "tex": "% ==============================================================================\n% APPENDICES (Included in the SAME PDF, AFTER References)\n% CRITICAL ARR / ACLPUB RULES:\n%   1. Appendices MUST stay in TWO-COLUMN format (violations cause desk rejection!).\n%      Single-column is ONLY permitted for math-heavy sections (e.g., long proofs\n%      or derivations) where two-column layout harms readability.\n%   2. Reviewers are NOT required to read appendices; do NOT move Related Work\n%      or essential experimental evidence here.\n%   3. Keep appendices strictly ANONYMIZED in [review] mode.\n% ==============================================================================\n\n\\section{Reproducibility and Experimental Details}\n\\label{app:reproducibility}\n\n\\paragraph{Computing Infrastructure and Budget.}\nAll experiments were run on [number] $\\times$ [GPU model, e.g., NVIDIA A100 80GB] GPUs.\nTotal compute across all development, hyperparameter tuning, and final evaluation runs was approximately [X] GPU hours.\n\n\\paragraph{Hyperparameters and Selection.}\nHyperparameters were tuned on the validation split via [grid search / manual tuning].\nTable~\\ref{tab:hyperparams} lists the search ranges and final values used for all reported runs.\n\n\\begin{table}[h]\n  \\centering\n  \\begin{tabular}{lc}\n    \\toprule\n    \\textbf{Hyperparameter} & \\textbf{Value} \\\\\n    \\midrule\n    Backbone parameters  & 7B \\\\\n    Optimizer            & AdamW \\\\\n    Learning rate        & $2 \\times 10^{-5}$ \\\\\n    Batch size           & 32 \\\\\n    Max sequence length  & 2048 \\\\\n    Random seeds         & \\{42, 43, 44\\} \\\\\n    \\bottomrule\n  \\end{tabular}\n  \\caption{Summary of key hyperparameters used in our experiments.}\n  \\label{tab:hyperparams}\n\\end{table}\n\n\\paragraph{Software Versions.}\nImplementation and evaluation used Python [3.11], PyTorch [2.x], Transformers [4.x], and [evaluation metric package and version].\n\n\\section{Artifact Documentation and Licenses}\n\\label{app:artifacts}\n\nTable~\\ref{tab:artifacts} documents the datasets and pretrained models used in this work, including language coverage, split statistics, and licenses (supporting Responsible NLP Checklist Questions B1--B6).\n\n\\begin{table}[h]\n  \\centering\n  \\small\n  \\begin{tabular}{lccc}\n    \\toprule\n    \\textbf{Artifact} & \\textbf{Lang.} & \\textbf{Train/Dev/Test} & \\textbf{License} \\\\\n    \\midrule\n    Benchmark A & En & 10k / 1k / 1k & CC-BY 4.0 \\\\\n    Benchmark B & En & 8k / 1k / 1k  & MIT \\\\\n    \\bottomrule\n  \\end{tabular}\n  \\caption{Summary of scientific artifacts, language coverage, split sizes, and licenses.}\n  \\label{tab:artifacts}\n\\end{table}\n\n\\section{Additional Results and Qualitative Analysis}\n\\label{app:additional_results}\n\nProvide supplementary ablations, full per-task breakdowns, prompt templates, or qualitative examples here.\nEnsure all text and examples remain fully anonymized during review.\n"}, {"id": "main", "file": "main.tex", "title": "主文件（main.tex）", "short": "main.tex", "group": "模板配置", "pageRule": "默认 [review] 审稿匿名模式", "status": "官方模板", "tip": "已按官方规范配置好 [review] 模式（自动匿名并带行号和页码）及章节拼接顺序；严禁修改 acl.sty 或通过负间距硬压页数。", "tex": "% ==============================================================================\n% ACL 2027 Long Paper LaTeX Template (via ARR January 2027 Cycle)\n% Official style files: https://github.com/acl-org/acl-style-files (UNMODIFIED)\n% Official formatting:  https://acl-org.github.io/ACLPUB/formatting.html\n% Official CFP:         https://2027.aclweb.org/calls/main/\n% ARR CFP & Checklist:  https://aclrollingreview.org/cfp\n% ==============================================================================\n% IMPORTANT RULES (Violations may cause DESK REJECTION):\n%   1. Do NOT modify acl.sty or acl_natbib.bst.\n%   2. Do NOT alter page size (A4), margins (2.5cm), fonts, caption sizes,\n%      or hack vertical spacing (no negative \\vspace, no \\baselinestretch tweaks).\n%   3. Long paper limit:\n%        - Review version ([review]): up to 8 pages of main content.\n%        - Camera-ready ([final]):    up to 9 pages of main content.\n%      Limitations (mandatory), Ethical Considerations (optional), Acknowledgments\n%      (camera-ready / AI disclosure only), References, and Appendices do NOT\n%      count toward the page limit.\n%   4. Place Limitations (and optional Ethical Considerations) right after\n%      Conclusion and BEFORE References, WITHOUT page breaks.\n%   5. Keep Appendices in two-column format (except math-heavy proofs/derivations).\n%   6. Keep the manuscript strictly anonymous in [review] mode.\n% ==============================================================================\n\n\\documentclass[11pt]{article}\n\n% Mode selection:\n%   [review]   -> Anonymous double-blind submission with line numbers & page numbers (USE FOR ARR SUBMISSION)\n%   [preprint] -> Non-anonymous preprint with page numbers, no line numbers (for arXiv)\n%   [final]    -> Camera-ready version without page numbers or line numbers\n\\usepackage[review]{acl}\n\n% --- Official *ACL Standard Packages (do not remove) ---\n\\usepackage{times}\n\\usepackage{latexsym}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{microtype}\n\\usepackage{inconsolata}\n\\usepackage{graphicx}\n\n% --- Common ACL-Safe Scientific Packages (no layout/margin overrides) ---\n\\usepackage{amsmath}\n\\usepackage{amssymb}\n\\usepackage{booktabs}\n\\usepackage{multirow}\n\\usepackage{subcaption}\n\\usepackage{array}\n\n% If the title and author block does not fit in the default 5cm box, uncomment\n% and set to >= 5cm (NEVER smaller than 5cm):\n%\\setlength\\titlebox{5.5cm}\n\n% Title rules (ACLPUB):\n%   - Use Title Case (do not use ALL CAPS except standard acronyms like LLM, NLP, BLEU).\n%   - Plain text only without decorative markup or images.\n%   - Must match OpenReview submission metadata identically.\n\\title{Your Concise and Informative ACL 2027 Long Paper Title in Title Case}\n\n% Author information (automatically hidden in [review] mode by acl.sty).\n% Write FULL names (e.g., \"Jane Doe\", not \"J. Doe\" or \"DOE\"); do NOT use footnotes\n% for affiliations. Ensure exact match with OpenReview author list and order.\n\\author{\n  \\textbf{First Author\\textsuperscript{1}},\n  \\textbf{Second Author\\textsuperscript{1,2}},\n  \\textbf{Third Author\\textsuperscript{2}}\n\\\\\n  \\textsuperscript{1}Department, University Name, City, Country \\\\\n  \\textsuperscript{2}Research Lab / Institution Name, City, Country\n\\\\\n  \\small{\n    \\textbf{Correspondence:} \\href{mailto:first.author@example.edu}{first.author@example.edu}\n  }\n}\n\n\\begin{document}\n\\maketitle\n\n% ==============================================================================\n% ABSTRACT (Max 200 words; plain text without complex LaTeX markup)\n% ==============================================================================\n\\begin{abstract}\n\\input{sections/00_abstract}\n\\end{abstract}\n\n% ==============================================================================\n% MAIN BODY (Review: <= 8 pages total through Conclusion; Final: <= 9 pages)\n% ==============================================================================\n\\input{sections/01_introduction}\n\\input{sections/02_related_work}\n\\input{sections/03_method}\n\\input{sections/04_experiments}\n\\input{sections/05_conclusion}\n\n% ==============================================================================\n% MANDATORY & OPTIONAL POST-CONCLUSION SECTIONS\n% - Placed right after Conclusion and BEFORE References, WITHOUT page breaks.\n% - Do NOT count toward the 8-page (review) / 9-page (final) content limit.\n% - Must NOT contain new experiments, figures, or analysis.\n% ==============================================================================\n\\input{sections/06_limitations}\n\\input{sections/07_ethics}\n\n% ------------------------------------------------------------------------------\n% ACKNOWLEDGMENTS (Unnumbered; right before References; does not count toward limit)\n% CRITICAL ANONYMITY RULE:\n%   - In [review] mode: Do NOT thank people, institutions, or funding grants!\n%     ONLY include this section in [review] mode if you need to disclose\n%     generative AI writing/coding assistance beyond basic proofreading.\n%     Otherwise keep it commented out until [final] (camera-ready).\n% ------------------------------------------------------------------------------\n%\\section*{Acknowledgments}\n%We thank ... (Uncomment for [final] camera-ready; in [review] mode, include ONLY\n%anonymized generative AI assistance disclosure if applicable.)\n\n% ==============================================================================\n% REFERENCES (Unlimited pages; must appear BEFORE Appendices)\n% acl.sty automatically selects \\bibliographystyle{acl_natbib}.\n% Ensure DOIs or ACL Anthology URLs are included wherever possible.\n% ==============================================================================\n\\bibliography{custom}\n\n% ==============================================================================\n% APPENDICES (Optional; unlimited pages; included in the SAME PDF)\n% - Must remain in two-column format (except math-heavy proofs/derivations).\n% - Must remain strictly anonymized in [review] mode.\n% - Reviewers are not required to read appendices; do not move core content here.\n% ==============================================================================\n\\appendix\n\\input{sections/appendix}\n\n\\end{document}\n"}, {"id": "custom_bib", "file": "custom.bib", "title": "参考文献库（custom.bib）", "short": "custom.bib", "group": "模板配置", "pageRule": "逐条核验真伪 · 补全 DOI/URL", "status": "示例条目", "tip": "目前包含官方模板自带的 4 条示例文献。后续替换为真实引用时须逐条核对真实性并尽量补全 DOI 或 ACL Anthology 链接，假引用会直接拒稿。", "tex": "% ==============================================================================\n% ACL 2027 Bibliography File (custom.bib)\n% Guidelines (ACLPUB):\n%   - Use full author names (not initials only).\n%   - Include DOIs (doi = {...}) or ACL Anthology URLs (url = {...}) whenever possible.\n%   - Always cite the refereed archival publication if a preprint was later published.\n%   - Verify every citation manually; fabricated (\"hallucinated\") references cause\n%     immediate DESK REJECTION at ARR.\n%   - For concurrent submissions by overlapping authors on a related topic, use\n%     an anonymous entry like the commented example below.\n% ==============================================================================\n\n@article{Ando2005,\n  author  = {Rie Kubota Ando and Tong Zhang},\n  title   = {A Framework for Learning Predictive Structures from Multiple Tasks and Unlabeled Data},\n  journal = {Journal of Machine Learning Research},\n  year    = {2005},\n  volume  = {6},\n  pages   = {1817--1853},\n  url     = {https://www.jmlr.org/papers/v6/ando05a.html}\n}\n\n@inproceedings{andrew2007scalable,\n  author    = {Galen Andrew and Jianfeng Gao},\n  title     = {Scalable Training of {L1}-Regularized Log-Linear Models},\n  booktitle = {Proceedings of the 24th International Conference on Machine Learning},\n  year      = {2007},\n  pages     = {33--40},\n  doi       = {10.1145/1273496.1273501}\n}\n\n@book{Gusfield:97,\n  author    = {Dan Gusfield},\n  title     = {Algorithms on Strings, Trees and Sequences},\n  year      = {1997},\n  publisher = {Cambridge University Press},\n  address   = {Cambridge, UK},\n  doi       = {10.1017/CBO9780511574931}\n}\n\n@article{rasooli-tetrault-2015,\n  author  = {Mohammad Sadegh Rasooli and Joel R. Tetreault},\n  title   = {Yara Parser: {A} Fast and Accurate Dependency Parser},\n  journal = {Computing Research Repository},\n  volume  = {arXiv:1503.06733},\n  year    = {2015},\n  url     = {https://arxiv.org/abs/1503.06733},\n  note    = {Version 2}\n}\n\n% Example format for a concurrent submission by overlapping authors (preserve anonymity):\n% @misc{anonymous2026concurrent,\n%   author = {Anonymous},\n%   title  = {Concurrent Paper Title},\n%   year   = {2026},\n%   note   = {Under review}\n% }\n"}];
-      const DRAFT_STORAGE_PREFIX = "acl2027-draft-edit-v1-";
+      const DRAFT_FILES = [{"id": "00_abstract", "file": "sections/00_abstract.tex", "title": "摘要（Abstract）", "short": "摘要", "group": "正文", "pageRule": "计入 8 页正文 · 单段 4–6 句", "status": "空白模板", "tip": "ICML 2027 要求摘要为简明单段、约 4–6 句、尽量不用引用或复杂公式，且与 OpenReview 01-14 AoE 提交的 Abstract 保持一致。", "tex": "% ICML 2027 Abstract Guideline:\n%   - Single paragraph, self-contained, roughly 4--6 sentences.\n%   - Plain text without citations or complex markup (matches OpenReview metadata).\nComplex tool-graph planning requires deciding which tools to invoke and wiring each ordered argument across long, branching, and repeated-tool workflows before execution.\nIn this paper, we introduce \\textsc{WovenPlan}, a replay-verified benchmark of 4,205 multi-domain tool graphs (6--50 steps), and study [core method / GraphDiffPlan] for global non-sequential planning.\n[Summarize core methodological insight in 1--2 sentences.]\nAcross [benchmarks and models], our approach [headline quantitative result] and [key analytical finding on scaling, repeated-producer ambiguity, and decoding efficiency].\n"}, {"id": "01_introduction", "file": "sections/01_introduction.tex", "title": "1. 引言（Introduction）", "short": "1. 引言", "group": "正文", "pageRule": "计入 8 页正文 · 含 Figure 1", "status": "空白模板", "tip": "明确切入机器学习与非顺序规划问题、现有自回归与混合扩散方法的瓶颈以及三条贡献；图 1 标题必须位于图下方，且 PDF 仅用 Type-1 嵌入字体。", "tex": "\\section{Introduction}\n\\label{sec:intro}\n\n% ICML 2027 Framing:\n%   - Establish the ML/planning problem clearly and motivate why sequential AR decoding\n%     struggles on long, branching tool DAGs with repeated-tool ambiguity.\n%   - Figure captions MUST be placed BELOW figures (table captions ABOVE tables).\nRecent advances in language models have enabled automated multi-tool planning, yet generating complete, executable tool graphs prior to execution remains challenging \\citep{shen2024taskbench,lu2026bitter}.\n[Describe concrete failure modes of sequential autoregressive generation and existing hybrid diffusion planners such as \\citet{li2026digplan}.]\n\nIn this work, we introduce \\textsc{WovenPlan} and \\textsc{GraphDiffPlan} (Figure~\\ref{fig:overview}), tackling [problem] via [core idea].\nSpecifically, our design builds on [key insight 1] and [key insight 2], enabling [main capability] without [undesirable trade-off].\n\nOur main contributions are summarized as follows:\n\\begin{itemize}\n  \\item \\textbf{Benchmark (\\textsc{WovenPlan}):} We construct a replay-verified benchmark of 4,205 complex tool graphs across 6 domains and 160 tools (6--50 steps, 83,065 tool calls, 1,774 source families with leakage-free train/test partitioning).\n  \\item \\textbf{Method (\\textsc{GraphDiffPlan}):} We propose [concise method description] for global tool-graph generation with [key structural mechanism].\n  \\item \\textbf{Empirical Analysis:} We systematically evaluate off-the-shelf and trained AR vs.\\ diffusion planners (Section~\\ref{sec:experiments}), uncovering failure modes in long-horizon wiring and repeated-producer disambiguation.\n\\end{itemize}\n\n\\begin{figure}[t]\n  \\vskip 0.1in\n  \\begin{center}\n    \\fbox{%\n      \\parbox{0.92\\columnwidth}{%\n        \\centering\n        \\vspace*{1.3cm}\n        \\textbf{[Placeholder: Figure 1 --- Method Overview]}\\\\[0.4em]\n        {\\small Replace with vector PDF (\\texttt{figures/overview.pdf}) using Type-1 embedded fonts and grayscale-safe colors.}\n        \\vspace*{1.3cm}\n      }%\n    }\n    \\caption{Overview of \\textsc{GraphDiffPlan} on \\textsc{WovenPlan}. Per ICML 2027 guidelines, figure captions are placed below figures (table captions are placed above tables).}\n    \\label{fig:overview}\n  \\end{center}\n  \\vskip -0.1in\n\\end{figure}\n"}, {"id": "02_related_work", "file": "sections/02_related_work.tex", "title": "2. 相关工作（Related Work）", "short": "2. 相关工作", "group": "正文", "pageRule": "计入 8 页正文 · APA 引用格式", "status": "空白模板", "tip": "使用 natbib + icml2027.bst（APA 格式），多篇引用按年代排序。重点定位工具图规划基准、自回归顺序规划局限以及扩散语言模型规划三类工作。", "tex": "\\section{Related Work}\n\\label{sec:related}\n\n\\paragraph{Tool-Graph and Workflow Planning.}\nPrior benchmarks such as TaskBench \\citep{shen2024taskbench} formalize multi-tool planning as directed graphs, while recent analyses highlight structural gaps in long-horizon and repeated-tool workflows \\citep{lu2026bitter}.\n[Contrast existing datasets and planners against \\textsc{WovenPlan} and \\textsc{GraphDiffPlan}.]\n\n\\paragraph{Diffusion Language Models for Structured Planning.}\nDiscrete masked diffusion models such as Dream \\citep{ye2025dream}, Dream-Coder \\citep{xie2025dreamcoder}, and LLaDA \\citep{nie2025llada}, along with accelerated decoders \\citep{wu2025fastdllm}, enable non-sequential bidirectional generation.\nRecent planning frameworks combine diffusion with AR edge prediction \\citep{li2026digplan} or iterative editing \\citep{kumar2026patch,zhou2026diffuplan}.\n[Position \\textsc{GraphDiffPlan} clearly relative to these works.]\n"}, {"id": "03_method", "file": "sections/03_method.tex", "title": "3. 方法（Method）", "short": "3. 方法", "group": "正文", "pageRule": "计入 8 页正文 · 含目标函数", "status": "空白模板", "tip": "形式化定义长程复杂工具图规划问题，依次阐述固定长度画布、结构化掩码训练、按图依赖并行解码与全局约束求解。", "tex": "\\section{Method}\n\\label{sec:method}\n\n\\subsection{Problem Formulation}\n\\label{sec:formulation}\n\nLet $\\mathcal{D} = \\{(x_i, G_i)\\}_{i=1}^{N}$ denote a dataset of tool-graph planning tasks, where each task $x_i$ specifies a natural-language request, a domain tool catalog $\\mathcal{T}$, and typed named inputs, and $G_i = (c_1, \\dots, c_L)$ is an executable directed acyclic program of $L \\le 50$ tool invocations.\nOur objective is to learn a parameterized planner $f_\\theta$ minimizing:\n\\begin{equation}\n  \\label{eq:objective}\n  \\mathcal{L}(\\theta) = \\frac{1}{N} \\sum_{i=1}^{N} \\ell\\big(f_\\theta(x_i), G_i\\big) + \\lambda \\, \\mathcal{R}(\\theta),\n\\end{equation}\nwhere $\\ell(\\cdot, \\cdot)$ is the structured masked diffusion objective and $\\mathcal{R}(\\theta)$ denotes [regularization or structural term] with weight $\\lambda \\ge 0$.\n\n\\subsection{\\textsc{GraphDiffPlan}}\n\\label{sec:architecture}\n\nBuilding on Equation~\\eqref{eq:objective}, \\textsc{GraphDiffPlan} consists of [key components]:\n\\begin{enumerate}\n  \\item \\textbf{Fixed-Horizon Graph Canvas \\& Structured Masking:} [Describe representation and training objective.]\n  \\item \\textbf{Dependency-Aware Parallel Decoding \\& Constraint Solving:} [Describe bidirectional unmasking schedule, conflict revision, and computational complexity.]\n\\end{enumerate}\n"}, {"id": "04_experiments", "file": "sections/04_experiments.tex", "title": "4. 实验（Experiments）", "short": "4. 实验（Exp 1 已写）", "group": "正文", "pageRule": "计入 8 页正文 · 表标题在表上方", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 六模型 1,800 条预测基线（两张主表）并按 ICML 规范将表标题移至表格上方。后续继续补充 Exp 2 解码消融与 Exp 3 同监督微调主表。", "tex": "\\section{Experiments}\n\\label{sec:experiments}\n\n\\subsection{Off-the-Shelf Planning on WovenPlan}\n\\label{sec:setup}\n\nWe first test whether off-the-shelf 7--8B models can solve WovenPlan without task-specific training. We evaluate six public instruction checkpoints: three autoregressive (AR) models (Qwen2.5-7B, Qwen2.5-Coder-7B, and Qwen3-8B) and three diffusion language models (dLLMs): Dream-7B \\citep{ye2025dream}, Dream-Coder-7B \\citep{xie2025dreamcoder}, and LLaDA-8B \\citep{nie2025llada}. All models are tested on \\textsc{WovenPlan-test300}, a 300-task stratified held-out subset across six domains with distinct source families disjoint from training (126 tasks with 6--15 calls, 129 with 16--30, and 45 with 31--50). Each prompt supplies the full domain catalog, two fixed same-domain training examples, typed inputs, and the task request, and asks for a straight-line call program. We disable native thinking and generate one plan per task (1,800 predictions total) in BF16 with batch size 1 and a 1,024-token cap on one RTX~4090 GPU. AR models use greedy decoding with KV caching; dLLMs use Fast-dLLM~v1 dual-cache decoding with 32-token blocks, a 0.90 threshold, and temperature 0 \\citep{wu2025fastdllm}. We extract a single complete Markdown code block if present, without modifying any call, and report TaskBench-style micro-F1 \\citep{shen2024taskbench}, count-sensitive F1 (Tool-C, Edge-C), full-graph parse/validity/exact-match rates, and graph-aligned ordered source F1. Full protocol details and measured runtime appear in Appendix~\\ref{app:reproducibility} and Appendix~\\ref{app:artifacts}.\n\n\\begin{table*}[t]\n\\centering\n\\caption{Off-the-shelf planning results on \\textsc{WovenPlan-test300} ($n=300$ tasks per model, 1,800 predictions total). All scores except latency (s/task on one RTX~4090) are percentages. Tool, Edge, Arg-T, and Arg-V are deduplicated micro-F1; Tool-C and Edge-C count call multiplicity; Source is graph-aligned ordered source F1 (0 for invalid plans). Best values are in bold (lowest for latency).}\n\\label{tab:exp1-main}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.0pt}\n\\begin{tabular}{@{}llrrrrrrrrrrr@{}}\n\\toprule\nModel & Dec. & Parsed & Valid & Exact & Tool & Edge & Arg-T & Arg-V & Tool-C & Edge-C & Source & s/task \\\\\n\\midrule\nQwen2.5-7B & AR & 42.00 & 3.67 & 0.00 & 41.67 & 24.99 & 38.26 & 25.75 & 34.88 & 22.00 & 2.22 & 6.99 \\\\\nQwen2.5-Coder-7B & AR & 39.00 & 7.00 & 1.00 & 38.96 & 24.58 & 35.39 & 25.36 & 32.51 & 21.45 & 4.23 & \\textbf{6.55} \\\\\nQwen3-8B & AR & \\textbf{88.33} & \\textbf{20.33} & \\textbf{5.00} & \\textbf{76.14} & \\textbf{54.06} & \\textbf{71.02} & \\textbf{54.66} & \\textbf{68.81} & \\textbf{50.04} & \\textbf{13.25} & 7.50 \\\\\n\\midrule\nDream-7B & dLLM & 51.67 & 5.00 & 1.00 & 47.40 & 27.90 & 41.32 & 30.07 & 34.58 & 21.69 & 3.72 & 8.89 \\\\\nDream-Coder-7B & dLLM & 41.67 & 9.00 & 3.00 & 46.54 & 31.63 & 44.31 & 32.43 & 36.89 & 26.92 & 7.24 & 14.16 \\\\\nLLaDA-8B & dLLM & 58.67 & 9.67 & 1.33 & 47.82 & 26.80 & 42.32 & 30.44 & 26.03 & 14.76 & 5.34 & 14.86 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\n\\begin{table*}[t]\n\\centering\n\\caption{Results by reference call count on \\textsc{WovenPlan-test300}. Tool and Edge are micro-F1 (\\%); Val / Ex gives counts of valid and exact plans. Across all 174 tasks with $\\ge 16$ calls, no model produces an exact match (0/1,044 predictions).}\n\\label{tab:exp1-bands}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.5pt}\n\\begin{tabular}{@{}lrrrrrrrrr@{}}\n\\toprule\n& \\multicolumn{3}{c}{6--15 calls ($n=126$)} & \\multicolumn{3}{c}{16--30 calls ($n=129$)} & \\multicolumn{3}{c}{31--50 calls ($n=45$)} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-7} \\cmidrule(lr){8-10}\nModel & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex \\\\\n\\midrule\nQwen2.5-7B & 54.59 & 36.67 & 10 / 0 & 38.93 & 22.86 & 0 / 0 & 20.28 & 9.99 & 1 / 0 \\\\\nQwen2.5-Coder-7B & 54.84 & 38.17 & 17 / 3 & 34.49 & 21.40 & 2 / 0 & 13.90 & 7.57 & 2 / 0 \\\\\nQwen3-8B & \\textbf{80.77} & \\textbf{63.26} & \\textbf{39} / \\textbf{15} & \\textbf{77.61} & \\textbf{54.40} & \\textbf{16} / 0 & \\textbf{63.10} & \\textbf{39.22} & \\textbf{6} / 0 \\\\\n\\midrule\nDream-7B & 67.57 & 44.81 & 15 / 3 & 40.95 & 24.10 & 0 / 0 & 15.49 & 4.98 & 0 / 0 \\\\\nDream-Coder-7B & 64.07 & 47.42 & 24 / 9 & 41.17 & 28.59 & 3 / 0 & 21.78 & 11.91 & 0 / 0 \\\\\nLLaDA-8B & 62.98 & 40.74 & 23 / 4 & 44.69 & 24.56 & 3 / 0 & 23.32 & 8.05 & 3 / 0 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\nTables~\\ref{tab:exp1-main} and~\\ref{tab:exp1-bands} report the overall scores and length-band results. Off-the-shelf 7--8B planners struggle across the benchmark. Qwen3-8B achieves the highest scores on every accuracy metric (76.14 Tool F1, 54.06 Edge F1, 20.33\\% valid plans, and 5.00\\% exact matches), while all other models stay below 10\\% valid and 3\\% exact match. Accounting for repeated calls (Tool-C and Edge-C) lowers every model's score, with the largest drop on LLaDA-8B (Tool F1 falls from 47.82 to 26.03) and Dream-7B (47.40 to 34.58). Performance also drops steeply with plan length: all 34 exact matches across 1,800 predictions occur in the 6--15 band, and no model solves a single graph exactly among the 174 tasks with 16--50 calls. These results confirm that full-graph planning on WovenPlan remains challenging for current off-the-shelf AR and diffusion models.\n"}, {"id": "05_conclusion", "file": "sections/05_conclusion.tex", "title": "5. 结论（Conclusion）", "short": "5. 结论", "group": "正文", "pageRule": "8 页正文红线止于本节末尾", "status": "空白模板", "tip": "审稿版从标题到本节末尾严格不超过 8 页（录用终稿允许加 1 页至 9 页）；可在此简明讨论局限性与未来方向。", "tex": "\\section{Conclusion}\n\\label{sec:conclusion}\n\n% ICML 2027 Page Limit Reminder:\n%   - Main body (Title through Conclusion) MUST fit within 8 pages for initial\n%     review submission (9 pages for accepted camera-ready).\n%   - Do NOT put new experiments after page 8.\nWe introduced \\textsc{WovenPlan}, a 4,205-task replay-verified benchmark for long-horizon complex tool-graph planning, and presented [summary of \\textsc{GraphDiffPlan}].\nThrough controlled experiments on \\textsc{WovenPlan}, we demonstrated [headline findings] and analyzed remaining limitations in [brief limitations discussion, e.g., offline execution scope, model scale, and decoding latency].\n"}, {"id": "06_ai_disclosure", "file": "sections/06_ai_disclosure.tex", "title": "AI 使用披露（AI Disclosure Statement）", "short": "AI 披露（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，放在参考文献前，不计入 8 页）。须如实说明研究、造题或写作中对生成式 AI 的实质性使用并保持匿名。", "tex": "\\section*{AI Disclosure Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Disclose any substantive use of generative AI tools (LLMs) in research, benchmark\n% construction, coding, or manuscript preparation. Routine spelling/grammar checks do\n% not require disclosure. Keep fully anonymized for blind review.\nGenerative AI tools (large language models) were used [specify substantive roles, e.g., as candidate generators and independent reviewers during benchmark construction, and for boilerplate coding / editing assistance].\nAll benchmark instances were verified by deterministic offline execution and human spot-checks, all experimental code and results were independently validated, and the authors take full responsibility for all text, tables, code, and claims in this paper.\n"}, {"id": "07_impact_statement", "file": "sections/07_impact_statement.tex", "title": "社会影响声明（Impact Statement）", "short": "影响声明（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，与 AI Disclosure 并列于参考文献前，不计入 8 页）。可使用官方标准表述并补充数据公开与离线验证说明。", "tex": "\\section*{Impact Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Official template allows the standard statement below plus any task-specific notes.\nThis paper presents work whose goal is to advance the field of machine learning, specifically structured multi-tool planning with language models.\nImproving the reliability and verifiability of pre-execution tool-graph planning can reduce execution errors in automated software and workflow assistants.\nAll benchmark tasks in \\textsc{WovenPlan} rely on publicly available sources and offline side-effect-free verification without interacting with live external services or private user data.\nThere are many potential societal consequences of our work, none which we feel must be specifically highlighted here.\n"}, {"id": "appendix", "file": "sections/appendix.tex", "title": "附录（Appendices）", "short": "附录（Exp 1 已写）", "group": "文末必备", "pageRule": "不计页数 · 合并单 PDF · 表标题在上", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 分层协议、计分细节与 RTX 4090 实测耗时/NFE/显存表（表标题已移至上方）。ICML 允许双栏或单栏附录，须与正文合并在同一个 PDF 中。", "tex": "\\section{Reproducibility and Experimental Details}\n\\label{app:reproducibility}\n\n\\paragraph{Dataset split.}\n\\textsc{WovenPlan-test300} selects 300 tasks from the 600 held-out tasks via integer linear programming with a deterministic SHA-256 hash cost, stratifying evenly across domains (\\texttt{analytics}: 38, \\texttt{archive}: 17, \\texttt{av}: 97, \\texttt{daily}: 49, \\texttt{documents}: 45, \\texttt{visual}: 54), seven difficulty levels (64, 62, 56, 45, 28, 26, 19), and three length bands (6--15: 126, 16--30: 129, 31--50: 45). All 300 tasks belong to distinct source families with zero overlap against the 3,605 training tasks or the 12 demonstration examples.\n\n\\paragraph{Prompt, decoding, and scoring.}\nEach prompt provides the straight-line assignment rules, the full domain tool catalog grouped by return type (30 tools in \\texttt{analytics}, 42 in \\texttt{archive}, 59 in \\texttt{daily}, and 73 shared across \\texttt{av}, \\texttt{documents}, and \\texttt{visual}), two fixed same-domain training examples, typed input variables (\\texttt{src1}, \\texttt{src2}, \\dots), and the task request. Models run through their native chat template with optional reasoning disabled in BF16, batch size 1, and a 1,024-token cap on one RTX~4090 GPU (PyTorch~2.12.1+cu130, Transformers~4.53.1). AR models use greedy decoding with KV caching; dLLMs use Fast-dLLM~v1 dual-cache decoding \\citep{wu2025fastdllm} (32-token blocks, 0.90 threshold, temperature 0).\n\nBefore parsing, if an output contains exactly one complete Markdown code block, that block is extracted without editing any call. Unparseable outputs count as empty graphs, while valid calls inside invalid plans still contribute to component micro-F1 (pooled over all 300 tasks). Count-sensitive metrics (Tool-C, Edge-C) use multiset intersection. Graph-aligned source F1 averages $2M/(P+R)$ over all 300 tasks (0 for invalid plans), where $M$ is the maximum number of matched ordered arguments under a one-to-one call alignment. Exact match requires a full graph bijection up to topological reordering of independent branches.\n\n\\section{Model Releases and Measured Runtime}\n\\label{app:artifacts}\n\n\\begin{table}[ht]\n\\centering\n\\caption{Measured runtime and resource usage on \\textsc{WovenPlan-test300} (one RTX~4090, BF16, batch size 1). Max In is maximum prompt length; Out and NFE are averages; VRAM is peak allocated memory in GiB.}\n\\label{tab:wp-checkpoints}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{3.2pt}\n\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\nCheckpoint & Max In & Out & p50 / p95 (s) & NFE & VRAM \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Autoregressive (greedy, KV cache)}} \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-7B-Instruct}{Qwen2.5-7B} & 3,095 & 332 & 4.7 / 21.1 & 333 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct}{Qwen2.5-Coder} & 3,095 & 311 & 4.1 / 21.2 & 312 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen3-8B}{Qwen3-8B} & 3,099 & 225 & 5.4 / 32.2 & 226 & 16.0 \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Diffusion (Fast-dLLM v1 dual cache, block 32)}} \\\\\n\\href{https://huggingface.co/Dream-org/Dream-v0-Instruct-7B}{Dream-7B} & 3,095 & 489 & 6.0 / 18.6 & 126 & 15.0 \\\\\n\\href{https://huggingface.co/Dream-org/Dream-Coder-v0-Instruct-7B}{Dream-Coder} & 3,095 & 557 & 13.5 / 23.2 & 261 & 15.0 \\\\\n\\href{https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct}{LLaDA-8B} & 3,281 & 611 & 18.0 / 27.5 & 137 & 17.6 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\nTable~\\ref{tab:wp-checkpoints} reports measured prompt lengths, average output tokens, median and 95th-percentile latency, average forward passes (NFE), and peak allocated VRAM on one RTX~4090 GPU. All 300 reference programs pass validation with a median length of 188.5 tokens (207.0 for LLaDA) and a maximum of 591 tokens (639 for LLaDA).\n"}, {"id": "main", "file": "main.tex", "title": "主文件（main.tex）", "short": "main.tex", "group": "模板配置", "pageRule": "默认匿名模式 · US Letter", "status": "ICML 官模", "tip": "基于官方 icml2027.zip 未修改样式文件（icml2027.sty + icml2027.bst）；默认 \\usepackage{icml2027} 匿名投稿，发 arXiv 用 [preprint]，终稿用 [accepted]。", "tex": "% ==============================================================================\n% ICML 2027 Paper LaTeX Template (44th International Conference on Machine Learning)\n% Official style kit: https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip\n% Official dates:     https://icml.cc/Conferences/2027/Dates\n% Author guide:       https://icml.cc/Conferences/2027/AuthorInstructions\n% ==============================================================================\n% IMPORTANT ICML 2027 RULES (Violations may cause DESK REJECTION):\n%   1. Do NOT modify icml2027.sty or icml2027.bst; use US Letter size (NOT A4).\n%   2. Main body limit: <= 8 pages (initial submission), <= 9 pages (camera-ready).\n%      AI Disclosure Statement, Impact Statement, Acknowledgements (final only),\n%      References, and Appendices do NOT count toward the 8-page limit.\n%   3. Place TABLE captions ABOVE tables and FIGURE captions BELOW figures.\n%   4. Abstract must be a single concise paragraph (~4--6 sentences).\n%   5. Submit a SINGLE PDF (<= 50 MB initial / <= 20 MB final) using Type-1 fonts.\n%   6. Keep initial submission strictly anonymous (NO authors or acknowledgements).\n% ==============================================================================\n\n\\documentclass{article}\n\n% Recommended packages from official ICML 2027 example_paper.tex\n\\usepackage{microtype}\n\\usepackage{graphicx}\n\\usepackage{subcaption}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\n\\newcommand{\\theHalgorithm}{\\arabic{algorithm}}\n\n% Mode selection:\n%   \\usepackage{icml2027}           -> Initial double-blind submission (USE FOR SUBMISSION)\n%   \\usepackage[preprint]{icml2027} -> Non-anonymous preprint (arXiv)\n%   \\usepackage[accepted]{icml2027} -> Accepted camera-ready version\n\\usepackage{icml2027}\n\n% Standard math & table packages (no layout/margin overrides)\n\\usepackage{amsmath}\n\\usepackage{amssymb}\n\\usepackage{mathtools}\n\\usepackage{amsthm}\n\\usepackage{multirow}\n\\usepackage{array}\n\\usepackage[capitalize,noabbrev]{cleveref}\n\n\\theoremstyle{plain}\n\\newtheorem{theorem}{Theorem}[section]\n\\newtheorem{proposition}[theorem]{Proposition}\n\\newtheorem{lemma}[theorem]{Lemma}\n\\newtheorem{corollary}[theorem]{Corollary}\n\\theoremstyle{definition}\n\\newtheorem{definition}[theorem]{Definition}\n\\newtheorem{assumption}[theorem]{Assumption}\n\\theoremstyle{remark}\n\\newtheorem{remark}[theorem]{Remark}\n\n% Short running title shown in header\n\\icmltitlerunning{Beyond Sequential Planning: Diffusion Language Models for Complex Tool-Graph Planning}\n\n\\begin{document}\n\n\\twocolumn[\n  \\icmltitle{Beyond Sequential Planning: Exploiting Diffusion Language Models \\\\\n    for Complex Tool-Graph Planning}\n\n  % Author metadata is automatically hidden unless [preprint] or [accepted] is set.\n  \\icmlsetsymbol{equal}{*}\n\n  \\begin{icmlauthorlist}\n    \\icmlauthor{First Author}{inst1}\n    \\icmlauthor{Second Author}{inst1}\n  \\end{icmlauthorlist}\n\n  \\icmlaffiliation{inst1}{Department, University / Institution Name, City, Country}\n  \\icmlcorrespondingauthor{First Author}{first.author@example.edu}\n\n  \\icmlkeywords{Tool-Graph Planning, Diffusion Language Models, Structured Generation, ICML}\n\n  \\vskip 0.3in\n]\n\n% Required even if empty braces:\n\\printAffiliationsAndNotice{}\n\n% ==============================================================================\n% ABSTRACT (Single paragraph, ~4--6 sentences)\n% ==============================================================================\n\\begin{abstract}\n\\input{sections/00_abstract}\n\\end{abstract}\n\n% ==============================================================================\n% MAIN BODY (Strictly <= 8 pages through Conclusion; <= 9 pages camera-ready)\n% ==============================================================================\n\\input{sections/01_introduction}\n\\input{sections/02_related_work}\n\\input{sections/03_method}\n\\input{sections/04_experiments}\n\\input{sections/05_conclusion}\n\n% ==============================================================================\n% MANDATORY UNNUMBERED STATEMENTS (Before References; uncounted toward 8 pages)\n% ==============================================================================\n% DO NOT uncomment Acknowledgements in initial blind submission!\n%\\section*{Acknowledgements}\n%We thank ...\n\n\\input{sections/06_ai_disclosure}\n\\input{sections/07_impact_statement}\n\n% ==============================================================================\n% REFERENCES (Unlimited pages; APA style via icml2027.bst)\n% ==============================================================================\n\\bibliography{custom}\n\\bibliographystyle{icml2027}\n\n% ==============================================================================\n% APPENDICES (Included in the SAME PDF, after References; unlimited pages)\n% Keep two-column layout, or uncomment \\onecolumn for wide derivations/tables.\n% ==============================================================================\n\\newpage\n\\appendix\n%\\onecolumn\n\\input{sections/appendix}\n\n\\end{document}\n"}, {"id": "custom_bib", "file": "custom.bib", "title": "参考文献库（custom.bib）", "short": "custom.bib", "group": "模板配置", "pageRule": "APA 格式 · 补全页码与 DOI", "status": "已收录 10 篇", "tip": "已迁入 TaskBench、DiG-Plan、Bitter Lesson、Plan-and-Patch、DiffuPlan、Dream、Dream-Coder、DreamReasoner、LLaDA、Fast-dLLM 等 10 篇核验文献，投稿前清除模板自带 4 条占位文献。", "tex": "% ==============================================================================\n% ICML 2027 Bibliography File (custom.bib)\n% Guidelines (ICML 2027 / icml2027.bst, APA style):\n%   - Use full author names and complete publication details (include page numbers\n%     and DOIs / URLs whenever possible).\n%   - Protect capitalization in titles with braces, e.g., {TaskBench}, {LLM}.\n%   - Verify every citation manually; never include fabricated references.\n%   - Cite your own prior work in the third person in blind review submissions.\n% ==============================================================================\n\n@article{Ando2005,\n  author  = {Rie Kubota Ando and Tong Zhang},\n  title   = {A Framework for Learning Predictive Structures from Multiple Tasks and Unlabeled Data},\n  journal = {Journal of Machine Learning Research},\n  year    = {2005},\n  volume  = {6},\n  pages   = {1817--1853},\n  url     = {https://www.jmlr.org/papers/v6/ando05a.html}\n}\n\n@inproceedings{andrew2007scalable,\n  author    = {Galen Andrew and Jianfeng Gao},\n  title     = {Scalable Training of {L1}-Regularized Log-Linear Models},\n  booktitle = {Proceedings of the 24th International Conference on Machine Learning},\n  year      = {2007},\n  pages     = {33--40},\n  doi       = {10.1145/1273496.1273501}\n}\n\n@book{Gusfield:97,\n  author    = {Dan Gusfield},\n  title     = {Algorithms on Strings, Trees and Sequences},\n  year      = {1997},\n  publisher = {Cambridge University Press},\n  address   = {Cambridge, UK},\n  doi       = {10.1017/CBO9780511574931}\n}\n\n@article{rasooli-tetrault-2015,\n  author  = {Mohammad Sadegh Rasooli and Joel R. Tetreault},\n  title   = {Yara Parser: {A} Fast and Accurate Dependency Parser},\n  journal = {Computing Research Repository},\n  volume  = {arXiv:1503.06733},\n  year    = {2015},\n  url     = {https://arxiv.org/abs/1503.06733},\n  note    = {Version 2}\n}\n\n% Example format for a concurrent submission by overlapping authors (preserve anonymity):\n% Example entry type: misc, citation key anonymous2026concurrent\n%   author = {Anonymous},\n%   title  = {Concurrent Paper Title},\n%   year   = {2026},\n%   note   = {Under review}\n% }\n\n@inproceedings{shen2024taskbench,\n  title = {{TaskBench}: Benchmarking Large Language Models for Task Automation},\n  author = {Shen, Yongliang and Song, Kaitao and Tan, Xu and Zhang, Wenqi and Ren, Kan and Yuan, Siyu and Lu, Weiming and Li, Dongsheng and Zhuang, Yueting},\n  booktitle = {Advances in Neural Information Processing Systems},\n  volume = {37},\n  year = {2024},\n  doi = {10.52202/079017-0148},\n  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/085185ea97db31ae6dcac7497616fd3e-Abstract.html}\n}\n\n@inproceedings{li2026digplan,\n  author={Yansi Li and Zhuosheng Zhang},\n  title={{DiG-Plan}: Mitigating Early Commitment for Tool-Graph Planning via Diffusion Guidance},\n  booktitle={Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence},\n  pages={5828--5836}, year={2026}, doi={10.24963/ijcai.2026/649}\n}\n\n@inproceedings{lu2026bitter,\n  author={Qingyu Lu and Liang Ding and Kanjian Zhang and Jinxia Zhang and Dacheng Tao},\n  title={The Bitter Lesson of Diffusion Language Models for Agentic Workflows: A Comprehensive Reality Check},\n  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  pages={43997--44020}, year={2026},\n  url={https://aclanthology.org/2026.acl-long.2036/}, doi={10.18653/v1/2026.acl-long.2036}\n}\n\n@article{kumar2026patch,\n  author={Syamantak Kumar and Jiang Guo and Hassan Hamad and Hideo Kobayashi and Yi Xiang and Yezhou Yang and Yanjun Qi and Daniele Bonadiman and Jiarong Jiang},\n  title={Plan-and-Patch: Diffusion Language Models for Agentic Planning},\n  journal={arXiv preprint arXiv:2610.10786}, year={2026},\n  url={https://arxiv.org/abs/2610.10786}\n}\n\n@article{zhou2026diffuplan,\n  author={Qisheng Zhou and Zhen Xiong and Qiaoyu Tan},\n  title={{DiffuPlan}: Editable Planning State for Diffusion Language Model Agents},\n  journal={arXiv preprint arXiv:2610.24717}, year={2026},\n  url={https://arxiv.org/abs/2610.24717}\n}\n\n@article{ye2025dream,\n  author={Jiacheng Ye and Zhihui Xie and Lin Zheng and Jiahui Gao and Zirui Wu and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream 7B}: Diffusion Large Language Models},\n  journal={arXiv preprint arXiv:2508.15487}, year={2025},\n  url={https://arxiv.org/abs/2508.15487}\n}\n\n@misc{xie2025dreamcoder,\n  author={Zhihui Xie and Jiacheng Ye and Lin Zheng and Jiahui Gao and Jingwei Dong and Zirui Wu and Xueliang Zhao and Shansan Gong and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream-Coder 7B}}, year={2025},\n  howpublished={HKU NLP Group}, url={https://hkunlp.github.io/blog/2025/dream-coder/}\n}\n\n@article{wu2026dreamreasoner,\n  author={Zirui Wu and Lin Zheng and Jiacheng Ye and Shansan Gong and Xueliang Zhao and Yansong Feng and Wei Bi and Lingpeng Kong},\n  title={{DreamReasoner-8B}: Block-Size Curriculum Learning for Diffusion Reasoning Models},\n  journal={arXiv preprint arXiv:2606.19257}, year={2026},\n  url={https://arxiv.org/abs/2606.19257}\n}\n\n@article{nie2025llada,\n  author={Shen Nie and Fengqi Zhu and Zebin You and Xiaolu Zhang and Jingyang Ou and Jun Hu and Jun Zhou and Yankai Lin and Ji-Rong Wen and Chongxuan Li},\n  title={Large Language Diffusion Models},\n  journal={arXiv preprint arXiv:2502.09992}, year={2025},\n  url={https://arxiv.org/abs/2502.09992}\n}\n\n@article{wu2025fastdllm,\n  author={Chengyue Wu and Hao Zhang and Shuchen Xue and Zhijian Liu and Shizhe Diao and Ligeng Zhu and Ping Luo and Song Han and Enze Xie},\n  title={{Fast-dLLM}: Training-free Acceleration of Diffusion {LLM} by Enabling {KV} Cache and Parallel Decoding},\n  journal={arXiv preprint arXiv:2505.22618}, year={2025},\n  url={https://arxiv.org/abs/2505.22618}\n}\n"}];
+      const DRAFT_STORAGE_PREFIX = "icml2027-draft-edit-v1-";
 
       let activeDraftIdx = 0;
       let activeDraftMode = "preview"; // preview | source | edit
@@ -4170,8 +4290,8 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       function renderLatexPreview(item, tex) {
         if (item.id === "main" || item.id === "custom_bib") {
           const desc = item.id === "main"
-            ? "这是整篇论文的总装配文件：使用官方 <code>\\usepackage[review]{acl}</code> 匿名审稿模式，依次引入摘要、正文五节、必选的 Limitations、可选的 Ethical Considerations、参考文献和双栏附录。下面展示完整源码以便核对。"
-            : "这是参考文献 BibTeX 文件，当前包含官方模板自带的 4 条示例条目，以及同期匿名投稿的写法示例。后续请逐条替换为真实核验过的文献。";
+            ? "这是整篇论文的总装配文件：直接基于官方 <code>icml2027.sty</code> 与 <code>icml2027.bst</code>（US Letter 双栏），默认匿名审稿模式，依次引入摘要、正文五节、必选的 AI Disclosure Statement、Impact Statement、APA 参考文献与附录。下面展示完整源码以便核对。"
+            : "这是参考文献 BibTeX 文件（APA 格式，由 <code>icml2027.bst</code> 渲染），已收录 TaskBench、DiG-Plan、Bitter Lesson、Plan-and-Patch、DiffuPlan、Dream、Dream-Coder、DreamReasoner、LLaDA、Fast-dLLM 等 10 篇真实核验文献。";
           return `
             <div class="tufte-note" style="margin-bottom:14px;">
               <span class="tn-head">${item.title}说明</span>
@@ -4198,12 +4318,14 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
           "sec:experiments": "4",
           "sec:setup": "4.1",
           "sec:main_results": "4.2",
+          "sec:main-results": "4.2",
           "sec:analysis": "4.3",
           "sec:conclusion": "5",
+          "tab:exp1-main": "1",
+          "tab:exp1-bands": "2",
+          "tab:wp-checkpoints": "3",
           "tab:main_results": "1",
           "tab:ablation": "2",
-          "tab:hyperparams": "3",
-          "tab:artifacts": "4",
           "app:reproducibility": "A",
           "app:repro": "A",
           "app:artifacts": "B",
@@ -4211,9 +4333,29 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
           "eq:objective": "1"
         };
 
+        function extractCmdArg(str, cmd) {
+          const idx = str.indexOf(cmd + "{");
+          if (idx === -1) return null;
+          let j = idx + cmd.length;
+          let depth = 0;
+          while (j < str.length) {
+            if (str[j] === "\\" && j + 1 < str.length && (str[j + 1] === "{" || str[j + 1] === "}")) {
+              j += 2;
+              continue;
+            }
+            if (str[j] === "{") depth++;
+            else if (str[j] === "}") {
+              depth--;
+              if (depth === 0) return str.slice(idx + cmd.length + 1, j);
+            }
+            j++;
+          }
+          return null;
+        }
+
         function formatMath(expr) {
           let m = escHtml(expr.trim());
-          m = m.replace(/\\mathcal\{([A-Za-z])\}/g, (_, c) => ({ D: "𝒟", L: "ℒ", R: "ℛ", G: "𝒢", V: "𝒱", E: "ℰ" }[c] || c));
+          m = m.replace(/\\mathcal\{([A-Za-z])\}/g, (_, c) => ({ D: "𝒟", L: "ℒ", R: "ℛ", G: "𝒢", V: "𝒱", E: "ℰ", T: "𝒯" }[c] || c));
           m = m.replace(/\\text\{([^}]+)\}/g, "$1");
           m = m.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1)/($2)");
           m = m.replace(/\\sum_\{([^}]+)\}\^\{([^}]+)\}/g, "∑<sub>$1</sub><sup>$2</sup>");
@@ -4239,23 +4381,25 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         }
 
         function formatInline(str) {
-          // 1. Escape HTML first
           let s = escHtml(str);
-          // 2. Replace inline math $...$ with tokens so placeholders inside won't collide
           const mathTokens = [];
           s = s.replace(/\$([^$]+)\$/g, (_, expr) => {
             const idx = mathTokens.push(formatMath(expr)) - 1;
             return `@@MATH_${idx}@@`;
           });
-          // 3. Format citations using ACL natbib parenthesis style before highlighting [placeholders]
           const citeTokens = [];
-          s = s.replace(/\\(citep|citet|citealp|cite)\{([^}]+)\}/g, (_, cmd, keys) => {
+          s = s.replace(/\\(citep|citet|citealp|yrcite|cite)\{([^}]+)\}/g, (_, cmd, keys) => {
             const label = cmd === "citet" ? keys : `(${keys})`;
             const html = `<span class="mono" style="font-size:11.5px; color:var(--accent-slate);">${label}</span>`;
             const idx = citeTokens.push(html) - 1;
             return `@@CITE_${idx}@@`;
           });
-          // 4. Inline formatting macros (supports nested simple braces)
+          const linkTokens = [];
+          s = s.replace(/\\href\{([^}]+)\}\{([^}]+)\}/g, (_, url, label) => {
+            const html = `<a href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:var(--accent-slate);">${label}</a>`;
+            const idx = linkTokens.push(html) - 1;
+            return `@@LINK_${idx}@@`;
+          });
           s = s.replace(/\\textsc\{([^}]+)\}/g, '<span style="font-variant:small-caps; font-weight:600;">$1</span>');
           s = s.replace(/\\textbf\{([^}]+)\}/g, "<strong>$1</strong>");
           s = s.replace(/\\(?:emph|textit)\{([^}]+)\}/g, "<em>$1</em>");
@@ -4263,34 +4407,36 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
           s = s.replace(/\\eqref\{([^}]+)\}/g, (_, k) => `(${REF_LABELS[k] || k})`);
           s = s.replace(/\\ref\{([^}]+)\}/g, (_, k) => REF_LABELS[k] || k);
           s = s.replace(/\\quad/g, "&nbsp;&nbsp;");
+          s = s.replace(/\\dots/g, "…");
+          s = s.replace(/\\%/g, "%");
+          s = s.replace(/\\&amp;/g, "&amp;");
+          s = s.replace(/\\ /g, " ");
           s = s.replace(/\\\{/g, "{");
           s = s.replace(/\\\}/g, "}");
           s = s.replace(/---/g, "—");
           s = s.replace(/--/g, "–");
           s = s.replace(/~/g, " ");
-          // 5. Highlight template placeholder brackets [...]
           s = s.replace(/\[([^\]]+)\]/g, '<span class="ph-token">[$1]</span>');
-          // 6. Restore math and citation tokens
           s = s.replace(/@@MATH_(\d+)@@/g, (_, i) => mathTokens[Number(i)]);
           s = s.replace(/@@CITE_(\d+)@@/g, (_, i) => citeTokens[Number(i)]);
+          s = s.replace(/@@LINK_(\d+)@@/g, (_, i) => linkTokens[Number(i)]);
           return s;
         }
 
-        // Extract complex environments into numbered block tokens wrapped in blank lines
         const blockTokens = [];
         function pushBlock(html) {
           const idx = blockTokens.push(html) - 1;
           return `\n\n@@BLK_${idx}@@\n\n`;
         }
 
-        // Figures
+        // Figures (ICML: caption BELOW figure)
         bodyText = bodyText.replace(/\\begin\{figure\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{figure\*?\}/g, (_, inner) => {
-          const capMatch = inner.match(/\\caption\{((?:[^{}]|\{[^{}]*\})*)\}/);
-          const capHtml = capMatch ? formatInline(capMatch[1]) : "图标题位置（ACL 规范要求图标题放在图下方）。";
+          const capRaw = extractCmdArg(inner, "\\caption");
+          const capHtml = capRaw ? formatInline(capRaw) : "图标题位置（ICML 规范要求图标题放在图下方）。";
           return pushBlock(`
             <div class="fig-placeholder">
               <strong style="display:block; margin-bottom:4px; color:var(--ink-primary);">[占位图：Figure 1 — 方法总览图]</strong>
-              <span style="display:block; margin-bottom:8px;">后续替换为矢量图 <code>figures/overview.pdf</code>（须嵌入全部字体、黑白打印清晰）。</span>
+              <span style="display:block; margin-bottom:8px;">后续替换为矢量图 <code>figures/overview.pdf</code>（须使用 Type-1 嵌入字体、黑白打印清晰）。</span>
               <span style="display:block; font-size:11.5px; color:var(--ink-secondary); border-top:1px dashed var(--rule-mid); padding-top:6px;">${capHtml}</span>
             </div>`);
         });
@@ -4305,39 +4451,56 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
             </div>`);
         });
 
-        // Tables (dynamically parses tabular content so user edits in 在线试改 update the preview live)
+        // Tables (ICML: caption ABOVE table; supports \multicolumn & \cmidrule)
         bodyText = bodyText.replace(/\\begin\{table\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{table\*?\}/g, (_, inner) => {
-          const capMatch = inner.match(/\\caption\{((?:[^{}]|\{[^{}]*\})*)\}/);
-          const capText = capMatch ? formatInline(capMatch[1]) : "";
+          const capRaw = extractCmdArg(inner, "\\caption");
+          const capText = capRaw ? formatInline(capRaw) : "";
           const tabMatch = inner.match(/\\begin\{tabular\}\{([^}]*)\}([\s\S]*?)\\end\{tabular\}/);
           if (!tabMatch) {
             return pushBlock(`<div class="fig-placeholder">[表格占位] ${capText}</div>`);
           }
-          const colSpec = tabMatch[1];
+          const colSpec = tabMatch[1].replace(/@\{[^}]*\}/g, "");
           const alignFlags = Array.from(colSpec).filter((c) => "lcr".includes(c));
           const rawRows = tabMatch[2]
+            .replace(/\\cmidrule(?:\([^)]*\))?\{[^}]*\}/g, "")
             .replace(/\\(?:toprule|midrule|bottomrule|hline)/g, "")
             .split(/\\\\/)
             .map((r) => r.trim())
             .filter(Boolean);
-          const parsedRows = rawRows.map((row) => row.split("&").map((cell) => formatInline(cell.trim())));
-          const headRow = parsedRows[0] || [];
-          const bodyRows = parsedRows.slice(1);
-          const headHtml = headRow
-            .map((c, ci) => `<th class="${alignFlags[ci] && alignFlags[ci] !== "l" ? "num" : ""}">${c}</th>`)
-            .join("");
-          const bodyHtml = bodyRows
-            .map((row) => `<tr>${row.map((c, ci) => `<td class="${alignFlags[ci] && alignFlags[ci] !== "l" ? "num mono-cell" : ""}">${c}</td>`).join("")}</tr>`)
-            .join("");
+
+          function renderCells(rowStr, tagName) {
+            const rawCells = rowStr.split("&").map((c) => c.trim());
+            let colCursor = 0;
+            return rawCells.map((cell) => {
+              const mc = cell.match(/^\\multicolumn\{(\d+)\}\{((?:[^{}]|\{[^{}]*\})*)\}\{([\s\S]*)\}$/);
+              if (mc) {
+                const span = Number(mc[1]);
+                const align = mc[2].includes("c") ? "text-align:center;" : (mc[2].includes("r") ? "text-align:right;" : "");
+                const innerHtml = formatInline(mc[3].trim());
+                colCursor += span;
+                return `<${tagName} colspan="${span}" style="${align}">${innerHtml}</${tagName}>`;
+              }
+              const isNum = alignFlags[colCursor] && alignFlags[colCursor] !== "l";
+              colCursor += 1;
+              const cls = tagName === "th" ? (isNum ? "num" : "") : (isNum ? "num mono-cell" : "");
+              return `<${tagName} class="${cls}">${formatInline(cell)}</${tagName}>`;
+            }).join("");
+          }
+
+          const hasGroupHeader = rawRows.length > 1 && /\\multicolumn\{/.test(rawRows[0]);
+          const headCount = hasGroupHeader ? 2 : 1;
+          const headHtml = rawRows.slice(0, headCount).map((r) => `<tr>${renderCells(r, "th")}</tr>`).join("");
+          const bodyHtml = rawRows.slice(headCount).map((r) => `<tr>${renderCells(r, "td")}</tr>`).join("");
+
           return pushBlock(`
             <div style="margin:14px 0;">
+              ${capText ? `<div style="font-size:11.5px; color:var(--ink-secondary); margin-bottom:6px; font-weight:500;">${capText}</div>` : ""}
               <div class="booktabs-wrap" style="border:1px solid var(--rule-light);">
                 <table class="booktabs">
-                  <thead><tr>${headHtml}</tr></thead>
+                  <thead>${headHtml}</thead>
                   <tbody>${bodyHtml}</tbody>
                 </table>
               </div>
-              ${capText ? `<div style="font-size:11.5px; color:var(--ink-muted); margin-top:6px;">${capText}</div>` : ""}
             </div>`);
         });
 
@@ -4395,7 +4558,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         return `
           <div class="paper-sheet">
             <div style="font-family:var(--font-sans); font-size:11px; color:var(--ink-muted); margin-bottom:14px; display:flex; justify-content:space-between; border-bottom:1px dashed var(--rule-mid); padding-bottom:8px;">
-              <span>以下为当前章节的阅读预览，黄色虚线框表示模板里待填写的占位内容</span>
+              <span>以下为当前章节的 ICML 2027 阅读预览（表标题按规范置于表上方；黄色虚线为待填占位）</span>
               <span class="mono">${item.file}</span>
             </div>
             ${htmlParts.join("")}
@@ -4424,7 +4587,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
           });
         });
         draftTocList.innerHTML = html;
-        draftEditedCount.textContent = editedTotal > 0 ? `${editedTotal} 节有本地试改` : "全部为空白模板";
+        draftEditedCount.textContent = editedTotal > 0 ? `${editedTotal} 节有本地试改` : "Exp 1 与附录已入稿";
         draftTocList.querySelectorAll(".draft-file-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             activeDraftIdx = Number(btn.getAttribute("data-draft-idx"));
@@ -4501,20 +4664,20 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       renderDraftView();
 
       /* ----------------------------------------------------------------------
-         7. §5.2 防直接拒稿核对清单（可勾选持久化）
+         7. §5.2 ICML 2027 防直接拒稿核对清单（可勾选持久化）
          ---------------------------------------------------------------------- */
       const DESK_CHECKS = [
-        "审稿版正文从摘要到结论严格不超过 8 页（A4 双栏，未修改 acl.sty 与行距边距）",
-        "已包含必选的 Limitations 章节，紧跟结论且不换页、不包含任何新实验或图表",
-        "Related Work 留在正文中，图与表的标题均位于图表下方",
-        "附录放在参考文献之后、合在同一个 PDF 内，且保持双栏排版",
-        "全文、图表、附录和代码链接已彻底匿名（审稿版未出现致谢人名、单位或基金号）",
-        "已逐条核对参考文献真实性并尽量补齐 DOI / ACL Anthology 链接（杜绝假引用）",
-        "截稿后 48 小时内（1 月 6 日前）指定并确认审稿人（Service Contributor）注册",
-        "全体作者已完善 OpenReview 档案并绑定 ORCID；若使用生成式 AI 辅助已如实披露"
+        "审稿版正文从标题到结论严格不超过 8 页（US Letter 纸张，未修改 icml2027.sty 与行距边距）",
+        "所有表格标题均位于表格上方，所有图标题均位于图下方；摘要为简明单段（约 4–6 句）",
+        "已包含必选的无编号 AI Disclosure Statement 与 Impact Statement，位于参考文献前且不计页数",
+        "正文、声明、参考文献与附录合并为单个 PDF（≤ 50 MB，终稿 ≤ 20 MB），全部采用 Type-1 嵌入字体",
+        "严格双盲匿名（默认 \\usepackage{icml2027} 模式，审稿版绝对不含作者信息、致谢或机构链接）",
+        "2027-01-14 AoE（北京时间 01-15 19:59）前完成 Abstract 提交并锁定最终作者名单（之后不可增删）",
+        "2027-01-28 AoE 前完成 $20 审稿费缴纳（或提前获批费用豁免），逾期将直接 Desk Reject",
+        "全体作者完善 OpenReview 档案并满足互惠审稿与投稿配额要求，逐条核对参考文献真实性与页码/DOI"
       ];
 
-      const CHECK_KEY = "acl2027-desk-checks-v1";
+      const CHECK_KEY = "icml2027-desk-checks-v1";
       let checkState = (() => {
         try { return JSON.parse(localStorage.getItem(CHECK_KEY)) || {}; } catch (_) { return {}; }
       })();
