@@ -487,6 +487,7 @@ sitemap: false
       background-color: var(--bg-elevated);
       border: 1px solid var(--rule-mid);
       box-shadow: var(--shadow-subtle);
+      min-width: 0;
     }
 
     .frame-head {
@@ -860,8 +861,8 @@ sitemap: false
     .ds-kpi-val.slate { color: var(--accent-slate); }
     .ds-kpi-sub { font-size: 11px; color: var(--ink-secondary); line-height: 1.4; }
 
-    .split-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
-    .split-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .split-7-5 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+    .split-6-6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 
     .bg-findings { display: flex; flex-direction: column; gap: 16px; }
     .finding-item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding-bottom: 15px; border-bottom: 1px solid var(--rule-light); }
@@ -909,6 +910,8 @@ sitemap: false
     table.booktabs tbody td { padding: 10px 13px; border-bottom: 1px solid var(--rule-light); color: var(--ink-secondary); vertical-align: top; line-height: 1.55; }
     table.booktabs tbody td.strong { color: var(--ink-primary); font-weight: 500; }
     table.booktabs tbody td.mono-cell { font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    table.booktabs tbody td.nowrap, table.booktabs thead th.nowrap { white-space: nowrap; }
+    table.booktabs.compact thead th, table.booktabs.compact tbody td { padding: 8px 8px; }
     table.booktabs tbody tr:last-child td { border-bottom: none; }
     table.booktabs tbody tr:hover td { background-color: var(--bg-surface); }
 
@@ -1546,6 +1549,10 @@ sitemap: false
     /* ==========================================================================
        10. RESPONSIVE
        ========================================================================== */
+    @media (max-width: 1380px) {
+      .topbar-strip { display: none; }
+    }
+
     @media (max-width: 1180px) {
       .hero-grid, .split-7-5, .split-6-6, .case-compare, .case-insights, .bench-compare, .draft-workbench { grid-template-columns: 1fr; }
       .hero-left { border-right: none; border-bottom: 1px solid var(--rule-mid); }
@@ -2853,56 +2860,56 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
                 <tbody>
                   <tr>
                     <td class="strong">独立具名 Qwen（关闭来源匹配）</td>
-                    <td class="num mono-cell">60.04</td>
-                    <td class="num mono-cell">64.87</td>
-                    <td class="num mono-cell">2.798 s</td>
-                    <td class="num mono-cell">2.431 s</td>
-                    <td class="num mono-cell">0.851 题/s</td>
+                    <td class="num mono-cell nowrap">60.04</td>
+                    <td class="num mono-cell nowrap">64.87</td>
+                    <td class="num mono-cell nowrap">2.798 s</td>
+                    <td class="num mono-cell nowrap">2.431 s</td>
+                    <td class="num mono-cell nowrap">0.851 题/s</td>
                     <td>强自回归基线（已取代弱代号口径）</td>
                   </tr>
                   <tr>
                     <td class="strong">匹配 Qwen（校准选定 bias 停止）</td>
-                    <td class="num mono-cell">61.14</td>
-                    <td class="num mono-cell">65.73</td>
-                    <td class="num mono-cell">2.854 s</td>
-                    <td class="num mono-cell">2.464 s</td>
-                    <td class="num mono-cell">0.842 题/s</td>
+                    <td class="num mono-cell nowrap">61.14</td>
+                    <td class="num mono-cell nowrap">65.73</td>
+                    <td class="num mono-cell nowrap">2.854 s</td>
+                    <td class="num mono-cell nowrap">2.464 s</td>
+                    <td class="num mono-cell nowrap">0.842 题/s</td>
                     <td>最强自回归对照（含来源匹配耗时）</td>
                   </tr>
                   <tr style="background-color: var(--accent-slate-soft);">
                     <td class="strong" style="color:var(--accent-slate);">原生扩散 · 4 步去噪（速度优先）</td>
-                    <td class="num mono-cell strong">69.26</td>
-                    <td class="num mono-cell strong">77.84</td>
-                    <td class="num mono-cell strong" style="color:var(--accent-slate);">0.693 s</td>
-                    <td class="num mono-cell strong">0.717 s</td>
-                    <td class="num mono-cell strong" style="color:var(--accent-slate);">1.383 题/s</td>
+                    <td class="num mono-cell nowrap strong">69.26</td>
+                    <td class="num mono-cell nowrap strong">77.84</td>
+                    <td class="num mono-cell nowrap strong" style="color:var(--accent-slate);">0.693 s</td>
+                    <td class="num mono-cell nowrap strong">0.717 s</td>
+                    <td class="num mono-cell nowrap strong" style="color:var(--accent-slate);">1.383 题/s</td>
                     <td class="strong">单题 4.12× 提速 · 吞吐 1.64× · 仍大幅领先</td>
                   </tr>
                   <tr>
                     <td class="strong">原生扩散 · 8 步去噪</td>
-                    <td class="num mono-cell">69.16</td>
-                    <td class="num mono-cell">78.41</td>
-                    <td class="num mono-cell">1.375 s</td>
-                    <td class="num mono-cell">1.428 s</td>
-                    <td class="num mono-cell">0.697 题/s</td>
+                    <td class="num mono-cell nowrap">69.16</td>
+                    <td class="num mono-cell nowrap">78.41</td>
+                    <td class="num mono-cell nowrap">1.375 s</td>
+                    <td class="num mono-cell nowrap">1.428 s</td>
+                    <td class="num mono-cell nowrap">0.697 题/s</td>
                     <td>中档折中工作点（单题 2.08× 快于匹配 Qwen）</td>
                   </tr>
                   <tr>
                     <td class="strong">原生扩散 · 16 步去噪</td>
-                    <td class="num mono-cell">70.21</td>
-                    <td class="num mono-cell">80.50</td>
-                    <td class="num mono-cell">2.739 s</td>
-                    <td class="num mono-cell">2.846 s</td>
-                    <td class="num mono-cell">0.349 题/s</td>
+                    <td class="num mono-cell nowrap">70.21</td>
+                    <td class="num mono-cell nowrap">80.50</td>
+                    <td class="num mono-cell nowrap">2.739 s</td>
+                    <td class="num mono-cell nowrap">2.846 s</td>
+                    <td class="num mono-cell nowrap">0.349 题/s</td>
                     <td>单题延迟与 Qwen 相当，Edge F1 高 +9.07 / +14.77</td>
                   </tr>
                   <tr class="row-ours">
                     <td class="strong" style="color:var(--accent-vermilion);">原生扩散 · 32 步去噪（主质量方案）</td>
-                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">70.51</td>
-                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">80.84</td>
-                    <td class="num mono-cell strong">5.470 s</td>
-                    <td class="num mono-cell strong">5.644 s</td>
-                    <td class="num mono-cell">0.175 题/s</td>
+                    <td class="num mono-cell nowrap strong" style="color:var(--accent-vermilion);">70.51</td>
+                    <td class="num mono-cell nowrap strong" style="color:var(--accent-vermilion);">80.84</td>
+                    <td class="num mono-cell nowrap strong">5.470 s</td>
+                    <td class="num mono-cell nowrap strong">5.644 s</td>
+                    <td class="num mono-cell nowrap">0.175 题/s</td>
                     <td class="strong">校准选定主方案（单题耗时约匹配 Qwen 1.92×）</td>
                   </tr>
                 </tbody>
@@ -2926,16 +2933,20 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
                 <span class="frame-tag">最大增量来自充分训练</span>
               </div>
               <div class="booktabs-wrap">
-                <table class="booktabs" aria-label="1 到 10 轮学习曲线">
+                <table class="booktabs compact" aria-label="1 到 10 轮学习曲线">
                   <thead>
                     <tr>
-                      <th class="num">轮数</th>
-                      <th class="num">开发·独立 Qwen</th>
-                      <th class="num">开发·匹配 Qwen</th>
-                      <th class="num">开发·扩散 4 步</th>
-                      <th class="num">复核·独立 Qwen</th>
-                      <th class="num">复核·匹配 Qwen</th>
-                      <th class="num">复核·扩散 4 步</th>
+                      <th rowspan="2" class="num" style="vertical-align:bottom;">轮数</th>
+                      <th colspan="3" style="text-align:center; border-bottom:1px solid var(--rule-light);">开发集（270 题）</th>
+                      <th colspan="3" style="text-align:center; border-bottom:1px solid var(--rule-light);">复核集（162 题）</th>
+                    </tr>
+                    <tr>
+                      <th class="num">独立</th>
+                      <th class="num">匹配</th>
+                      <th class="num">扩散 4 步</th>
+                      <th class="num">独立</th>
+                      <th class="num">匹配</th>
+                      <th class="num">扩散 4 步</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2991,12 +3002,12 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
                 <span class="frame-tag">Exp 3 核心清单</span>
               </div>
               <div class="booktabs-wrap">
-                <table class="booktabs" aria-label="论文三条主线与待补消融">
+                <table class="booktabs compact" aria-label="论文三条主线与待补消融">
                   <thead>
                     <tr>
-                      <th style="width:118px;">方法主线</th>
-                      <th>当前已有证据</th>
-                      <th>10 轮终版权重待补消融</th>
+                      <th style="width:96px;">方法主线</th>
+                      <th>已有证据</th>
+                      <th>10 轮权重待补消融</th>
                     </tr>
                   </thead>
                   <tbody>
