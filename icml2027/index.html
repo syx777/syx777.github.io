@@ -655,7 +655,10 @@ sitemap: false
     .phase-segments { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .phase-seg { display: flex; flex-direction: column; gap: 5px; }
     .phase-seg-bar { height: 6px; background-color: var(--bg-subtle); border: 1px solid var(--rule-mid); }
+    .phase-seg.is-done .phase-seg-bar { background-color: var(--accent-moss); border-color: var(--accent-moss); }
+    .phase-seg.is-done .phase-seg-lbl { color: var(--accent-moss); font-weight: 500; }
     .phase-seg.is-now .phase-seg-bar { background-color: var(--accent-vermilion); border-color: var(--accent-vermilion); }
+    .phase-seg.is-now .phase-seg-lbl { color: var(--accent-vermilion); font-weight: 500; }
     .phase-seg.is-buffer .phase-seg-bar { background-image: var(--hatch-pattern); }
     .phase-seg-lbl { font-size: 10px; color: var(--ink-muted); text-align: center; }
 
@@ -666,6 +669,7 @@ sitemap: false
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .lg-swatch { width: 14px; height: 8px; display: inline-block; }
     .lg-swatch.critical { background-color: var(--accent-vermilion); }
+    .lg-swatch.done { background-color: var(--accent-moss); }
     .lg-swatch.parallel { background-color: var(--accent-slate); }
     .lg-swatch.writing { background-color: var(--ink-primary); }
     .lg-swatch.post { border: 1px dashed var(--ink-secondary); background-image: var(--hatch-pattern); }
@@ -782,6 +786,7 @@ sitemap: false
     }
     .gantt-bar:hover, .gantt-bar.is-selected { transform: translateY(calc(-50% - 1px)); box-shadow: var(--shadow-float); z-index: 6; }
     .gantt-bar.critical { background-color: var(--accent-vermilion); color: #FFFFFF; }
+    .gantt-bar.done { background-color: var(--accent-moss); color: #FFFFFF; }
     .gantt-bar.parallel { background-color: var(--accent-slate); color: #FFFFFF; }
     .gantt-bar.writing { background-color: var(--ink-primary); color: var(--bg-elevated); }
     .gantt-bar.post { background-color: var(--bg-surface); background-image: var(--hatch-pattern); border: 1px dashed var(--ink-secondary); color: var(--ink-primary); }
@@ -830,8 +835,10 @@ sitemap: false
     .ms-card:last-child { border-right: none; }
     .ms-card:hover { background-color: var(--bg-surface); }
     .ms-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .ms-card.is-done .ms-top { color: var(--accent-moss); font-weight: 600; }
     .ms-card.is-current .ms-top { color: var(--accent-vermilion); font-weight: 600; }
     .ms-glyph { width: 9px; height: 9px; border: 1.5px solid var(--rule-mid); transform: rotate(45deg); }
+    .ms-card.is-done .ms-glyph { border-color: var(--accent-moss); background-color: var(--accent-moss); }
     .ms-card.is-current .ms-glyph { border-color: var(--accent-vermilion); background-color: var(--accent-vermilion); }
     .ms-card.is-ddl .ms-glyph { border-color: var(--accent-ochre); background-color: var(--accent-ochre); }
     .ms-title { font-family: var(--font-serif); font-size: 16px; font-weight: 500; line-height: 1.35; }
@@ -1520,7 +1527,8 @@ sitemap: false
       background-color: var(--bg-elevated); border: 1.5px solid var(--ink-muted);
     }
     .log-entry.latest::before { border-color: var(--accent-vermilion); background-color: var(--accent-vermilion); }
-    .log-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .log-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-primary); font-weight: 600; }
+    .log-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.58; }
 
     .colophon {
       margin-top: 10px;
@@ -1714,7 +1722,7 @@ sitemap: false
             <li class="nav-item">
               <a href="#sec-slot-b">
                 <span class="nav-idx">§06</span>
-                <span>实验进展表（Exp 1 完成）</span>
+                <span>实验进展表（10 轮突破）</span>
                 <span class="nav-dot"></span>
               </a>
             </li>
@@ -1811,8 +1819,8 @@ sitemap: false
             <span class="strip-val">4,205 题 · 3,605/600</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-label">实验与初稿</span>
-            <span class="strip-val">Exp 1 已入稿</span>
+            <span class="strip-label">最新实验</span>
+            <span class="strip-val">10 轮扩散突破 · 4步 0.69s</span>
           </div>
         </div>
 
@@ -1865,7 +1873,7 @@ sitemap: false
                 </h1>
 
                 <p class="hero-subline">
-                  这里集中管理我们的 ICML 2027 主会投稿安排：包含未来 31 天冲刺时间图、完整审稿日程、已冻结的 <strong>WovenPlan 基准（4,205 题，训练 3,605 / 测试 600）</strong>、<strong>Exp 1 六模型现成基线实测结果</strong>，以及已接入官方 <code>icml2027.sty</code> 的 <strong>LaTeX 论文初稿工作台</strong>。
+                  这里集中管理我们的 ICML 2027 主会投稿进展：包含截至 1 月 23 日截稿的冲刺时间图、已冻结的 <strong>WovenPlan 基准（4,205 题，训练 3,605 / 测试 600）</strong>、<strong>12 月 28 日 10 轮对齐原生扩散突破（开发 69.26–70.51 / 复核 77.84–80.84，4 步单题 0.69 秒）</strong>，以及已接入官方 <code>icml2027.sty</code> 的 <strong>LaTeX 论文初稿工作台</strong>。
                 </p>
               </div>
 
@@ -1881,9 +1889,9 @@ sitemap: false
                   <span class="meta-v sub">01-22 AoE（摘要 01-14 AoE）</span>
                 </div>
                 <div class="meta-cell">
-                  <span class="meta-k">核心资产进度</span>
-                  <span class="meta-v">WovenPlan 冻结 · Exp 1 完成</span>
-                  <span class="meta-v sub">官方 ICML 模板与实验初稿已同步</span>
+                  <span class="meta-k">核心实验进度</span>
+                  <span class="meta-v">10 轮原生扩散内部复核突破</span>
+                  <span class="meta-v sub">4 项 Holm 检验 p=0.0004 · 待三消融与 600 盲测</span>
                 </div>
               </div>
             </div>
@@ -1920,21 +1928,21 @@ sitemap: false
 
               <div class="phase-rail-wrap">
                 <div class="phase-rail-top">
-                  <span>整体推进节奏（31 天冲刺）</span>
-                  <span>当前：第一阶段 · 解码与开训</span>
+                  <span>整体推进节奏（截至 12/28）</span>
+                  <span>当前：第二阶段 · 三消融与 600 题盲测</span>
                 </div>
                 <div class="phase-segments">
+                  <div class="phase-seg is-done">
+                    <div class="phase-seg-bar"></div>
+                    <span class="phase-seg-lbl">10轮突破✓</span>
+                  </div>
                   <div class="phase-seg is-now">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">解码/50步工程</span>
+                    <span class="phase-seg-lbl">消融/600盲测</span>
                   </div>
                   <div class="phase-seg">
                     <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">全量训练/主表</span>
-                  </div>
-                  <div class="phase-seg">
-                    <div class="phase-seg-bar"></div>
-                    <span class="phase-seg-lbl">消融/交摘要</span>
+                    <span class="phase-seg-lbl">正文/交摘要</span>
                   </div>
                   <div class="phase-seg">
                     <div class="phase-seg-bar"></div>
@@ -1963,7 +1971,8 @@ sitemap: false
 
             <div class="section-controls">
               <div class="gantt-legend">
-                <span class="legend-item"><i class="lg-swatch critical"></i>核心算法与实验</span>
+                <span class="legend-item"><i class="lg-swatch done"></i>已完成</span>
+                <span class="legend-item"><i class="lg-swatch critical"></i>核心实验与截稿</span>
                 <span class="legend-item"><i class="lg-swatch parallel"></i>工程与合规准备</span>
                 <span class="legend-item"><i class="lg-swatch writing"></i>论文写作与排版</span>
                 <span class="legend-item"><i class="lg-swatch post"></i>审稿等待期</span>
@@ -2001,48 +2010,48 @@ sitemap: false
           </div>
 
           <div class="milestone-grid">
+            <article class="ms-card is-done">
+              <div class="ms-top">
+                <span>节点 1 · 12 月 28 日（已达成 ✓）</span>
+                <span class="ms-glyph" aria-hidden="true"></span>
+              </div>
+              <h3 class="ms-title">10 轮原生扩散内部复核突破</h3>
+              <p class="ms-desc">
+                退出外部图网络回归原生扩散，完成 3 种子 10 轮对齐与停止/计时核查：4 步 0.69 秒达开发 69.26 / 复核 77.84（较匹配 Qwen 提速 4.12×），32 步达 70.51 / 80.84，四项 Holm 检验均 p=0.0004；同步在 12/31 前确认全员 OpenReview 账号激活。
+              </p>
+              <div class="ms-bottom">
+                <span>Exp 2 已达成 ✓</span>
+                <span>12/31 前全员建号</span>
+              </div>
+            </article>
+
             <article class="ms-card is-current">
               <div class="ms-top">
-                <span>节点 1 · 12 月 31 日（周四）</span>
+                <span>节点 2 · 1 月 6 日（周三）</span>
                 <span class="ms-glyph" aria-hidden="true"></span>
               </div>
-              <h3 class="ms-title">解码验证收口，50 步训练启动</h3>
+              <h3 class="ms-title">三项终版消融与 600 题盲测收口</h3>
               <p class="ms-desc">
-                在冻结权重上完成结构化并行解码与约束求解器验证（Exp 2）；同步锁定 50 步画布和结构化掩码训练脚本，并确保全体作者在 12/31 前完成 OpenReview 账号注册。
+                冻结 32 步（主质量）与 4 步（速度优先）两套配置，在同一 10 轮终版权重上补齐双向因果、拆解模块与同预算重遮罩/重采遮罩三项消融，并在 600 题正式测试集上完成最终盲测（300 早期画像题与 300 未见题分列报告）。
               </p>
               <div class="ms-bottom">
-                <span>Exp 2 收口 · 账号就绪</span>
-                <span>第 9 天</span>
+                <span>当前主攻阶段</span>
+                <span>Exp 3 收口</span>
               </div>
             </article>
 
             <article class="ms-card is-ddl">
               <div class="ms-top">
-                <span>节点 2 · 1 月 15 日 19:59（01/14 AoE）</span>
+                <span>节点 3 · 1 月 15 日 &amp; 1 月 23 日 19:59</span>
                 <span class="ms-glyph" aria-hidden="true"></span>
               </div>
-              <h3 class="ms-title">提交 Abstract 并完成实验封板</h3>
+              <h3 class="ms-title">摘要锁人、8 页全文截稿与缴费</h3>
               <p class="ms-desc">
-                完成 600 题测试集全量训练对比（Exp 3）、因果干预、并行步数消融与长度外推；在 1 月 14 日 AoE 前于 OpenReview 提交摘要并锁定作者名单（此后不可增删作者）。
+                1 月 15 日 19:59（01/14 AoE）于 OpenReview 提交 Abstract 锁定作者名单并封板实验数字；严卡 US Letter 8 页、Type-1 字体与必选 AI/Impact 声明，1 月 21 日晚先传首版兜底，23 日 19:59 全文截稿，28 日 AoE 前缴 $20 审稿费。
               </p>
               <div class="ms-bottom">
-                <span>Abstract 硬截稿 · 实验封板</span>
-                <span>第 24 天</span>
-              </div>
-            </article>
-
-            <article class="ms-card is-ddl">
-              <div class="ms-top">
-                <span>节点 3 · 1 月 23 日 19:59（01/22 AoE）</span>
-                <span class="ms-glyph" aria-hidden="true"></span>
-              </div>
-              <h3 class="ms-title">正式提交 ICML 2027 全文并缴费</h3>
-              <p class="ms-desc">
-                严卡 US Letter 8 页正文、表标题置顶与 Type-1 嵌入字体，补齐必选的 AI Disclosure 与 Impact Statement；1 月 21 日晚先传首版兜底，23 日 19:59 截稿，28 日前缴清 $20 审稿费。
-              </p>
-              <div class="ms-bottom">
-                <span>ICML 全文最终截稿</span>
-                <span>第 31 天</span>
+                <span>双硬截稿 + 缴费</span>
+                <span>第 31 天终线</span>
               </div>
             </article>
 
@@ -2212,8 +2221,8 @@ sitemap: false
                 </div>
 
                 <div class="tufte-note">
-                  <span class="tn-head">正式冻结版结构画像</span>
-                  WovenPlan（2026-12-21 正式冻结版）共包含 <strong>4,205 道题、83,065 次工具调用和 98,166 条数据依赖边</strong>，平均每题 19.75 步（中位 18 步）、关键路径深 8.97 层（最深 23 层）、多路汇合 6.99 处、中间结果复用 3.67 处；其中 <strong>96.2%</strong> 含参数顺序敏感槽，<strong>86.2%</strong> 含同类参数歧义槽，专用于拉开复杂工具图规划方法的能力差距。
+                  <span class="tn-head">正式冻结版结构画像与同名异源检验</span>
+                  WovenPlan（2026-12-21 正式冻结版）共包含 <strong>4,205 道题、83,065 次工具调用和 98,166 条数据依赖边</strong>，平均每题 19.75 步（中位 18 步）、关键路径深 8.97 层（最深 23 层）、多路汇合 6.99 处、中间结果复用 3.67 处；其中 <strong>96.2%</strong> 含参数顺序敏感槽，<strong>86.2%</strong> 含同类参数歧义槽。训练侧进一步核查显示：在 6–8 次调用的等长对比中，WovenPlan 重复调用率达 <strong>42.11%</strong>（192/456），而 TaskBench 仅 <strong>1.27%</strong>（14/1,106）；训练侧 <strong>2,153 / 3,605</strong> 道题（31–50 步长图中达 <strong>530 / 540</strong> 道）存在“同名工具但上游历史不同”的交换歧义，互换去向后集合与旧局部指标不变，必须依靠中间结果与整图匹配才能识别错误。
                 </div>
               </div>
             </div>
@@ -2762,22 +2771,23 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         </section>
 
         <!-- ==================================================================
-             §06 实验进展表（Exp 1 已完成入稿，Exp 2 / Exp 3 持续推进）
+             §06 实验进展表（Exp 1–2 完成 · 10 轮原生扩散突破 · Exp 3 推进中）
              ================================================================== -->
         <section id="sec-slot-b" class="section scope-experiments">
           <div class="section-head">
             <div class="section-title-group">
               <span class="section-num">§ 06</span>
-              <h2 class="section-title">实验进展表（Exp 1 基线已完成）</h2>
-              <span class="section-subtitle">同步自 icml2027-paper/sections/04_experiments.tex · 已完成 6 模型 1,800 条现成规划摸底</span>
+              <h2 class="section-title">实验进展表（10 轮原生扩散突破）</h2>
+              <span class="section-subtitle">截至 2026-12-28 · 已完成 Exp 1 现成摸底与 Exp 2 10 轮内部对齐突破，下一步执行三项终版消融与 600 题盲测确认</span>
             </div>
-            <span class="section-subtitle">1 / 3 阶段已完成</span>
+            <span class="section-subtitle">2 / 3 阶段已完成（12/28 更新）</span>
           </div>
 
+          <!-- 6.1 三阶段推进总览 -->
           <div class="frame">
             <div class="frame-head">
               <span class="frame-label vermilion">三阶段核心实验推进总览</span>
-              <span class="frame-tag">Exp 1 已完成 · Exp 2 进行中 · Exp 3 待执行</span>
+              <span class="frame-tag">Exp 1 完成 · Exp 2 突破（内部集） · Exp 3 进行中</span>
             </div>
             <div class="booktabs-wrap">
               <table class="booktabs" aria-label="实验阶段总览表">
@@ -2788,31 +2798,31 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
                     <th>验证目标与设定</th>
                     <th>当前状态</th>
                     <th class="num">最优 Edge F1</th>
-                    <th class="num">最优 Exact</th>
+                    <th class="num">关键里程碑指标</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td class="mono-cell strong">Exp 1</td>
                     <td class="strong">现成 7–8B 模型难度摸底</td>
-                    <td>6 个开源指令模型（3 AR + 3 dLLM）在 <code>WovenPlan-test300</code> 上单次规划（1,800 预测，单卡 RTX 4090 BF16）</td>
+                    <td>6 个开源指令模型（3 AR + 3 dLLM）在 <code>WovenPlan-test300</code> 上两示例单次规划（1,800 预测，单卡 RTX 4090 BF16）</td>
                     <td><span class="df-badge edited">已完成 ✓</span></td>
-                    <td class="num mono-cell strong">54.06%<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">Qwen3-8B</span></td>
-                    <td class="num mono-cell strong">5.00%<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">16–50步 0%</span></td>
+                    <td class="num mono-cell strong">54.06<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">Qwen3-8B</span></td>
+                    <td class="num mono-cell strong">Exact 5.00%<br><span style="font-size:10px;color:var(--ink-muted);font-weight:400;">16–50 步全员 0%</span></td>
                   </tr>
-                  <tr>
+                  <tr class="row-ours">
                     <td class="mono-cell strong">Exp 2</td>
-                    <td class="strong">冻结权重结构化并行解码</td>
-                    <td>固定 Dream / Dream-Coder 权重，检验按图依赖并行解码与类型/签名约束求解的纯解码增量</td>
-                    <td><span class="pill-wire" style="border-color:var(--accent-vermilion);color:var(--accent-vermilion);">进行中</span></td>
-                    <td class="num mono-cell">— —</td>
-                    <td class="num mono-cell">— —</td>
+                    <td class="strong">10 轮原生扩散 vs 具名/匹配 Qwen（内部自然题）</td>
+                    <td>训练池无重叠切分（2,955 训 / 96 停止校准 / 270 开发 / 162 复核，3 种子），统一合法图序、停止校准与单卡 A800 同步计时</td>
+                    <td><span class="df-badge edited">已完成 ✓</span></td>
+                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">70.51 / 80.84<br><span style="font-size:10px;color:var(--ink-secondary);font-weight:400;">32 步（4 步 69.26/77.84）</span></td>
+                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">4 步 0.693s (4.12×)<br><span style="font-size:10px;color:var(--ink-secondary);font-weight:400;">4 项检验 p=0.0004</span></td>
                   </tr>
                   <tr>
                     <td class="mono-cell strong">Exp 3</td>
-                    <td class="strong">同监督 50 步微调与硬对照</td>
-                    <td>3,605 正式训练集同预算训练（Dream vs Qwen3 + 随机/结构掩码 + DiG-Plan 适配版），600 题全量盲测</td>
-                    <td><span class="pill-wire">待执行</span></td>
+                    <td class="strong">10 轮终版三消融 + 600 题正式测试集盲测</td>
+                    <td>同套 10 轮权重跑三项核心机制消融（双向因果 / 拆并行·匹配·汇合 / 同预算重遮罩与重采遮罩），冻结 32 步与 4 步在 600 测试集盲测（300 画像题与 300 未见题分列）</td>
+                    <td><span class="pill-wire" style="border-color:var(--accent-vermilion);color:var(--accent-vermilion);">进行中</span></td>
                     <td class="num mono-cell">— —</td>
                     <td class="num mono-cell">— —</td>
                   </tr>
@@ -2821,9 +2831,200 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
             </div>
           </div>
 
+          <!-- 6.2 Exp 2 主表：10 轮对齐质量与推理速度工作点 -->
           <div class="frame">
             <div class="frame-head">
-              <span class="frame-label slate">Exp 1 实测主表：WovenPlan-test300 六模型现成规划成绩（n=300 / 模型）</span>
+              <span class="frame-label vermilion">Exp 2 主结果：10 轮对齐原生扩散 vs Qwen 质量与推理延迟（内部 270 开发 / 162 复核，3 种子均值）</span>
+              <span class="frame-tag">单卡 A800 预热 GPU 同步计时 · 高分与低延迟分属不同工作点</span>
+            </div>
+            <div class="booktabs-wrap">
+              <table class="booktabs" aria-label="Exp 2 10 轮原生扩散与 Qwen 质量延迟工作点">
+                <thead>
+                  <tr>
+                    <th>模型与推理工作点（均训练 10 轮）</th>
+                    <th class="num">开发 Edge F1</th>
+                    <th class="num">复核 Edge F1</th>
+                    <th class="num">单题均值</th>
+                    <th class="num">单题中位数</th>
+                    <th class="num">批量 16 吞吐</th>
+                    <th>角色与速度对比</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">独立具名 Qwen（关闭来源匹配）</td>
+                    <td class="num mono-cell">60.04</td>
+                    <td class="num mono-cell">64.87</td>
+                    <td class="num mono-cell">2.798 s</td>
+                    <td class="num mono-cell">2.431 s</td>
+                    <td class="num mono-cell">0.851 题/s</td>
+                    <td>强自回归基线（已取代弱代号口径）</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">匹配 Qwen（校准选定 bias 停止）</td>
+                    <td class="num mono-cell">61.14</td>
+                    <td class="num mono-cell">65.73</td>
+                    <td class="num mono-cell">2.854 s</td>
+                    <td class="num mono-cell">2.464 s</td>
+                    <td class="num mono-cell">0.842 题/s</td>
+                    <td>最强自回归对照（含来源匹配耗时）</td>
+                  </tr>
+                  <tr style="background-color: var(--accent-slate-soft);">
+                    <td class="strong" style="color:var(--accent-slate);">原生扩散 · 4 步去噪（速度优先）</td>
+                    <td class="num mono-cell strong">69.26</td>
+                    <td class="num mono-cell strong">77.84</td>
+                    <td class="num mono-cell strong" style="color:var(--accent-slate);">0.693 s</td>
+                    <td class="num mono-cell strong">0.717 s</td>
+                    <td class="num mono-cell strong" style="color:var(--accent-slate);">1.383 题/s</td>
+                    <td class="strong">单题 4.12× 提速 · 吞吐 1.64× · 仍大幅领先</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">原生扩散 · 8 步去噪</td>
+                    <td class="num mono-cell">69.16</td>
+                    <td class="num mono-cell">78.41</td>
+                    <td class="num mono-cell">1.375 s</td>
+                    <td class="num mono-cell">1.428 s</td>
+                    <td class="num mono-cell">0.697 题/s</td>
+                    <td>中档折中工作点（单题 2.08× 快于匹配 Qwen）</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">原生扩散 · 16 步去噪</td>
+                    <td class="num mono-cell">70.21</td>
+                    <td class="num mono-cell">80.50</td>
+                    <td class="num mono-cell">2.739 s</td>
+                    <td class="num mono-cell">2.846 s</td>
+                    <td class="num mono-cell">0.349 题/s</td>
+                    <td>单题延迟与 Qwen 相当，Edge F1 高 +9.07 / +14.77</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td class="strong" style="color:var(--accent-vermilion);">原生扩散 · 32 步去噪（主质量方案）</td>
+                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">70.51</td>
+                    <td class="num mono-cell strong" style="color:var(--accent-vermilion);">80.84</td>
+                    <td class="num mono-cell strong">5.470 s</td>
+                    <td class="num mono-cell strong">5.644 s</td>
+                    <td class="num mono-cell">0.175 题/s</td>
+                    <td class="strong">校准选定主方案（单题耗时约匹配 Qwen 1.92×）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="frame-body" style="padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+              <div class="tufte-note">
+                <span class="tn-head">四项预设统计检验、训练耗时对齐与溯源/边界核查</span>
+                ① <strong>统计显著性（32 步 − Qwen，10,000 次分层自助抽样 + 配对置换 + Holm 校正）</strong>：开发集对独立/匹配 Qwen 分别为 <strong>+10.47</strong> [8.96, 11.93] 与 <strong>+9.36</strong> [7.89, 10.81]，复核集分别为 <strong>+15.97</strong> [13.70, 18.30] 与 <strong>+15.11</strong> [12.92, 17.35]，四项均 <strong>p = 0.0004</strong> 且三颗种子（721/722/723）全部同向为正。<br/>
+                ② <strong>训练成本与停止核查</strong>：10 轮扩散单种子用时 7,816.7 秒（约 10 轮 Qwen 3,170.3 秒的 2.47×）；取耗时相近的<strong>扩散第 4 轮</strong>（3,121.3 秒，差 1.5%），4 步版（开发 63.55 / 复核 69.99）仍领先 10 轮匹配 Qwen <strong>+2.40</strong> [0.89, 3.90] 与 <strong>+4.26</strong> [2.09, 6.41]（32 步版 64.77 / 73.30）。在三颗种子 Qwen 均未写满 50 行的子集上（开发 200 题 72.25 vs 64.23；复核 143 题 79.51 vs 68.12），优势同样稳健。<br/>
+                ③ <strong>溯源提升与当前边界</strong>：完整来源 F1（开发/复核）从匹配 Qwen 的 12.44 / 25.53 升至 4 步 15.54 / 28.97、32 步 <strong>19.40 / 36.78</strong>；中间结果 F1 从 18.65 / 40.25 升至 32 步 <strong>25.98 / 50.90</strong>；整图命中从 23/810 &amp; 19/486 升至 32 步 <strong>33/810 &amp; 40/486</strong>。但在 <strong>31–50 步超长图</strong>上（32 步 Edge F1 为 64.26 / 70.79，匹配 Qwen 为 55.02 / 58.20），<strong>所有模型的整图全对仍为 0</strong>；上述结论来自训练池留出的内部自然题，正式 600 题测试集需在 Exp 3 独立确认。
+              </div>
+            </div>
+          </div>
+
+          <!-- 6.3 学习曲线 + 论文三条主线证据对照 -->
+          <div class="split-6-6">
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label slate">训练轮数学习曲线（固定 4 步原生扩散 vs 校准 Qwen）</span>
+                <span class="frame-tag">最大增量来自充分训练</span>
+              </div>
+              <div class="booktabs-wrap">
+                <table class="booktabs" aria-label="1 到 10 轮学习曲线">
+                  <thead>
+                    <tr>
+                      <th class="num">轮数</th>
+                      <th class="num">开发·独立 Qwen</th>
+                      <th class="num">开发·匹配 Qwen</th>
+                      <th class="num">开发·扩散 4 步</th>
+                      <th class="num">复核·独立 Qwen</th>
+                      <th class="num">复核·匹配 Qwen</th>
+                      <th class="num">复核·扩散 4 步</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num mono-cell strong">1</td>
+                      <td class="num mono-cell">46.45</td>
+                      <td class="num mono-cell">49.03</td>
+                      <td class="num mono-cell">49.90</td>
+                      <td class="num mono-cell">55.40</td>
+                      <td class="num mono-cell">57.22</td>
+                      <td class="num mono-cell">52.55</td>
+                    </tr>
+                    <tr>
+                      <td class="num mono-cell strong">3</td>
+                      <td class="num mono-cell">54.97</td>
+                      <td class="num mono-cell">57.24</td>
+                      <td class="num mono-cell">59.72</td>
+                      <td class="num mono-cell">64.28</td>
+                      <td class="num mono-cell">65.32</td>
+                      <td class="num mono-cell">66.96</td>
+                    </tr>
+                    <tr>
+                      <td class="num mono-cell strong">5</td>
+                      <td class="num mono-cell">58.45</td>
+                      <td class="num mono-cell">59.99</td>
+                      <td class="num mono-cell">65.76</td>
+                      <td class="num mono-cell">64.99</td>
+                      <td class="num mono-cell">65.75</td>
+                      <td class="num mono-cell">73.24</td>
+                    </tr>
+                    <tr class="row-ours">
+                      <td class="num mono-cell strong">10</td>
+                      <td class="num mono-cell">60.04</td>
+                      <td class="num mono-cell">61.14</td>
+                      <td class="num mono-cell strong" style="color:var(--accent-vermilion);">69.26</td>
+                      <td class="num mono-cell">64.87</td>
+                      <td class="num mono-cell">65.73</td>
+                      <td class="num mono-cell strong" style="color:var(--accent-vermilion);">77.84</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="frame-body" style="padding-top:12px;">
+                <p style="font-size:12px; color:var(--ink-secondary); line-height:1.6;">
+                  固定 4 步去噪从第 1 轮训至第 10 轮，原生扩散在开发与复核集分别大涨 <strong>+19.36</strong> 和 <strong>+25.29</strong>（在复核集由落后 4.67 反超至领先 12.11），远大于第 10 轮把去噪从 4 步增至 32 步的 +1.25 / +3.00。后续需通过固定遮罩 vs 重采遮罩消融进一步拆解原因。
+                </p>
+              </div>
+            </div>
+
+            <div class="frame">
+              <div class="frame-head">
+                <span class="frame-label ochre">论文方法三条主线：已有证据 vs 终版待补消融</span>
+                <span class="frame-tag">Exp 3 核心清单</span>
+              </div>
+              <div class="booktabs-wrap">
+                <table class="booktabs" aria-label="论文三条主线与待补消融">
+                  <thead>
+                    <tr>
+                      <th style="width:118px;">方法主线</th>
+                      <th>当前已有证据</th>
+                      <th>10 轮终版权重待补消融</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="strong">全图双向条件去噪</td>
+                      <td>早期同模型干预见屏蔽后续行即掉分；10 轮终版完整来源显著提高</td>
+                      <td>在 10 轮权重上重做双向 vs 行因果干预，并训练匹配的因果对照</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">拓扑感知并行与联合生成</td>
+                      <td>早期联合机制消融有正收益；10 轮 4 步配置同时兼顾高分与 0.693s 速度</td>
+                      <td>分别移除并行调度、来源匹配与汇合联合评分，逐一量化各自贡献</td>
+                    </tr>
+                    <tr>
+                      <td class="strong">全局一致性引导动态去噪</td>
+                      <td>32 步相对 4 步同步抬升边分数（+1.25/+3.00）与完整来源（+3.86/+7.81）</td>
+                      <td>同轮数、同位置额度下比较固定/随机/置信度/冲突重遮罩 + 固定 vs 重采遮罩训练</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6.4 Exp 1 基线主表 -->
+          <div class="frame">
+            <div class="frame-head">
+              <span class="frame-label slate">Exp 1 实测主表：WovenPlan-test300 六模型现成规划成绩（n=300 / 模型，已入论文 Section 4）</span>
               <span class="frame-tag">AR 贪心 KV Cache · dLLM Fast-dLLM v1 (block 32, th=0.90)</span>
             </div>
             <div class="booktabs-wrap">
@@ -2927,8 +3128,8 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
             </div>
             <div class="frame-body" style="padding-top:12px;">
               <div class="tufte-note">
-                <span class="tn-head">Exp 1 三条核心发现（已写入论文 Section 4）</span>
-                ① <strong>整图规划极难</strong>：最强的 Qwen3-8B 合法率仅 20.33%、全图精确匹配仅 5.00%（15/300），其余模型全在 10% 合法与 3% 精确以下；② <strong>16 步以上全员归零</strong>：全部 1,800 条预测中的 34 次精确匹配全落在 6–15 步，16–50 步共 174 题无一模型解出哪怕 1 题（0/1,044）；③ <strong>计次指标不可或缺</strong>：计入重复调用次数后，LLaDA-8B 的 Tool F1 从 47.82 骤降至 26.03（Tool-C），直接暴露集合 F1 掩盖的调用数膨胀问题。
+                <span class="tn-head">Exp 1 三条核心发现与测试集使用口径</span>
+                ① <strong>整图规划极难</strong>：最强的 Qwen3-8B 合法率仅 20.33%、全图精确匹配仅 5.00%（15/300），其余模型均在 10% 合法与 3% 精确以下；② <strong>16 步以上全员归零</strong>：全部 1,800 条预测中的 34 次精确匹配全落在 6–15 步，16–50 步共 174 题无一模型解出哪怕 1 题（0/1,044）；③ <strong>测试集透明分层</strong>：这 300 题属于测试侧并用于早期基准画像，最终论文将保留使用记录，与其余 300 道从未触碰的测试题分别报告。
               </div>
             </div>
           </div>
@@ -2938,31 +3139,39 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
           <div class="section-head">
             <div class="section-title-group">
               <span class="section-num">§ 07</span>
-              <h2 class="section-title">日常待办与决策记录</h2>
-              <span class="section-subtitle">记录投稿切换、实验里程碑和关键工程决策</span>
+              <h2 class="section-title">日常待办、决策记录与收口口径</h2>
+              <span class="section-subtitle">同步 12 月 14–28 日全程研究复盘，明确接下来优先事项与已弃用/旁支口径</span>
             </div>
-            <span class="section-subtitle">持续更新</span>
+            <span class="section-subtitle">2026-12-28 更新</span>
           </div>
 
           <div class="split-6-6">
             <div class="frame">
               <div class="frame-head">
-                <span class="frame-label">近期优先待办</span>
+                <span class="frame-label">近期优先待办（12/29 → 01/15）</span>
                 <span class="frame-tag">可点击勾选</span>
               </div>
               <div class="frame-body">
                 <div class="check-list">
                   <div class="check-row">
                     <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
-                    <span>12 月 31 日前确认全体作者 OpenReview 账号激活与档案完整</span>
+                    <span>12 月 31 日前确认全体作者 OpenReview 账号激活与机构邮箱认证</span>
                   </div>
                   <div class="check-row">
                     <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
-                    <span>推进 Exp 2 冻结权重结构化并行解码与 50 步训练脚本定型</span>
+                    <span>在 10 轮终版权重上补齐三项消融：双向 vs 行因果（含匹配因果对照）、拆解并行/匹配/汇合、同预算重遮罩与固定/重采遮罩对比</span>
                   </div>
                   <div class="check-row">
                     <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
-                    <span>上传 <code>icml2027-paper-overleaf.zip</code> 至中科大 Overleaf 并验证 US Letter 编译</span>
+                    <span>冻结 32 步主方案与 4 步速度方案，完成 600 题正式测试集盲测（300 画像题与 300 未见题分列）</span>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <span>补全引言、相关工作、WovenPlan 与方法初稿并合并最新实验表，01/15 19:59 前提交 Abstract 锁定作者</span>
+                  </div>
+                  <div class="check-row">
+                    <span class="check-box-wire" role="checkbox" aria-checked="false"></span>
+                    <span>上传 <code>icml2027-paper-overleaf.zip</code> 至中科大 Overleaf，验证 US Letter 8 页排版与 Type-1 嵌入字体</span>
                   </div>
                 </div>
               </div>
@@ -2970,25 +3179,65 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
             <div class="frame">
               <div class="frame-head">
-                <span class="frame-label vermilion">进展与决策记录</span>
+                <span class="frame-label vermilion">进展与关键决策记录</span>
                 <span class="frame-tag">时间倒序</span>
               </div>
               <div class="frame-body">
                 <div class="log-stream">
                   <div class="log-entry latest">
-                    <span class="log-date">2026-12-23 · 投稿计划切换为 ICML 2027（全文 01-22 AoE / 里约），迁至 /icml2027/ 并同步官方 icml2027.sty 模板</span>
-                    <div class="slot-bar sm" style="width: 90%"></div>
+                    <span class="log-date">2026-12-28 · Exp 2 10 轮原生扩散对齐实验突破</span>
+                    <p class="log-desc">统一合法图序、停止校准与 A800 同步计时，3 种子训满 10 轮后：4 步（0.693s）达开发 69.26 / 复核 77.84（4.12× 提速），32 步达 70.51 / 80.84，四项 Holm 检验均 p=0.0004；同训练耗时（4 轮扩散 vs 10 轮 Qwen）仍稳定领先 +2.40 / +4.26。</p>
                   </div>
                   <div class="log-entry">
-                    <span class="log-date">2026-12-22 · 完成 Exp 1（WovenPlan-test300 六模型 1,800 预测基线）并写入论文实验与附录初稿</span>
-                    <div class="slot-bar sm" style="width: 84%"></div>
+                    <span class="log-date">2026-12-26 · 退出外部图网络回归原生扩散，清理不公平口径</span>
+                    <p class="log-desc">将加速 H5 / Weave9 移入旁支，把工具名与引用生成权交还语言模型；用强具名与来源匹配 Qwen 取代弱代号基线；72×4 受控宽度实验推翻“越宽越有优势”假设。</p>
                   </div>
                   <div class="log-entry">
-                    <span class="log-date">2026-12-21 · WovenPlan 正式冻结定稿（4,205 题，训练 3,605 / 测试 600，160 工具，83,065 调用）</span>
-                    <div class="slot-bar sm" style="width: 78%"></div>
+                    <span class="log-date">2026-12-23 · 投稿切换 ICML 2027 并接入官方模板</span>
+                    <p class="log-desc">切换主目标至 ICML 2027（全文 01-22 AoE / 里约），看板迁至 /icml2027/，同步未修改官方 icml2027.sty / icml2027.bst 与 Exp 1 初稿。</p>
+                  </div>
+                  <div class="log-entry">
+                    <span class="log-date">2026-12-21 – 22 · WovenPlan 冻结与 Exp 1 六模型基线完成</span>
+                    <p class="log-desc">WovenPlan 4,205 题（训练 3,605 / 测试 600，160 工具，83,065 调用）正式冻结；完成 WovenPlan-test300 六模型 1,800 条现成规划摸底并写入论文 Section 4。</p>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- 7.3 已弃用 / 未支持 / 旁支口径备忘 -->
+          <div class="frame">
+            <div class="frame-head">
+              <span class="frame-label slate">写作防踩坑备忘：已弃用口径、未支持假设与旁支存档</span>
+              <span class="frame-tag">写论文与 Rebuttal 时严格隔离</span>
+            </div>
+            <div class="booktabs-wrap">
+              <table class="booktabs" aria-label="已弃用与旁支口径清单">
+                <thead>
+                  <tr>
+                    <th style="width: 112px;">分类</th>
+                    <th>具体条目</th>
+                    <th>论文处理原则</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong" style="color:var(--accent-vermilion);">已弃用口径</td>
+                    <td>弱代号 Qwen 比较；把 32 步主分与 4 步低延迟混写为同一工作点；把多骨干或三颗种子当作独立样本；用去重集合满分代表整图正确；混淆单题与批量摊销耗时</td>
+                    <td>一律不进论文；统一以题为单位配对统计、按工作点成对报告质量与延迟</td>
+                  </tr>
+                  <tr>
+                    <td class="strong" style="color:var(--accent-ochre);">未支持假设</td>
+                    <td>“图越长/越宽，扩散优势必然越大”（72×4 受控宽度与长短图对比均不一致）；仅靠概率稳定性筛边（AUROC 仅 0.470）；盲目提高输出上限、纯逆推或大面积重写</td>
+                    <td>不作论文核心主张；可作简明负结果或分析注记以体现严谨性</td>
+                  </tr>
+                  <tr>
+                    <td class="strong" style="color:var(--accent-slate);">旁支存档</td>
+                    <td>外部图网络（加速 H5 74.68 / 0.707s、Weave9 67.51）、混合 AR 候选排序、显式变量命名接口（98.35 / 69.10%）、给定工具清单诊断与外部目录迁移（NESTFUL / ToolHop）</td>
+                    <td>只作独立诊断或背景讨论，不混入自由自然语言主表、不用来证明原生扩散独立贡献</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -3120,57 +3369,53 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
       const SPRINT_PHASES = [
         {
-          title: "第一阶段 · 解码机制突破与 50 步训练就绪",
-          span: "12/23 – 12/31（9 天）",
+          title: "第一阶段 · 回归原生扩散与 10 轮对齐突破（已完成 ✓）",
+          span: "12/23 – 12/28（6 天）",
           tracks: [
             {
-              id: "1.1", name: "Exp 2：冻结权重结构化并行解码", tag: "解码消融", type: "critical",
-              start: 0, dur: 3.5, barText: "固定 Dream / Dream-Coder 权重，拆解并行调度与约束求解纯增量", dates: "12/23 – 12/29",
-              detail: "基于刚完成的 Exp 1 基线，在 WovenPlan-test300 上固定公开权重，对比全局最低熵、固定并行与按图依赖自适应并行解码 + 类型/签名约束求解器，独立量化解码机制带来的收益。"
+              id: "1.1", name: "退出外部图网络回归原生扩散 + 停止与计时对齐", tag: "已完成 ✓", type: "done",
+              start: 0, dur: 2.3, barText: "旁支隔离 H5/Weave9 · 修正具名/匹配 Qwen · 统一单题与批量计时", dates: "12/23 – 12/27",
+              detail: "将外部图网络（加速 H5、Weave9）与显式命名接口移入旁支，把工具名和来源引用生成权交还语言模型；修正弱代号 Qwen 与混算耗时，72×4 受控宽度实验排除“越宽越有优势”等未支持假设。"
             },
             {
-              id: "1.2", name: "50 步画布/结构掩码工程 + OpenReview 建号", tag: "工程/合规", type: "parallel",
-              start: 0, dur: 4.5, barText: "锁定 3,605 训练流水线 · 12/31 前全员建好 OpenReview 账号", dates: "12/23 – 12/31",
-              detail: "冻结 50 步固定长度画布、随机掩码 vs 结构化混合掩码训练代码与多媒体求解器提速；同步在 12/31 建议截止日前完成全体作者 OpenReview 账号注册与机构邮箱认证。",
-              milestone: { pos: 4.35, label: "节点 1 · Exp 2 收口、开训与全员账号就绪（12/31）" }
+              id: "1.2", name: "Exp 2：10 轮原生扩散 vs Qwen 对齐突破", tag: "已完成 ✓", type: "done",
+              start: 2.0, dur: 1.0, barText: "4步 0.69s (69.26/77.84) · 32步 (70.51/80.84) · p=0.0004", dates: "12/27 – 12/28",
+              detail: "在 2,955 训 / 96 校准 / 270 开发 / 162 复核的 3 种子对齐设定下训满 10 轮：4 步扩散提速 4.12× 且大幅领先，32 步四项 Holm 检验均 p=0.0004，同训练耗时（4 轮扩散 vs 10 轮 Qwen）仍稳健领先 +2.40 / +4.26。",
+              milestone: { pos: 2.95, label: "节点 1 · 10 轮原生扩散内部复核突破达成（12/28 ✓）" }
             }
           ]
         },
         {
-          title: "第二阶段 · 50 步全量训练、主表与初稿写作",
-          span: "01/01 – 01/10（10 天）",
+          title: "第二阶段 · 10 轮终版三项消融与 600 题测试盲测确认",
+          span: "12/29 – 01/06（9 天）",
           tracks: [
             {
-              id: "2.1", name: "Exp 3：3,605 训练集同监督全量微调", tag: "4×80GB", type: "critical",
-              start: 4.5, dur: 3.0, barText: "Dream-Coder 7B 与 Qwen3-8B 各 3 种子同预算训练", dates: "01/01 – 01/06",
-              detail: "在正式冻结的 3,605 训练集（覆盖 6–50 步与全部 160 种工具）上完成 Dream 与 Qwen3 各 3 个独立种子微调，并同步跑“普通随机掩码 vs 结构化掩码”2×2 消融。"
+              id: "2.1", name: "全员 OpenReview 建号 + 10 轮权重三项核心消融", tag: "核心消融", type: "critical",
+              start: 3.0, dur: 3.0, barText: "12/31 前建号 · 双向vs行因果 / 拆并行·匹配·汇合 / 同预算重遮罩与重采遮罩", dates: "12/29 – 01/03",
+              detail: "12/31 前确认全体作者 OpenReview 账号激活；在同一 10 轮终版权重上补齐三项核心机制消融：① 双向 vs 行因果干预及匹配因果对照；② 分别移除并行调度、来源匹配与汇合联合评分；③ 同预算重遮罩对比与固定/重采遮罩训练消融。"
             },
             {
-              id: "2.2", name: "600 题全量盲测主表 + 强基线对照", tag: "600 测试集", type: "critical",
-              start: 7.0, dur: 2.5, barText: "600 题主表 · 9 档长度曲线 · 同约束 AR / DiG-Plan 适配版", dates: "01/06 – 01/10",
-              detail: "在完整 600 题正式测试集（含 90 道 31–50 步超长题）上跑齐系统主表、按复杂度分档曲线、同约束自回归基线、DiG-Plan 适配版及多候选限时对比。"
-            },
-            {
-              id: "2.3", name: "补写论文主体初稿（引言 / 相关工作 / 方法）", tag: "LaTeX", type: "writing",
-              start: 6.0, dur: 4.5, barText: "衔接已入稿的 Exp 1，补全故事、WovenPlan 与 GraphDiffPlan", dates: "01/04 – 01/12",
-              detail: "基于已同步到 icml2027-paper 的官方模板与 Exp 1 初稿，并行写完引言、相关工作（回应 DiG-Plan、Bitter Lesson、DiffuPlan 等新工作）、WovenPlan 数据集章节和 GraphDiffPlan 方法推导。"
+              id: "2.2", name: "Exp 3：600 题正式测试集最终盲测确认", tag: "600 测试集", type: "critical",
+              start: 5.2, dur: 2.3, barText: "冻结 32 步主方案与 4 步高速方案 · 300 画像题与 300 未见题分列", dates: "01/02 – 01/06",
+              detail: "冻结 32 步（主质量）与 4 步（速度优先）两套配置，在 600 题正式测试集上完成最终独立盲测确认；按研究规范将早期 Exp 1 画像过的 300 题与从未触碰的 300 题分列报告并做显著性检验。",
+              milestone: { pos: 7.4, label: "节点 2 · 三消融与 600 题盲测确认收口（01/06）" }
             }
           ]
         },
         {
-          title: "第三阶段 · 深度机制消融与 Abstract 硬截稿",
-          span: "01/11 – 01/15（5 天）",
+          title: "第三阶段 · 正文初稿补全与 Abstract 硬截稿",
+          span: "01/05 – 01/15（11 天）",
           tracks: [
             {
-              id: "3.1", name: "双向注意力干预、并行步数消融与长度外推", tag: "4×80GB", type: "critical",
-              start: 9.5, dur: 2.5, barText: "屏蔽下游干预 · 并行步数消融 · 6–30 步外推 31–50 步 · 耗时/NFE", dates: "01/11 – 01/15",
-              detail: "补齐 ICML 审稿人最关注的机制证据：屏蔽下游节点注意力的因果干预实验、每轮固定并行 1/2/4/8 步 vs 自适应对比、6–30 步训测 31–50 步长度外推、同硬件延迟/NFE 对比及 10,000 次配对 Bootstrap 检验。"
+              id: "3.1", name: "补写论文主体初稿并合并最新实验（引言 / 相关工作 / 方法 / 实验）", tag: "LaTeX", type: "writing",
+              start: 6.5, dur: 4.5, barText: "衔接 Exp 1，补全故事、WovenPlan 同名异源分析、方法与 10 轮/消融/盲测主表", dates: "01/05 – 01/13",
+              detail: "基于已同步到 icml2027-paper 的官方模板与 Exp 1 初稿，围绕 WovenPlan 同名异源结构贡献与原生扩散规划方法写完正文五节，成对报告 32 步高分与 4 步高速工作点。"
             },
             {
-              id: "3.2", name: "提交 OpenReview Abstract（锁定作者）+ 实验封板", tag: "OpenReview", type: "critical",
+              id: "3.2", name: "提交 OpenReview Abstract（锁定作者）+ 全部实验封板", tag: "OpenReview", type: "critical",
               start: 10.5, dur: 1.5, barText: "01/15 19:59 摘要硬截稿 · 锁定作者名单与全部实验数字", dates: "01/13 – 01/15",
-              detail: "北京时间 1 月 15 日 19:59（2027-01-14 23:59 AoE）为 ICML 2027 Abstract 硬截稿，此后严禁增删作者；同步锁定全部主实验与消融数字不再新开大模型训练。",
-              milestone: { pos: 11.75, label: "节点 2 · Abstract 硬截稿 & 实验封板（01/15 19:59）", hardDdl: true }
+              detail: "北京时间 1 月 15 日 19:59（2027-01-14 23:59 AoE）为 ICML 2027 Abstract 硬截稿，此后严禁增删作者；同步封板全部主实验与消融数字不再新开大模型训练。",
+              milestone: { pos: 11.75, label: "节点 3 · Abstract 硬截稿 & 实验封板（01/15 19:59）", hardDdl: true }
             }
           ]
         },
@@ -3187,7 +3432,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
               id: "4.2", name: "双盲自查、提前上传首版、正式提交与缴审稿费", tag: "OpenReview", type: "critical",
               start: 14.0, dur: 2.0, barText: "01/21 晚传首版 · 01/23 19:59 全文截稿 · 01/28 前缴 $20", dates: "01/20 – 01/23 19:59",
               detail: "核查单 PDF ≤50MB、零匿名泄露（不含 Acknowledgements）、附录合并同 PDF 与匿名代码包；1 月 21 日晚先提交一版兜底，1 月 23 日 19:59 最终截稿，1 月 28 日 AoE 前完成 $20 审稿费缴纳。",
-              milestone: { pos: 15.75, label: "节点 3 · ICML 2027 全文最终截稿（01/23 19:59）", hardDdl: true }
+              milestone: { pos: 15.75, label: "节点 4 · ICML 2027 全文最终截稿（01/23 19:59）", hardDdl: true }
             }
           ]
         }
@@ -3209,11 +3454,11 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
 
       const LIFECYCLE_PHASES = [
         {
-          title: "第一程 · 31 天冲刺、摘要锁人与全文提交", span: "2026 年 12 月 – 2027 年 1 月",
+          title: "第一程 · 冲刺收口、摘要锁人与全文提交", span: "2026 年 12 月 – 2027 年 1 月",
           tracks: [{
-            id: "A1", name: "完成 Exp 2/3、提交摘要与 8 页全文、缴纳 $20 审稿费", tag: "冲刺期", type: "critical",
-            start: 0.72, dur: 1.18, barText: "01/14 摘要 → 01/22 全文 → 01/28 缴费", dates: "2026-12-23 – 2027-01-28",
-            detail: "12/31 前全员建好 OpenReview 账号，01/08 开放投稿，01/14 AoE（01/15 19:59）摘要截稿锁作者，01/22 AoE（01/23 19:59）全文截稿，01/28 AoE 前缴清 $20 审稿费（未缴直接拒稿）。",
+            id: "A1", name: "收口三消融与 600 题盲测、提交摘要与 8 页全文、缴 $20", tag: "冲刺期", type: "critical",
+            start: 0.72, dur: 1.18, barText: "12/28 突破 → 01/14 摘要 → 01/22 全文 → 01/28 缴费", dates: "2026-12-23 – 2027-01-28",
+            detail: "12/28 已达成 10 轮原生扩散内部突破；12/31 前全员建好 OpenReview 账号，01/06 前收口三项终版消融与 600 题盲测，01/14 AoE（01/15 19:59）摘要截稿锁作者，01/22 AoE（01/23 19:59）全文截稿，01/28 AoE 前缴清 $20 审稿费。",
             milestone: { pos: 1.72, label: "全文截稿（01/23 19:59）& 01/28 缴费", hardDdl: true }
           }]
         },
@@ -3361,7 +3606,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
         });
 
         if (isSprint) {
-          updateInspector("当前重点", "已切至 ICML 2027（31 天冲刺），聚焦 Exp 2 解码与 50 步开训", "WovenPlan 已冻结且 Exp 1 现成基线已入稿；12 月 31 日前重点收口 Exp 2 结构化并行解码验证、锁定 50 步训练代码，并完成全员 OpenReview 账号准备。悬停或点击上方色条可看详情。", "12/23 → 01/23 19:59");
+          updateInspector("当前重点", "10 轮原生扩散内部突破已达成，进入终版消融与 600 题盲测", "12 月 28 日完成 3 种子 10 轮对齐实验：4 步扩散 0.693s 达开发 69.26 / 复核 77.84（4.12× 提速），32 步达 70.51 / 80.84 且四项 Holm 检验均 p=0.0004。下一步 12/31 前全员建号、01/06 前收口三消融与 600 题正式测试集确认。", "12/28 → 01/23 19:59");
         } else {
           updateInspector("全周期概览", "ICML 2027 投稿到里约参会全流程", "01/14 AoE 摘要截稿 → 01/22 AoE 全文截稿 → 01/28 缴 $20 审稿费 → 02/23 首轮筛选 → 04/07–13 三轮 Rebuttal → 05/03 放榜 → 05/28 交 9 页终稿 → 07/31–08/06 里约热内卢。", "2026-12 → 2027-08");
         }
@@ -4249,7 +4494,7 @@ olcli output bbl  # 终稿或发 arXiv 时导出 .bbl</div>
       /* ----------------------------------------------------------------------
          6. §05 论文初稿工作台（同步 icml2027-paper 官方模板与已写初稿）
          ---------------------------------------------------------------------- */
-      const DRAFT_FILES = [{"id": "00_abstract", "file": "sections/00_abstract.tex", "title": "摘要（Abstract）", "short": "摘要", "group": "正文", "pageRule": "计入 8 页正文 · 单段 4–6 句", "status": "空白模板", "tip": "ICML 2027 要求摘要为简明单段、约 4–6 句、尽量不用引用或复杂公式，且与 OpenReview 01-14 AoE 提交的 Abstract 保持一致。", "tex": "% ICML 2027 Abstract Guideline:\n%   - Single paragraph, self-contained, roughly 4--6 sentences.\n%   - Plain text without citations or complex markup (matches OpenReview metadata).\nComplex tool-graph planning requires deciding which tools to invoke and wiring each ordered argument across long, branching, and repeated-tool workflows before execution.\nIn this paper, we introduce \\textsc{WovenPlan}, a replay-verified benchmark of 4,205 multi-domain tool graphs (6--50 steps), and study [core method / GraphDiffPlan] for global non-sequential planning.\n[Summarize core methodological insight in 1--2 sentences.]\nAcross [benchmarks and models], our approach [headline quantitative result] and [key analytical finding on scaling, repeated-producer ambiguity, and decoding efficiency].\n"}, {"id": "01_introduction", "file": "sections/01_introduction.tex", "title": "1. 引言（Introduction）", "short": "1. 引言", "group": "正文", "pageRule": "计入 8 页正文 · 含 Figure 1", "status": "空白模板", "tip": "明确切入机器学习与非顺序规划问题、现有自回归与混合扩散方法的瓶颈以及三条贡献；图 1 标题必须位于图下方，且 PDF 仅用 Type-1 嵌入字体。", "tex": "\\section{Introduction}\n\\label{sec:intro}\n\n% ICML 2027 Framing:\n%   - Establish the ML/planning problem clearly and motivate why sequential AR decoding\n%     struggles on long, branching tool DAGs with repeated-tool ambiguity.\n%   - Figure captions MUST be placed BELOW figures (table captions ABOVE tables).\nRecent advances in language models have enabled automated multi-tool planning, yet generating complete, executable tool graphs prior to execution remains challenging \\citep{shen2024taskbench,lu2026bitter}.\n[Describe concrete failure modes of sequential autoregressive generation and existing hybrid diffusion planners such as \\citet{li2026digplan}.]\n\nIn this work, we introduce \\textsc{WovenPlan} and \\textsc{GraphDiffPlan} (Figure~\\ref{fig:overview}), tackling [problem] via [core idea].\nSpecifically, our design builds on [key insight 1] and [key insight 2], enabling [main capability] without [undesirable trade-off].\n\nOur main contributions are summarized as follows:\n\\begin{itemize}\n  \\item \\textbf{Benchmark (\\textsc{WovenPlan}):} We construct a replay-verified benchmark of 4,205 complex tool graphs across 6 domains and 160 tools (6--50 steps, 83,065 tool calls, 1,774 source families with leakage-free train/test partitioning).\n  \\item \\textbf{Method (\\textsc{GraphDiffPlan}):} We propose [concise method description] for global tool-graph generation with [key structural mechanism].\n  \\item \\textbf{Empirical Analysis:} We systematically evaluate off-the-shelf and trained AR vs.\\ diffusion planners (Section~\\ref{sec:experiments}), uncovering failure modes in long-horizon wiring and repeated-producer disambiguation.\n\\end{itemize}\n\n\\begin{figure}[t]\n  \\vskip 0.1in\n  \\begin{center}\n    \\fbox{%\n      \\parbox{0.92\\columnwidth}{%\n        \\centering\n        \\vspace*{1.3cm}\n        \\textbf{[Placeholder: Figure 1 --- Method Overview]}\\\\[0.4em]\n        {\\small Replace with vector PDF (\\texttt{figures/overview.pdf}) using Type-1 embedded fonts and grayscale-safe colors.}\n        \\vspace*{1.3cm}\n      }%\n    }\n    \\caption{Overview of \\textsc{GraphDiffPlan} on \\textsc{WovenPlan}. Per ICML 2027 guidelines, figure captions are placed below figures (table captions are placed above tables).}\n    \\label{fig:overview}\n  \\end{center}\n  \\vskip -0.1in\n\\end{figure}\n"}, {"id": "02_related_work", "file": "sections/02_related_work.tex", "title": "2. 相关工作（Related Work）", "short": "2. 相关工作", "group": "正文", "pageRule": "计入 8 页正文 · APA 引用格式", "status": "空白模板", "tip": "使用 natbib + icml2027.bst（APA 格式），多篇引用按年代排序。重点定位工具图规划基准、自回归顺序规划局限以及扩散语言模型规划三类工作。", "tex": "\\section{Related Work}\n\\label{sec:related}\n\n\\paragraph{Tool-Graph and Workflow Planning.}\nPrior benchmarks such as TaskBench \\citep{shen2024taskbench} formalize multi-tool planning as directed graphs, while recent analyses highlight structural gaps in long-horizon and repeated-tool workflows \\citep{lu2026bitter}.\n[Contrast existing datasets and planners against \\textsc{WovenPlan} and \\textsc{GraphDiffPlan}.]\n\n\\paragraph{Diffusion Language Models for Structured Planning.}\nDiscrete masked diffusion models such as Dream \\citep{ye2025dream}, Dream-Coder \\citep{xie2025dreamcoder}, and LLaDA \\citep{nie2025llada}, along with accelerated decoders \\citep{wu2025fastdllm}, enable non-sequential bidirectional generation.\nRecent planning frameworks combine diffusion with AR edge prediction \\citep{li2026digplan} or iterative editing \\citep{kumar2026patch,zhou2026diffuplan}.\n[Position \\textsc{GraphDiffPlan} clearly relative to these works.]\n"}, {"id": "03_method", "file": "sections/03_method.tex", "title": "3. 方法（Method）", "short": "3. 方法", "group": "正文", "pageRule": "计入 8 页正文 · 含目标函数", "status": "空白模板", "tip": "形式化定义长程复杂工具图规划问题，依次阐述固定长度画布、结构化掩码训练、按图依赖并行解码与全局约束求解。", "tex": "\\section{Method}\n\\label{sec:method}\n\n\\subsection{Problem Formulation}\n\\label{sec:formulation}\n\nLet $\\mathcal{D} = \\{(x_i, G_i)\\}_{i=1}^{N}$ denote a dataset of tool-graph planning tasks, where each task $x_i$ specifies a natural-language request, a domain tool catalog $\\mathcal{T}$, and typed named inputs, and $G_i = (c_1, \\dots, c_L)$ is an executable directed acyclic program of $L \\le 50$ tool invocations.\nOur objective is to learn a parameterized planner $f_\\theta$ minimizing:\n\\begin{equation}\n  \\label{eq:objective}\n  \\mathcal{L}(\\theta) = \\frac{1}{N} \\sum_{i=1}^{N} \\ell\\big(f_\\theta(x_i), G_i\\big) + \\lambda \\, \\mathcal{R}(\\theta),\n\\end{equation}\nwhere $\\ell(\\cdot, \\cdot)$ is the structured masked diffusion objective and $\\mathcal{R}(\\theta)$ denotes [regularization or structural term] with weight $\\lambda \\ge 0$.\n\n\\subsection{\\textsc{GraphDiffPlan}}\n\\label{sec:architecture}\n\nBuilding on Equation~\\eqref{eq:objective}, \\textsc{GraphDiffPlan} consists of [key components]:\n\\begin{enumerate}\n  \\item \\textbf{Fixed-Horizon Graph Canvas \\& Structured Masking:} [Describe representation and training objective.]\n  \\item \\textbf{Dependency-Aware Parallel Decoding \\& Constraint Solving:} [Describe bidirectional unmasking schedule, conflict revision, and computational complexity.]\n\\end{enumerate}\n"}, {"id": "04_experiments", "file": "sections/04_experiments.tex", "title": "4. 实验（Experiments）", "short": "4. 实验（Exp 1 已写）", "group": "正文", "pageRule": "计入 8 页正文 · 表标题在表上方", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 六模型 1,800 条预测基线（两张主表）并按 ICML 规范将表标题移至表格上方。后续继续补充 Exp 2 解码消融与 Exp 3 同监督微调主表。", "tex": "\\section{Experiments}\n\\label{sec:experiments}\n\n\\subsection{Off-the-Shelf Planning on WovenPlan}\n\\label{sec:setup}\n\nWe first test whether off-the-shelf 7--8B models can solve WovenPlan without task-specific training. We evaluate six public instruction checkpoints: three autoregressive (AR) models (Qwen2.5-7B, Qwen2.5-Coder-7B, and Qwen3-8B) and three diffusion language models (dLLMs): Dream-7B \\citep{ye2025dream}, Dream-Coder-7B \\citep{xie2025dreamcoder}, and LLaDA-8B \\citep{nie2025llada}. All models are tested on \\textsc{WovenPlan-test300}, a 300-task stratified held-out subset across six domains with distinct source families disjoint from training (126 tasks with 6--15 calls, 129 with 16--30, and 45 with 31--50). Each prompt supplies the full domain catalog, two fixed same-domain training examples, typed inputs, and the task request, and asks for a straight-line call program. We disable native thinking and generate one plan per task (1,800 predictions total) in BF16 with batch size 1 and a 1,024-token cap on one RTX~4090 GPU. AR models use greedy decoding with KV caching; dLLMs use Fast-dLLM~v1 dual-cache decoding with 32-token blocks, a 0.90 threshold, and temperature 0 \\citep{wu2025fastdllm}. We extract a single complete Markdown code block if present, without modifying any call, and report TaskBench-style micro-F1 \\citep{shen2024taskbench}, count-sensitive F1 (Tool-C, Edge-C), full-graph parse/validity/exact-match rates, and graph-aligned ordered source F1. Full protocol details and measured runtime appear in Appendix~\\ref{app:reproducibility} and Appendix~\\ref{app:artifacts}.\n\n\\begin{table*}[t]\n\\centering\n\\caption{Off-the-shelf planning results on \\textsc{WovenPlan-test300} ($n=300$ tasks per model, 1,800 predictions total). All scores except latency (s/task on one RTX~4090) are percentages. Tool, Edge, Arg-T, and Arg-V are deduplicated micro-F1; Tool-C and Edge-C count call multiplicity; Source is graph-aligned ordered source F1 (0 for invalid plans). Best values are in bold (lowest for latency).}\n\\label{tab:exp1-main}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.0pt}\n\\begin{tabular}{@{}llrrrrrrrrrrr@{}}\n\\toprule\nModel & Dec. & Parsed & Valid & Exact & Tool & Edge & Arg-T & Arg-V & Tool-C & Edge-C & Source & s/task \\\\\n\\midrule\nQwen2.5-7B & AR & 42.00 & 3.67 & 0.00 & 41.67 & 24.99 & 38.26 & 25.75 & 34.88 & 22.00 & 2.22 & 6.99 \\\\\nQwen2.5-Coder-7B & AR & 39.00 & 7.00 & 1.00 & 38.96 & 24.58 & 35.39 & 25.36 & 32.51 & 21.45 & 4.23 & \\textbf{6.55} \\\\\nQwen3-8B & AR & \\textbf{88.33} & \\textbf{20.33} & \\textbf{5.00} & \\textbf{76.14} & \\textbf{54.06} & \\textbf{71.02} & \\textbf{54.66} & \\textbf{68.81} & \\textbf{50.04} & \\textbf{13.25} & 7.50 \\\\\n\\midrule\nDream-7B & dLLM & 51.67 & 5.00 & 1.00 & 47.40 & 27.90 & 41.32 & 30.07 & 34.58 & 21.69 & 3.72 & 8.89 \\\\\nDream-Coder-7B & dLLM & 41.67 & 9.00 & 3.00 & 46.54 & 31.63 & 44.31 & 32.43 & 36.89 & 26.92 & 7.24 & 14.16 \\\\\nLLaDA-8B & dLLM & 58.67 & 9.67 & 1.33 & 47.82 & 26.80 & 42.32 & 30.44 & 26.03 & 14.76 & 5.34 & 14.86 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\n\\begin{table*}[t]\n\\centering\n\\caption{Results by reference call count on \\textsc{WovenPlan-test300}. Tool and Edge are micro-F1 (\\%); Val / Ex gives counts of valid and exact plans. Across all 174 tasks with $\\ge 16$ calls, no model produces an exact match (0/1,044 predictions).}\n\\label{tab:exp1-bands}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.5pt}\n\\begin{tabular}{@{}lrrrrrrrrr@{}}\n\\toprule\n& \\multicolumn{3}{c}{6--15 calls ($n=126$)} & \\multicolumn{3}{c}{16--30 calls ($n=129$)} & \\multicolumn{3}{c}{31--50 calls ($n=45$)} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-7} \\cmidrule(lr){8-10}\nModel & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex \\\\\n\\midrule\nQwen2.5-7B & 54.59 & 36.67 & 10 / 0 & 38.93 & 22.86 & 0 / 0 & 20.28 & 9.99 & 1 / 0 \\\\\nQwen2.5-Coder-7B & 54.84 & 38.17 & 17 / 3 & 34.49 & 21.40 & 2 / 0 & 13.90 & 7.57 & 2 / 0 \\\\\nQwen3-8B & \\textbf{80.77} & \\textbf{63.26} & \\textbf{39} / \\textbf{15} & \\textbf{77.61} & \\textbf{54.40} & \\textbf{16} / 0 & \\textbf{63.10} & \\textbf{39.22} & \\textbf{6} / 0 \\\\\n\\midrule\nDream-7B & 67.57 & 44.81 & 15 / 3 & 40.95 & 24.10 & 0 / 0 & 15.49 & 4.98 & 0 / 0 \\\\\nDream-Coder-7B & 64.07 & 47.42 & 24 / 9 & 41.17 & 28.59 & 3 / 0 & 21.78 & 11.91 & 0 / 0 \\\\\nLLaDA-8B & 62.98 & 40.74 & 23 / 4 & 44.69 & 24.56 & 3 / 0 & 23.32 & 8.05 & 3 / 0 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\nTables~\\ref{tab:exp1-main} and~\\ref{tab:exp1-bands} report the overall scores and length-band results. Off-the-shelf 7--8B planners struggle across the benchmark. Qwen3-8B achieves the highest scores on every accuracy metric (76.14 Tool F1, 54.06 Edge F1, 20.33\\% valid plans, and 5.00\\% exact matches), while all other models stay below 10\\% valid and 3\\% exact match. Accounting for repeated calls (Tool-C and Edge-C) lowers every model's score, with the largest drop on LLaDA-8B (Tool F1 falls from 47.82 to 26.03) and Dream-7B (47.40 to 34.58). Performance also drops steeply with plan length: all 34 exact matches across 1,800 predictions occur in the 6--15 band, and no model solves a single graph exactly among the 174 tasks with 16--50 calls. These results confirm that full-graph planning on WovenPlan remains challenging for current off-the-shelf AR and diffusion models.\n"}, {"id": "05_conclusion", "file": "sections/05_conclusion.tex", "title": "5. 结论（Conclusion）", "short": "5. 结论", "group": "正文", "pageRule": "8 页正文红线止于本节末尾", "status": "空白模板", "tip": "审稿版从标题到本节末尾严格不超过 8 页（录用终稿允许加 1 页至 9 页）；可在此简明讨论局限性与未来方向。", "tex": "\\section{Conclusion}\n\\label{sec:conclusion}\n\n% ICML 2027 Page Limit Reminder:\n%   - Main body (Title through Conclusion) MUST fit within 8 pages for initial\n%     review submission (9 pages for accepted camera-ready).\n%   - Do NOT put new experiments after page 8.\nWe introduced \\textsc{WovenPlan}, a 4,205-task replay-verified benchmark for long-horizon complex tool-graph planning, and presented [summary of \\textsc{GraphDiffPlan}].\nThrough controlled experiments on \\textsc{WovenPlan}, we demonstrated [headline findings] and analyzed remaining limitations in [brief limitations discussion, e.g., offline execution scope, model scale, and decoding latency].\n"}, {"id": "06_ai_disclosure", "file": "sections/06_ai_disclosure.tex", "title": "AI 使用披露（AI Disclosure Statement）", "short": "AI 披露（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，放在参考文献前，不计入 8 页）。须如实说明研究、造题或写作中对生成式 AI 的实质性使用并保持匿名。", "tex": "\\section*{AI Disclosure Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Disclose any substantive use of generative AI tools (LLMs) in research, benchmark\n% construction, coding, or manuscript preparation. Routine spelling/grammar checks do\n% not require disclosure. Keep fully anonymized for blind review.\nGenerative AI tools (large language models) were used [specify substantive roles, e.g., as candidate generators and independent reviewers during benchmark construction, and for boilerplate coding / editing assistance].\nAll benchmark instances were verified by deterministic offline execution and human spot-checks, all experimental code and results were independently validated, and the authors take full responsibility for all text, tables, code, and claims in this paper.\n"}, {"id": "07_impact_statement", "file": "sections/07_impact_statement.tex", "title": "社会影响声明（Impact Statement）", "short": "影响声明（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，与 AI Disclosure 并列于参考文献前，不计入 8 页）。可使用官方标准表述并补充数据公开与离线验证说明。", "tex": "\\section*{Impact Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Official template allows the standard statement below plus any task-specific notes.\nThis paper presents work whose goal is to advance the field of machine learning, specifically structured multi-tool planning with language models.\nImproving the reliability and verifiability of pre-execution tool-graph planning can reduce execution errors in automated software and workflow assistants.\nAll benchmark tasks in \\textsc{WovenPlan} rely on publicly available sources and offline side-effect-free verification without interacting with live external services or private user data.\nThere are many potential societal consequences of our work, none which we feel must be specifically highlighted here.\n"}, {"id": "appendix", "file": "sections/appendix.tex", "title": "附录（Appendices）", "short": "附录（Exp 1 已写）", "group": "文末必备", "pageRule": "不计页数 · 合并单 PDF · 表标题在上", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 分层协议、计分细节与 RTX 4090 实测耗时/NFE/显存表（表标题已移至上方）。ICML 允许双栏或单栏附录，须与正文合并在同一个 PDF 中。", "tex": "\\section{Reproducibility and Experimental Details}\n\\label{app:reproducibility}\n\n\\paragraph{Dataset split.}\n\\textsc{WovenPlan-test300} selects 300 tasks from the 600 held-out tasks via integer linear programming with a deterministic SHA-256 hash cost, stratifying evenly across domains (\\texttt{analytics}: 38, \\texttt{archive}: 17, \\texttt{av}: 97, \\texttt{daily}: 49, \\texttt{documents}: 45, \\texttt{visual}: 54), seven difficulty levels (64, 62, 56, 45, 28, 26, 19), and three length bands (6--15: 126, 16--30: 129, 31--50: 45). All 300 tasks belong to distinct source families with zero overlap against the 3,605 training tasks or the 12 demonstration examples.\n\n\\paragraph{Prompt, decoding, and scoring.}\nEach prompt provides the straight-line assignment rules, the full domain tool catalog grouped by return type (30 tools in \\texttt{analytics}, 42 in \\texttt{archive}, 59 in \\texttt{daily}, and 73 shared across \\texttt{av}, \\texttt{documents}, and \\texttt{visual}), two fixed same-domain training examples, typed input variables (\\texttt{src1}, \\texttt{src2}, \\dots), and the task request. Models run through their native chat template with optional reasoning disabled in BF16, batch size 1, and a 1,024-token cap on one RTX~4090 GPU (PyTorch~2.12.1+cu130, Transformers~4.53.1). AR models use greedy decoding with KV caching; dLLMs use Fast-dLLM~v1 dual-cache decoding \\citep{wu2025fastdllm} (32-token blocks, 0.90 threshold, temperature 0).\n\nBefore parsing, if an output contains exactly one complete Markdown code block, that block is extracted without editing any call. Unparseable outputs count as empty graphs, while valid calls inside invalid plans still contribute to component micro-F1 (pooled over all 300 tasks). Count-sensitive metrics (Tool-C, Edge-C) use multiset intersection. Graph-aligned source F1 averages $2M/(P+R)$ over all 300 tasks (0 for invalid plans), where $M$ is the maximum number of matched ordered arguments under a one-to-one call alignment. Exact match requires a full graph bijection up to topological reordering of independent branches.\n\n\\section{Model Releases and Measured Runtime}\n\\label{app:artifacts}\n\n\\begin{table}[ht]\n\\centering\n\\caption{Measured runtime and resource usage on \\textsc{WovenPlan-test300} (one RTX~4090, BF16, batch size 1). Max In is maximum prompt length; Out and NFE are averages; VRAM is peak allocated memory in GiB.}\n\\label{tab:wp-checkpoints}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{3.2pt}\n\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\nCheckpoint & Max In & Out & p50 / p95 (s) & NFE & VRAM \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Autoregressive (greedy, KV cache)}} \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-7B-Instruct}{Qwen2.5-7B} & 3,095 & 332 & 4.7 / 21.1 & 333 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct}{Qwen2.5-Coder} & 3,095 & 311 & 4.1 / 21.2 & 312 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen3-8B}{Qwen3-8B} & 3,099 & 225 & 5.4 / 32.2 & 226 & 16.0 \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Diffusion (Fast-dLLM v1 dual cache, block 32)}} \\\\\n\\href{https://huggingface.co/Dream-org/Dream-v0-Instruct-7B}{Dream-7B} & 3,095 & 489 & 6.0 / 18.6 & 126 & 15.0 \\\\\n\\href{https://huggingface.co/Dream-org/Dream-Coder-v0-Instruct-7B}{Dream-Coder} & 3,095 & 557 & 13.5 / 23.2 & 261 & 15.0 \\\\\n\\href{https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct}{LLaDA-8B} & 3,281 & 611 & 18.0 / 27.5 & 137 & 17.6 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\nTable~\\ref{tab:wp-checkpoints} reports measured prompt lengths, average output tokens, median and 95th-percentile latency, average forward passes (NFE), and peak allocated VRAM on one RTX~4090 GPU. All 300 reference programs pass validation with a median length of 188.5 tokens (207.0 for LLaDA) and a maximum of 591 tokens (639 for LLaDA).\n"}, {"id": "main", "file": "main.tex", "title": "主文件（main.tex）", "short": "main.tex", "group": "模板配置", "pageRule": "默认匿名模式 · US Letter", "status": "ICML 官模", "tip": "基于官方 icml2027.zip 未修改样式文件（icml2027.sty + icml2027.bst）；默认 \\usepackage{icml2027} 匿名投稿，发 arXiv 用 [preprint]，终稿用 [accepted]。", "tex": "% ==============================================================================\n% ICML 2027 Paper LaTeX Template (44th International Conference on Machine Learning)\n% Official style kit: https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip\n% Official dates:     https://icml.cc/Conferences/2027/Dates\n% Author guide:       https://icml.cc/Conferences/2027/AuthorInstructions\n% ==============================================================================\n% IMPORTANT ICML 2027 RULES (Violations may cause DESK REJECTION):\n%   1. Do NOT modify icml2027.sty or icml2027.bst; use US Letter size (NOT A4).\n%   2. Main body limit: <= 8 pages (initial submission), <= 9 pages (camera-ready).\n%      AI Disclosure Statement, Impact Statement, Acknowledgements (final only),\n%      References, and Appendices do NOT count toward the 8-page limit.\n%   3. Place TABLE captions ABOVE tables and FIGURE captions BELOW figures.\n%   4. Abstract must be a single concise paragraph (~4--6 sentences).\n%   5. Submit a SINGLE PDF (<= 50 MB initial / <= 20 MB final) using Type-1 fonts.\n%   6. Keep initial submission strictly anonymous (NO authors or acknowledgements).\n% ==============================================================================\n\n\\documentclass{article}\n\n% Recommended packages from official ICML 2027 example_paper.tex\n\\usepackage{microtype}\n\\usepackage{graphicx}\n\\usepackage{subcaption}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\n\\newcommand{\\theHalgorithm}{\\arabic{algorithm}}\n\n% Mode selection:\n%   \\usepackage{icml2027}           -> Initial double-blind submission (USE FOR SUBMISSION)\n%   \\usepackage[preprint]{icml2027} -> Non-anonymous preprint (arXiv)\n%   \\usepackage[accepted]{icml2027} -> Accepted camera-ready version\n\\usepackage{icml2027}\n\n% Standard math & table packages (no layout/margin overrides)\n\\usepackage{amsmath}\n\\usepackage{amssymb}\n\\usepackage{mathtools}\n\\usepackage{amsthm}\n\\usepackage{multirow}\n\\usepackage{array}\n\\usepackage[capitalize,noabbrev]{cleveref}\n\n\\theoremstyle{plain}\n\\newtheorem{theorem}{Theorem}[section]\n\\newtheorem{proposition}[theorem]{Proposition}\n\\newtheorem{lemma}[theorem]{Lemma}\n\\newtheorem{corollary}[theorem]{Corollary}\n\\theoremstyle{definition}\n\\newtheorem{definition}[theorem]{Definition}\n\\newtheorem{assumption}[theorem]{Assumption}\n\\theoremstyle{remark}\n\\newtheorem{remark}[theorem]{Remark}\n\n% Short running title shown in header\n\\icmltitlerunning{Beyond Sequential Planning: Diffusion Language Models for Complex Tool-Graph Planning}\n\n\\begin{document}\n\n\\twocolumn[\n  \\icmltitle{Beyond Sequential Planning: Exploiting Diffusion Language Models \\\\\n    for Complex Tool-Graph Planning}\n\n  % Author metadata is automatically hidden unless [preprint] or [accepted] is set.\n  \\icmlsetsymbol{equal}{*}\n\n  \\begin{icmlauthorlist}\n    \\icmlauthor{First Author}{inst1}\n    \\icmlauthor{Second Author}{inst1}\n  \\end{icmlauthorlist}\n\n  \\icmlaffiliation{inst1}{Department, University / Institution Name, City, Country}\n  \\icmlcorrespondingauthor{First Author}{first.author@example.edu}\n\n  \\icmlkeywords{Tool-Graph Planning, Diffusion Language Models, Structured Generation, ICML}\n\n  \\vskip 0.3in\n]\n\n% Required even if empty braces:\n\\printAffiliationsAndNotice{}\n\n% ==============================================================================\n% ABSTRACT (Single paragraph, ~4--6 sentences)\n% ==============================================================================\n\\begin{abstract}\n\\input{sections/00_abstract}\n\\end{abstract}\n\n% ==============================================================================\n% MAIN BODY (Strictly <= 8 pages through Conclusion; <= 9 pages camera-ready)\n% ==============================================================================\n\\input{sections/01_introduction}\n\\input{sections/02_related_work}\n\\input{sections/03_method}\n\\input{sections/04_experiments}\n\\input{sections/05_conclusion}\n\n% ==============================================================================\n% MANDATORY UNNUMBERED STATEMENTS (Before References; uncounted toward 8 pages)\n% ==============================================================================\n% DO NOT uncomment Acknowledgements in initial blind submission!\n%\\section*{Acknowledgements}\n%We thank ...\n\n\\input{sections/06_ai_disclosure}\n\\input{sections/07_impact_statement}\n\n% ==============================================================================\n% REFERENCES (Unlimited pages; APA style via icml2027.bst)\n% ==============================================================================\n\\bibliography{custom}\n\\bibliographystyle{icml2027}\n\n% ==============================================================================\n% APPENDICES (Included in the SAME PDF, after References; unlimited pages)\n% Keep two-column layout, or uncomment \\onecolumn for wide derivations/tables.\n% ==============================================================================\n\\newpage\n\\appendix\n%\\onecolumn\n\\input{sections/appendix}\n\n\\end{document}\n"}, {"id": "custom_bib", "file": "custom.bib", "title": "参考文献库（custom.bib）", "short": "custom.bib", "group": "模板配置", "pageRule": "APA 格式 · 补全页码与 DOI", "status": "已收录 10 篇", "tip": "已迁入 TaskBench、DiG-Plan、Bitter Lesson、Plan-and-Patch、DiffuPlan、Dream、Dream-Coder、DreamReasoner、LLaDA、Fast-dLLM 等 10 篇核验文献，投稿前清除模板自带 4 条占位文献。", "tex": "% ==============================================================================\n% ICML 2027 Bibliography File (custom.bib)\n% Guidelines (ICML 2027 / icml2027.bst, APA style):\n%   - Use full author names and complete publication details (include page numbers\n%     and DOIs / URLs whenever possible).\n%   - Protect capitalization in titles with braces, e.g., {TaskBench}, {LLM}.\n%   - Verify every citation manually; never include fabricated references.\n%   - Cite your own prior work in the third person in blind review submissions.\n% ==============================================================================\n\n@article{Ando2005,\n  author  = {Rie Kubota Ando and Tong Zhang},\n  title   = {A Framework for Learning Predictive Structures from Multiple Tasks and Unlabeled Data},\n  journal = {Journal of Machine Learning Research},\n  year    = {2005},\n  volume  = {6},\n  pages   = {1817--1853},\n  url     = {https://www.jmlr.org/papers/v6/ando05a.html}\n}\n\n@inproceedings{andrew2007scalable,\n  author    = {Galen Andrew and Jianfeng Gao},\n  title     = {Scalable Training of {L1}-Regularized Log-Linear Models},\n  booktitle = {Proceedings of the 24th International Conference on Machine Learning},\n  year      = {2007},\n  pages     = {33--40},\n  doi       = {10.1145/1273496.1273501}\n}\n\n@book{Gusfield:97,\n  author    = {Dan Gusfield},\n  title     = {Algorithms on Strings, Trees and Sequences},\n  year      = {1997},\n  publisher = {Cambridge University Press},\n  address   = {Cambridge, UK},\n  doi       = {10.1017/CBO9780511574931}\n}\n\n@article{rasooli-tetrault-2015,\n  author  = {Mohammad Sadegh Rasooli and Joel R. Tetreault},\n  title   = {Yara Parser: {A} Fast and Accurate Dependency Parser},\n  journal = {Computing Research Repository},\n  volume  = {arXiv:1503.06733},\n  year    = {2015},\n  url     = {https://arxiv.org/abs/1503.06733},\n  note    = {Version 2}\n}\n\n% Example format for a concurrent submission by overlapping authors (preserve anonymity):\n% Example entry type: misc, citation key anonymous2026concurrent\n%   author = {Anonymous},\n%   title  = {Concurrent Paper Title},\n%   year   = {2026},\n%   note   = {Under review}\n% }\n\n@inproceedings{shen2024taskbench,\n  title = {{TaskBench}: Benchmarking Large Language Models for Task Automation},\n  author = {Shen, Yongliang and Song, Kaitao and Tan, Xu and Zhang, Wenqi and Ren, Kan and Yuan, Siyu and Lu, Weiming and Li, Dongsheng and Zhuang, Yueting},\n  booktitle = {Advances in Neural Information Processing Systems},\n  volume = {37},\n  year = {2024},\n  doi = {10.52202/079017-0148},\n  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/085185ea97db31ae6dcac7497616fd3e-Abstract.html}\n}\n\n@inproceedings{li2026digplan,\n  author={Yansi Li and Zhuosheng Zhang},\n  title={{DiG-Plan}: Mitigating Early Commitment for Tool-Graph Planning via Diffusion Guidance},\n  booktitle={Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence},\n  pages={5828--5836}, year={2026}, doi={10.24963/ijcai.2026/649}\n}\n\n@inproceedings{lu2026bitter,\n  author={Qingyu Lu and Liang Ding and Kanjian Zhang and Jinxia Zhang and Dacheng Tao},\n  title={The Bitter Lesson of Diffusion Language Models for Agentic Workflows: A Comprehensive Reality Check},\n  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  pages={43997--44020}, year={2026},\n  url={https://aclanthology.org/2026.acl-long.2036/}, doi={10.18653/v1/2026.acl-long.2036}\n}\n\n@article{kumar2026patch,\n  author={Syamantak Kumar and Jiang Guo and Hassan Hamad and Hideo Kobayashi and Yi Xiang and Yezhou Yang and Yanjun Qi and Daniele Bonadiman and Jiarong Jiang},\n  title={Plan-and-Patch: Diffusion Language Models for Agentic Planning},\n  journal={arXiv preprint arXiv:2610.10786}, year={2026},\n  url={https://arxiv.org/abs/2610.10786}\n}\n\n@article{zhou2026diffuplan,\n  author={Qisheng Zhou and Zhen Xiong and Qiaoyu Tan},\n  title={{DiffuPlan}: Editable Planning State for Diffusion Language Model Agents},\n  journal={arXiv preprint arXiv:2610.24717}, year={2026},\n  url={https://arxiv.org/abs/2610.24717}\n}\n\n@article{ye2025dream,\n  author={Jiacheng Ye and Zhihui Xie and Lin Zheng and Jiahui Gao and Zirui Wu and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream 7B}: Diffusion Large Language Models},\n  journal={arXiv preprint arXiv:2508.15487}, year={2025},\n  url={https://arxiv.org/abs/2508.15487}\n}\n\n@misc{xie2025dreamcoder,\n  author={Zhihui Xie and Jiacheng Ye and Lin Zheng and Jiahui Gao and Jingwei Dong and Zirui Wu and Xueliang Zhao and Shansan Gong and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream-Coder 7B}}, year={2025},\n  howpublished={HKU NLP Group}, url={https://hkunlp.github.io/blog/2025/dream-coder/}\n}\n\n@article{wu2026dreamreasoner,\n  author={Zirui Wu and Lin Zheng and Jiacheng Ye and Shansan Gong and Xueliang Zhao and Yansong Feng and Wei Bi and Lingpeng Kong},\n  title={{DreamReasoner-8B}: Block-Size Curriculum Learning for Diffusion Reasoning Models},\n  journal={arXiv preprint arXiv:2606.19257}, year={2026},\n  url={https://arxiv.org/abs/2606.19257}\n}\n\n@article{nie2025llada,\n  author={Shen Nie and Fengqi Zhu and Zebin You and Xiaolu Zhang and Jingyang Ou and Jun Hu and Jun Zhou and Yankai Lin and Ji-Rong Wen and Chongxuan Li},\n  title={Large Language Diffusion Models},\n  journal={arXiv preprint arXiv:2502.09992}, year={2025},\n  url={https://arxiv.org/abs/2502.09992}\n}\n\n@article{wu2025fastdllm,\n  author={Chengyue Wu and Hao Zhang and Shuchen Xue and Zhijian Liu and Shizhe Diao and Ligeng Zhu and Ping Luo and Song Han and Enze Xie},\n  title={{Fast-dLLM}: Training-free Acceleration of Diffusion {LLM} by Enabling {KV} Cache and Parallel Decoding},\n  journal={arXiv preprint arXiv:2505.22618}, year={2025},\n  url={https://arxiv.org/abs/2505.22618}\n}\n"}];
+      const DRAFT_FILES = [{"id": "00_abstract", "file": "sections/00_abstract.tex", "title": "摘要（Abstract）", "short": "摘要", "group": "正文", "pageRule": "计入 8 页正文 · 单段 4–6 句", "status": "空白模板", "tip": "ICML 2027 要求摘要为简明单段、约 4–6 句、尽量不用引用或复杂公式，且与 OpenReview 01-14 AoE 提交的 Abstract 保持一致；准确表述为“提高复杂工具图的依赖恢复质量并改善规划延迟”。", "tex": "% ICML 2027 Abstract Guideline:\n%   - Single paragraph, self-contained, roughly 4--6 sentences.\n%   - Plain text without citations or complex markup (matches OpenReview metadata).\nComplex tool-graph planning requires deciding which tools to invoke and wiring each ordered argument across long, branching, and repeated-tool workflows before execution.\nIn this paper, we introduce \\textsc{WovenPlan}, a replay-verified benchmark of 4,205 multi-domain tool graphs (6--50 steps), and study [core method / GraphDiffPlan] for global non-sequential planning.\n[Summarize core methodological insight in 1--2 sentences.]\nAcross [benchmarks and models], our approach [headline quantitative result] and [key analytical finding on scaling, repeated-producer ambiguity, and decoding efficiency].\n"}, {"id": "01_introduction", "file": "sections/01_introduction.tex", "title": "1. 引言（Introduction）", "short": "1. 引言", "group": "正文", "pageRule": "计入 8 页正文 · 含 Figure 1", "status": "空白模板", "tip": "明确切入机器学习与非顺序规划问题、现有自回归与混合扩散方法的瓶颈以及三条贡献；图 1 标题必须位于图下方，且 PDF 仅用 Type-1 嵌入字体。", "tex": "\\section{Introduction}\n\\label{sec:intro}\n\n% ICML 2027 Framing:\n%   - Establish the ML/planning problem clearly and motivate why sequential AR decoding\n%     struggles on long, branching tool DAGs with repeated-tool ambiguity.\n%   - Figure captions MUST be placed BELOW figures (table captions ABOVE tables).\nRecent advances in language models have enabled automated multi-tool planning, yet generating complete, executable tool graphs prior to execution remains challenging \\citep{shen2024taskbench,lu2026bitter}.\n[Describe concrete failure modes of sequential autoregressive generation and existing hybrid diffusion planners such as \\citet{li2026digplan}.]\n\nIn this work, we introduce \\textsc{WovenPlan} and \\textsc{GraphDiffPlan} (Figure~\\ref{fig:overview}), tackling [problem] via [core idea].\nSpecifically, our design builds on [key insight 1] and [key insight 2], enabling [main capability] without [undesirable trade-off].\n\nOur main contributions are summarized as follows:\n\\begin{itemize}\n  \\item \\textbf{Benchmark (\\textsc{WovenPlan}):} We construct a replay-verified benchmark of 4,205 complex tool graphs across 6 domains and 160 tools (6--50 steps, 83,065 tool calls, 1,774 source families with leakage-free train/test partitioning).\n  \\item \\textbf{Method (\\textsc{GraphDiffPlan}):} We propose [concise method description] for global tool-graph generation with [key structural mechanism].\n  \\item \\textbf{Empirical Analysis:} We systematically evaluate off-the-shelf and trained AR vs.\\ diffusion planners (Section~\\ref{sec:experiments}), uncovering failure modes in long-horizon wiring and repeated-producer disambiguation.\n\\end{itemize}\n\n\\begin{figure}[t]\n  \\vskip 0.1in\n  \\begin{center}\n    \\fbox{%\n      \\parbox{0.92\\columnwidth}{%\n        \\centering\n        \\vspace*{1.3cm}\n        \\textbf{[Placeholder: Figure 1 --- Method Overview]}\\\\[0.4em]\n        {\\small Replace with vector PDF (\\texttt{figures/overview.pdf}) using Type-1 embedded fonts and grayscale-safe colors.}\n        \\vspace*{1.3cm}\n      }%\n    }\n    \\caption{Overview of \\textsc{GraphDiffPlan} on \\textsc{WovenPlan}. Per ICML 2027 guidelines, figure captions are placed below figures (table captions are placed above tables).}\n    \\label{fig:overview}\n  \\end{center}\n  \\vskip -0.1in\n\\end{figure}\n"}, {"id": "02_related_work", "file": "sections/02_related_work.tex", "title": "2. 相关工作（Related Work）", "short": "2. 相关工作", "group": "正文", "pageRule": "计入 8 页正文 · APA 引用格式", "status": "空白模板", "tip": "使用 natbib + icml2027.bst（APA 格式），多篇引用按年代排序。重点定位工具图规划基准、自回归顺序规划局限以及扩散语言模型规划三类工作。", "tex": "\\section{Related Work}\n\\label{sec:related}\n\n\\paragraph{Tool-Graph and Workflow Planning.}\nPrior benchmarks such as TaskBench \\citep{shen2024taskbench} formalize multi-tool planning as directed graphs, while recent analyses highlight structural gaps in long-horizon and repeated-tool workflows \\citep{lu2026bitter}.\n[Contrast existing datasets and planners against \\textsc{WovenPlan} and \\textsc{GraphDiffPlan}.]\n\n\\paragraph{Diffusion Language Models for Structured Planning.}\nDiscrete masked diffusion models such as Dream \\citep{ye2025dream}, Dream-Coder \\citep{xie2025dreamcoder}, and LLaDA \\citep{nie2025llada}, along with accelerated decoders \\citep{wu2025fastdllm}, enable non-sequential bidirectional generation.\nRecent planning frameworks combine diffusion with AR edge prediction \\citep{li2026digplan} or iterative editing \\citep{kumar2026patch,zhou2026diffuplan}.\n[Position \\textsc{GraphDiffPlan} clearly relative to these works.]\n"}, {"id": "03_method", "file": "sections/03_method.tex", "title": "3. 方法（Method）", "short": "3. 方法", "group": "正文", "pageRule": "计入 8 页正文 · 含目标函数", "status": "空白模板", "tip": "形式化定义长程复杂工具图规划问题，阐述原生扩散 50 行规划画布、全图双向条件去噪、拓扑感知并行与联合来源分配，以及全局一致性引导动态去噪。", "tex": "\\section{Method}\n\\label{sec:method}\n\n\\subsection{Problem Formulation}\n\\label{sec:formulation}\n\nLet $\\mathcal{D} = \\{(x_i, G_i)\\}_{i=1}^{N}$ denote a dataset of tool-graph planning tasks, where each task $x_i$ specifies a natural-language request, a domain tool catalog $\\mathcal{T}$, and typed named inputs, and $G_i = (c_1, \\dots, c_L)$ is an executable directed acyclic program of $L \\le 50$ tool invocations.\nOur objective is to learn a parameterized planner $f_\\theta$ minimizing:\n\\begin{equation}\n  \\label{eq:objective}\n  \\mathcal{L}(\\theta) = \\frac{1}{N} \\sum_{i=1}^{N} \\ell\\big(f_\\theta(x_i), G_i\\big) + \\lambda \\, \\mathcal{R}(\\theta),\n\\end{equation}\nwhere $\\ell(\\cdot, \\cdot)$ is the structured masked diffusion objective and $\\mathcal{R}(\\theta)$ denotes [regularization or structural term] with weight $\\lambda \\ge 0$.\n\n\\subsection{\\textsc{GraphDiffPlan}}\n\\label{sec:architecture}\n\nBuilding on Equation~\\eqref{eq:objective}, \\textsc{GraphDiffPlan} consists of [key components]:\n\\begin{enumerate}\n  \\item \\textbf{Fixed-Horizon Graph Canvas \\& Structured Masking:} [Describe representation and training objective.]\n  \\item \\textbf{Dependency-Aware Parallel Decoding \\& Constraint Solving:} [Describe bidirectional unmasking schedule, conflict revision, and computational complexity.]\n\\end{enumerate}\n"}, {"id": "04_experiments", "file": "sections/04_experiments.tex", "title": "4. 实验（Experiments）", "short": "4. 实验（Exp 1 已写）", "group": "正文", "pageRule": "计入 8 页正文 · 表标题在表上方", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 六模型 1,800 条现成基线（Exp 1）并按 ICML 规范将表标题置顶。后续合并 12/28 10 轮原生扩散 vs Qwen 对齐结果、三项终版消融及 600 题测试集盲测（300 画像题与 300 全新未见题分列）。", "tex": "\\section{Experiments}\n\\label{sec:experiments}\n\n\\subsection{Off-the-Shelf Planning on WovenPlan}\n\\label{sec:setup}\n\nWe first test six off-the-shelf 7--8B instruction models on \\textsc{WovenPlan} without task-specific training. The models include three autoregressive (AR) checkpoints (Qwen2.5-7B, Qwen2.5-Coder-7B, and Qwen3-8B) and three diffusion language models (dLLMs): Dream-7B \\citep{ye2025dream}, Dream-Coder-7B \\citep{xie2025dreamcoder}, and LLaDA-8B \\citep{nie2025llada}. We evaluate all models on \\textsc{WovenPlan-test300}, a 300-task stratified held-out split across six domains with no source-family overlap with training. By reference call count, the split contains 126 tasks with 6--15 calls, 129 with 16--30 calls, and 45 with 31--50 calls.\n\nEach prompt gives the full domain tool catalog, two fixed same-domain training examples, typed inputs, and the task request. Models generate one straight-line call program per task (1,800 predictions total) with native thinking disabled. All runs use BF16, batch size 1, and a 1,024-token limit on one RTX~4090 GPU. AR models use greedy decoding with KV caching. Diffusion models use Fast-dLLM~v1 dual-cache decoding with 32-token blocks, a 0.90 threshold, and temperature 0 \\citep{wu2025fastdllm}. When an output contains one complete Markdown code block, we extract that block without modifying any call. We report full-graph parse, validity, and exact-match rates, TaskBench-style micro-F1 \\citep{shen2024taskbench}, count-sensitive F1 (Tool-C, Edge-C), and graph-aligned ordered source F1. Full protocol details and measured runtime appear in Appendices~\\ref{app:reproducibility} and~\\ref{app:artifacts}.\n\n\\begin{table*}[t]\n\\centering\n\\caption{Off-the-shelf planning results on \\textsc{WovenPlan-test300} ($n=300$ tasks per model, 1,800 predictions total). All scores except latency (s/task on one RTX~4090) are percentages. Tool, Edge, Arg-T, and Arg-V are deduplicated micro-F1; Tool-C and Edge-C count call multiplicity; Source is graph-aligned ordered source F1 (0 for invalid plans). Best values are in bold (lowest for latency).}\n\\label{tab:exp1-main}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.0pt}\n\\begin{tabular}{@{}llrrrrrrrrrrr@{}}\n\\toprule\nModel & Dec. & Parsed & Valid & Exact & Tool & Edge & Arg-T & Arg-V & Tool-C & Edge-C & Source & s/task \\\\\n\\midrule\nQwen2.5-7B & AR & 42.00 & 3.67 & 0.00 & 41.67 & 24.99 & 38.26 & 25.75 & 34.88 & 22.00 & 2.22 & 6.99 \\\\\nQwen2.5-Coder-7B & AR & 39.00 & 7.00 & 1.00 & 38.96 & 24.58 & 35.39 & 25.36 & 32.51 & 21.45 & 4.23 & \\textbf{6.55} \\\\\nQwen3-8B & AR & \\textbf{88.33} & \\textbf{20.33} & \\textbf{5.00} & \\textbf{76.14} & \\textbf{54.06} & \\textbf{71.02} & \\textbf{54.66} & \\textbf{68.81} & \\textbf{50.04} & \\textbf{13.25} & 7.50 \\\\\n\\midrule\nDream-7B & dLLM & 51.67 & 5.00 & 1.00 & 47.40 & 27.90 & 41.32 & 30.07 & 34.58 & 21.69 & 3.72 & 8.89 \\\\\nDream-Coder-7B & dLLM & 41.67 & 9.00 & 3.00 & 46.54 & 31.63 & 44.31 & 32.43 & 36.89 & 26.92 & 7.24 & 14.16 \\\\\nLLaDA-8B & dLLM & 58.67 & 9.67 & 1.33 & 47.82 & 26.80 & 42.32 & 30.44 & 26.03 & 14.76 & 5.34 & 14.86 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\n\\begin{table*}[t]\n\\centering\n\\caption{Results by reference call count on \\textsc{WovenPlan-test300}. Tool and Edge are micro-F1 (\\%); Val / Ex gives counts of valid and exact plans. Across all 174 tasks with $\\ge 16$ calls, no model produces an exact match (0/1,044 predictions).}\n\\label{tab:exp1-bands}\n\\vskip 0.08in\n\\small\n\\setlength{\\tabcolsep}{4.5pt}\n\\begin{tabular}{@{}lrrrrrrrrr@{}}\n\\toprule\n& \\multicolumn{3}{c}{6--15 calls ($n=126$)} & \\multicolumn{3}{c}{16--30 calls ($n=129$)} & \\multicolumn{3}{c}{31--50 calls ($n=45$)} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-7} \\cmidrule(lr){8-10}\nModel & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex & Tool & Edge & Val / Ex \\\\\n\\midrule\nQwen2.5-7B & 54.59 & 36.67 & 10 / 0 & 38.93 & 22.86 & 0 / 0 & 20.28 & 9.99 & 1 / 0 \\\\\nQwen2.5-Coder-7B & 54.84 & 38.17 & 17 / 3 & 34.49 & 21.40 & 2 / 0 & 13.90 & 7.57 & 2 / 0 \\\\\nQwen3-8B & \\textbf{80.77} & \\textbf{63.26} & \\textbf{39} / \\textbf{15} & \\textbf{77.61} & \\textbf{54.40} & \\textbf{16} / 0 & \\textbf{63.10} & \\textbf{39.22} & \\textbf{6} / 0 \\\\\n\\midrule\nDream-7B & 67.57 & 44.81 & 15 / 3 & 40.95 & 24.10 & 0 / 0 & 15.49 & 4.98 & 0 / 0 \\\\\nDream-Coder-7B & 64.07 & 47.42 & 24 / 9 & 41.17 & 28.59 & 3 / 0 & 21.78 & 11.91 & 0 / 0 \\\\\nLLaDA-8B & 62.98 & 40.74 & 23 / 4 & 44.69 & 24.56 & 3 / 0 & 23.32 & 8.05 & 3 / 0 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n\nTables~\\ref{tab:exp1-main} and~\\ref{tab:exp1-bands} present the overall and length-band results. Off-the-shelf 7--8B models achieve low full-graph accuracy on \\textsc{WovenPlan}. Qwen3-8B leads on every accuracy metric with 76.14 Tool F1, 54.06 Edge F1, 20.33\\% valid plans, and 5.00\\% exact matches. The other five models reach at most 9.67\\% valid plans and 3.00\\% exact matches. Across all 1,800 predictions, every exact match (34 in total) occurs in the 6--15 band. No model solves a single graph exactly on the 174 tasks with 16--50 calls.\n"}, {"id": "05_conclusion", "file": "sections/05_conclusion.tex", "title": "5. 结论（Conclusion）", "short": "5. 结论", "group": "正文", "pageRule": "8 页正文红线止于本节末尾", "status": "空白模板", "tip": "审稿版从标题到本节末尾严格不超过 8 页（录用终稿允许加 1 页至 9 页）；可在此简明讨论局限性与未来方向。", "tex": "\\section{Conclusion}\n\\label{sec:conclusion}\n\n% ICML 2027 Page Limit Reminder:\n%   - Main body (Title through Conclusion) MUST fit within 8 pages for initial\n%     review submission (9 pages for accepted camera-ready).\n%   - Do NOT put new experiments after page 8.\nWe introduced \\textsc{WovenPlan}, a 4,205-task replay-verified benchmark for long-horizon complex tool-graph planning, and presented [summary of \\textsc{GraphDiffPlan}].\nThrough controlled experiments on \\textsc{WovenPlan}, we demonstrated [headline findings] and analyzed remaining limitations in [brief limitations discussion, e.g., offline execution scope, model scale, and decoding latency].\n"}, {"id": "06_ai_disclosure", "file": "sections/06_ai_disclosure.tex", "title": "AI 使用披露（AI Disclosure Statement）", "short": "AI 披露（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，放在参考文献前，不计入 8 页）。须如实说明研究、造题或写作中对生成式 AI 的实质性使用并保持匿名。", "tex": "\\section*{AI Disclosure Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Disclose any substantive use of generative AI tools (LLMs) in research, benchmark\n% construction, coding, or manuscript preparation. Routine spelling/grammar checks do\n% not require disclosure. Keep fully anonymized for blind review.\nGenerative AI tools (large language models) were used [specify substantive roles, e.g., as candidate generators and independent reviewers during benchmark construction, and for boilerplate coding / editing assistance].\nAll benchmark instances were verified by deterministic offline execution and human spot-checks, all experimental code and results were independently validated, and the authors take full responsibility for all text, tables, code, and claims in this paper.\n"}, {"id": "07_impact_statement", "file": "sections/07_impact_statement.tex", "title": "社会影响声明（Impact Statement）", "short": "影响声明（必选）", "group": "文末必备", "pageRule": "不计页数 · 强制必选 · 参考文献前", "status": "模板就绪", "tip": "ICML 2027 强制要求（无编号节，与 AI Disclosure 并列于参考文献前，不计入 8 页）。可使用官方标准表述并补充数据公开与离线验证说明。", "tex": "\\section*{Impact Statement}\n\n% ICML 2027 MANDATORY section (unnumbered, before References, does NOT count toward 8-page limit).\n% Official template allows the standard statement below plus any task-specific notes.\nThis paper presents work whose goal is to advance the field of machine learning, specifically structured multi-tool planning with language models.\nImproving the reliability and verifiability of pre-execution tool-graph planning can reduce execution errors in automated software and workflow assistants.\nAll benchmark tasks in \\textsc{WovenPlan} rely on publicly available sources and offline side-effect-free verification without interacting with live external services or private user data.\nThere are many potential societal consequences of our work, none which we feel must be specifically highlighted here.\n"}, {"id": "appendix", "file": "sections/appendix.tex", "title": "附录（Appendices）", "short": "附录（Exp 1 已写）", "group": "文末必备", "pageRule": "不计页数 · 合并单 PDF · 表标题在上", "status": "已写初稿", "tip": "已迁入 WovenPlan-test300 分层协议、计分细节与 RTX 4090 实测耗时/NFE/显存表（表标题已移至上方）。ICML 允许双栏或单栏附录，须与正文合并在同一个 PDF 中。", "tex": "\\section{Reproducibility and Experimental Details}\n\\label{app:reproducibility}\n\n\\paragraph{Dataset split.}\n\\textsc{WovenPlan-test300} selects 300 tasks from the 600 held-out tasks via integer linear programming with a deterministic SHA-256 hash cost. The subset is stratified across six domains (\\texttt{analytics}: 38, \\texttt{archive}: 17, \\texttt{av}: 97, \\texttt{daily}: 49, \\texttt{documents}: 45, \\texttt{visual}: 54), seven difficulty levels (64, 62, 56, 45, 28, 26, 19), and three length bands (6--15: 126, 16--30: 129, 31--50: 45). All 300 tasks come from distinct source families with zero overlap against the 3,605 training tasks or the 12 demonstration examples.\n\n\\paragraph{Prompt, decoding, and scoring.}\nEach prompt gives the straight-line assignment rules, the full domain tool catalog grouped by return type (30 tools in \\texttt{analytics}, 42 in \\texttt{archive}, 59 in \\texttt{daily}, and 73 shared across \\texttt{av}, \\texttt{documents}, and \\texttt{visual}), two fixed same-domain training examples, typed input variables (\\texttt{src1}, \\texttt{src2}, \\dots), and the task request. Models run through their native chat template with optional reasoning disabled. All runs use BF16, batch size 1, and a 1,024-token limit on one RTX~4090 GPU (PyTorch~2.12.1+cu130, Transformers~4.53.1). AR models use greedy decoding with KV caching. Diffusion models use Fast-dLLM~v1 dual-cache decoding \\citep{wu2025fastdllm} with 32-token blocks, a 0.90 threshold, and temperature 0.\n\nBefore parsing, if an output contains exactly one complete Markdown code block, we extract that block without editing any call. Unparseable outputs count as empty graphs. Valid calls inside invalid plans still contribute to component micro-F1, pooled over all 300 tasks. Count-sensitive metrics (Tool-C, Edge-C) use multiset intersection. Graph-aligned source F1 averages $2M/(P+R)$ over all 300 tasks (0 for invalid plans), where $M$ is the maximum number of matched ordered arguments under a one-to-one call alignment. Exact match requires a full graph bijection up to topological reordering of independent branches.\n\n\\section{Model Releases and Measured Runtime}\n\\label{app:artifacts}\n\n\\begin{table}[t]\n\\centering\n\\caption{Measured runtime and resource usage on \\textsc{WovenPlan-test300} (one RTX~4090, BF16, batch size 1). Max In is maximum prompt length; Out and NFE are averages; VRAM is peak allocated memory in GiB.}\n\\label{tab:wp-checkpoints}\n\\vskip 0.08in\n\\footnotesize\n\\setlength{\\tabcolsep}{2.8pt}\n\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\nCheckpoint & Max In & Out & p50/p95 (s) & NFE & VRAM \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Autoregressive (greedy, KV cache)}} \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-7B-Instruct}{Qwen2.5-7B} & 3,095 & 332 & 4.7 / 21.1 & 333 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct}{Qwen2.5-Coder} & 3,095 & 311 & 4.1 / 21.2 & 312 & 14.8 \\\\\n\\href{https://huggingface.co/Qwen/Qwen3-8B}{Qwen3-8B} & 3,099 & 225 & 5.4 / 32.2 & 226 & 16.0 \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Diffusion (Fast-dLLM v1 dual cache, block 32)}} \\\\\n\\href{https://huggingface.co/Dream-org/Dream-v0-Instruct-7B}{Dream-7B} & 3,095 & 489 & 6.0 / 18.6 & 126 & 15.0 \\\\\n\\href{https://huggingface.co/Dream-org/Dream-Coder-v0-Instruct-7B}{Dream-Coder} & 3,095 & 557 & 13.5 / 23.2 & 261 & 15.0 \\\\\n\\href{https://huggingface.co/GSAI-ML/LLaDA-8B-Instruct}{LLaDA-8B} & 3,281 & 611 & 18.0 / 27.5 & 137 & 17.6 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\nTable~\\ref{tab:wp-checkpoints} reports measured prompt lengths, average output tokens, median and 95th-percentile latency, average forward passes (NFE), and peak allocated VRAM on one RTX~4090 GPU. All 300 reference programs pass validation with a median length of 188.5 tokens (207.0 for LLaDA) and a maximum of 591 tokens (639 for LLaDA).\n"}, {"id": "main", "file": "main.tex", "title": "主文件（main.tex）", "short": "main.tex", "group": "模板配置", "pageRule": "默认匿名模式 · US Letter", "status": "ICML 官模", "tip": "基于官方 icml2027.zip 未修改样式文件（icml2027.sty + icml2027.bst）；默认 \\usepackage{icml2027} 匿名投稿，发 arXiv 用 [preprint]，终稿用 [accepted]。", "tex": "% ==============================================================================\n% ICML 2027 Paper LaTeX Template (44th International Conference on Machine Learning)\n% Official style kit: https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip\n% Official dates:     https://icml.cc/Conferences/2027/Dates\n% Author guide:       https://icml.cc/Conferences/2027/AuthorInstructions\n% ==============================================================================\n% IMPORTANT ICML 2027 RULES (Violations may cause DESK REJECTION):\n%   1. Do NOT modify icml2027.sty or icml2027.bst; use US Letter size (NOT A4).\n%   2. Main body limit: <= 8 pages (initial submission), <= 9 pages (camera-ready).\n%      AI Disclosure Statement, Impact Statement, Acknowledgements (final only),\n%      References, and Appendices do NOT count toward the 8-page limit.\n%   3. Place TABLE captions ABOVE tables and FIGURE captions BELOW figures.\n%   4. Abstract must be a single concise paragraph (~4--6 sentences).\n%   5. Submit a SINGLE PDF (<= 50 MB initial / <= 20 MB final) using Type-1 fonts.\n%   6. Keep initial submission strictly anonymous (NO authors or acknowledgements).\n% ==============================================================================\n\n\\documentclass{article}\n\n% Recommended packages from official ICML 2027 example_paper.tex\n\\usepackage{microtype}\n\\usepackage{graphicx}\n\\usepackage{subcaption}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\n\\newcommand{\\theHalgorithm}{\\arabic{algorithm}}\n\n% Mode selection:\n%   \\usepackage{icml2027}           -> Initial double-blind submission (USE FOR SUBMISSION)\n%   \\usepackage[preprint]{icml2027} -> Non-anonymous preprint (arXiv)\n%   \\usepackage[accepted]{icml2027} -> Accepted camera-ready version\n\\usepackage{icml2027}\n\n% Standard math & table packages (no layout/margin overrides)\n\\usepackage{amsmath}\n\\usepackage{amssymb}\n\\usepackage{mathtools}\n\\usepackage{amsthm}\n\\usepackage{multirow}\n\\usepackage{array}\n\\usepackage[capitalize,noabbrev]{cleveref}\n\n\\theoremstyle{plain}\n\\newtheorem{theorem}{Theorem}[section]\n\\newtheorem{proposition}[theorem]{Proposition}\n\\newtheorem{lemma}[theorem]{Lemma}\n\\newtheorem{corollary}[theorem]{Corollary}\n\\theoremstyle{definition}\n\\newtheorem{definition}[theorem]{Definition}\n\\newtheorem{assumption}[theorem]{Assumption}\n\\theoremstyle{remark}\n\\newtheorem{remark}[theorem]{Remark}\n\n% Short running title shown in header\n\\icmltitlerunning{Beyond Sequential Planning: Diffusion Language Models for Complex Tool-Graph Planning}\n\n\\begin{document}\n\n\\twocolumn[\n  \\icmltitle{Beyond Sequential Planning: Exploiting Diffusion Language Models \\\\\n    for Complex Tool-Graph Planning}\n\n  % Author metadata is automatically hidden unless [preprint] or [accepted] is set.\n  \\icmlsetsymbol{equal}{*}\n\n  \\begin{icmlauthorlist}\n    \\icmlauthor{First Author}{inst1}\n    \\icmlauthor{Second Author}{inst1}\n  \\end{icmlauthorlist}\n\n  \\icmlaffiliation{inst1}{Department, University / Institution Name, City, Country}\n  \\icmlcorrespondingauthor{First Author}{first.author@example.edu}\n\n  \\icmlkeywords{Tool-Graph Planning, Diffusion Language Models, Structured Generation, ICML}\n\n  \\vskip 0.3in\n]\n\n% Required even if empty braces:\n\\printAffiliationsAndNotice{}\n\n% ==============================================================================\n% ABSTRACT (Single paragraph, ~4--6 sentences)\n% ==============================================================================\n\\begin{abstract}\n\\input{sections/00_abstract}\n\\end{abstract}\n\n% ==============================================================================\n% MAIN BODY (Strictly <= 8 pages through Conclusion; <= 9 pages camera-ready)\n% ==============================================================================\n\\input{sections/01_introduction}\n\\input{sections/02_related_work}\n\\input{sections/03_method}\n\\input{sections/04_experiments}\n\\input{sections/05_conclusion}\n\n% ==============================================================================\n% MANDATORY UNNUMBERED STATEMENTS (Before References; uncounted toward 8 pages)\n% ==============================================================================\n% DO NOT uncomment Acknowledgements in initial blind submission!\n%\\section*{Acknowledgements}\n%We thank ...\n\n\\input{sections/06_ai_disclosure}\n\\input{sections/07_impact_statement}\n\n% ==============================================================================\n% REFERENCES (Unlimited pages; APA style via icml2027.bst)\n% ==============================================================================\n\\bibliography{custom}\n\\bibliographystyle{icml2027}\n\n% ==============================================================================\n% APPENDICES (Included in the SAME PDF, after References; unlimited pages)\n% Keep two-column layout, or uncomment \\onecolumn for wide derivations/tables.\n% ==============================================================================\n\\newpage\n\\appendix\n%\\onecolumn\n\\input{sections/appendix}\n\n\\end{document}\n"}, {"id": "custom_bib", "file": "custom.bib", "title": "参考文献库（custom.bib）", "short": "custom.bib", "group": "模板配置", "pageRule": "APA 格式 · 补全页码与 DOI", "status": "已收录 10 篇", "tip": "已迁入 TaskBench、DiG-Plan、Bitter Lesson、Plan-and-Patch、DiffuPlan、Dream、Dream-Coder、DreamReasoner、LLaDA、Fast-dLLM 等 10 篇核验文献，投稿前清除模板自带 4 条占位文献。", "tex": "% ==============================================================================\n% ICML 2027 Bibliography File (custom.bib)\n% Guidelines (ICML 2027 / icml2027.bst, APA style):\n%   - Use full author names and complete publication details (include page numbers\n%     and DOIs / URLs whenever possible).\n%   - Protect capitalization in titles with braces, e.g., {TaskBench}, {LLM}.\n%   - Verify every citation manually; never include fabricated references.\n%   - Cite your own prior work in the third person in blind review submissions.\n% ==============================================================================\n\n@article{Ando2005,\n  author  = {Rie Kubota Ando and Tong Zhang},\n  title   = {A Framework for Learning Predictive Structures from Multiple Tasks and Unlabeled Data},\n  journal = {Journal of Machine Learning Research},\n  year    = {2005},\n  volume  = {6},\n  pages   = {1817--1853},\n  url     = {https://www.jmlr.org/papers/v6/ando05a.html}\n}\n\n@inproceedings{andrew2007scalable,\n  author    = {Galen Andrew and Jianfeng Gao},\n  title     = {Scalable Training of {L1}-Regularized Log-Linear Models},\n  booktitle = {Proceedings of the 24th International Conference on Machine Learning},\n  year      = {2007},\n  pages     = {33--40},\n  doi       = {10.1145/1273496.1273501}\n}\n\n@book{Gusfield:97,\n  author    = {Dan Gusfield},\n  title     = {Algorithms on Strings, Trees and Sequences},\n  year      = {1997},\n  publisher = {Cambridge University Press},\n  address   = {Cambridge, UK},\n  doi       = {10.1017/CBO9780511574931}\n}\n\n@article{rasooli-tetrault-2015,\n  author  = {Mohammad Sadegh Rasooli and Joel R. Tetreault},\n  title   = {Yara Parser: {A} Fast and Accurate Dependency Parser},\n  journal = {Computing Research Repository},\n  volume  = {arXiv:1503.06733},\n  year    = {2015},\n  url     = {https://arxiv.org/abs/1503.06733},\n  note    = {Version 2}\n}\n\n% Example format for a concurrent submission by overlapping authors (preserve anonymity):\n% Example entry type: misc, citation key anonymous2026concurrent\n%   author = {Anonymous},\n%   title  = {Concurrent Paper Title},\n%   year   = {2026},\n%   note   = {Under review}\n% }\n\n@inproceedings{shen2024taskbench,\n  title = {{TaskBench}: Benchmarking Large Language Models for Task Automation},\n  author = {Shen, Yongliang and Song, Kaitao and Tan, Xu and Zhang, Wenqi and Ren, Kan and Yuan, Siyu and Lu, Weiming and Li, Dongsheng and Zhuang, Yueting},\n  booktitle = {Advances in Neural Information Processing Systems},\n  volume = {37},\n  year = {2024},\n  doi = {10.52202/079017-0148},\n  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/085185ea97db31ae6dcac7497616fd3e-Abstract.html}\n}\n\n@inproceedings{li2026digplan,\n  author={Yansi Li and Zhuosheng Zhang},\n  title={{DiG-Plan}: Mitigating Early Commitment for Tool-Graph Planning via Diffusion Guidance},\n  booktitle={Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence},\n  pages={5828--5836}, year={2026}, doi={10.24963/ijcai.2026/649}\n}\n\n@inproceedings{lu2026bitter,\n  author={Qingyu Lu and Liang Ding and Kanjian Zhang and Jinxia Zhang and Dacheng Tao},\n  title={The Bitter Lesson of Diffusion Language Models for Agentic Workflows: A Comprehensive Reality Check},\n  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  pages={43997--44020}, year={2026},\n  url={https://aclanthology.org/2026.acl-long.2036/}, doi={10.18653/v1/2026.acl-long.2036}\n}\n\n@article{kumar2026patch,\n  author={Syamantak Kumar and Jiang Guo and Hassan Hamad and Hideo Kobayashi and Yi Xiang and Yezhou Yang and Yanjun Qi and Daniele Bonadiman and Jiarong Jiang},\n  title={Plan-and-Patch: Diffusion Language Models for Agentic Planning},\n  journal={arXiv preprint arXiv:2610.10786}, year={2026},\n  url={https://arxiv.org/abs/2610.10786}\n}\n\n@article{zhou2026diffuplan,\n  author={Qisheng Zhou and Zhen Xiong and Qiaoyu Tan},\n  title={{DiffuPlan}: Editable Planning State for Diffusion Language Model Agents},\n  journal={arXiv preprint arXiv:2610.24717}, year={2026},\n  url={https://arxiv.org/abs/2610.24717}\n}\n\n@article{ye2025dream,\n  author={Jiacheng Ye and Zhihui Xie and Lin Zheng and Jiahui Gao and Zirui Wu and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream 7B}: Diffusion Large Language Models},\n  journal={arXiv preprint arXiv:2508.15487}, year={2025},\n  url={https://arxiv.org/abs/2508.15487}\n}\n\n@misc{xie2025dreamcoder,\n  author={Zhihui Xie and Jiacheng Ye and Lin Zheng and Jiahui Gao and Jingwei Dong and Zirui Wu and Xueliang Zhao and Shansan Gong and Xin Jiang and Zhenguo Li and Lingpeng Kong},\n  title={{Dream-Coder 7B}}, year={2025},\n  howpublished={HKU NLP Group}, url={https://hkunlp.github.io/blog/2025/dream-coder/}\n}\n\n@article{wu2026dreamreasoner,\n  author={Zirui Wu and Lin Zheng and Jiacheng Ye and Shansan Gong and Xueliang Zhao and Yansong Feng and Wei Bi and Lingpeng Kong},\n  title={{DreamReasoner-8B}: Block-Size Curriculum Learning for Diffusion Reasoning Models},\n  journal={arXiv preprint arXiv:2606.19257}, year={2026},\n  url={https://arxiv.org/abs/2606.19257}\n}\n\n@article{nie2025llada,\n  author={Shen Nie and Fengqi Zhu and Zebin You and Xiaolu Zhang and Jingyang Ou and Jun Hu and Jun Zhou and Yankai Lin and Ji-Rong Wen and Chongxuan Li},\n  title={Large Language Diffusion Models},\n  journal={arXiv preprint arXiv:2502.09992}, year={2025},\n  url={https://arxiv.org/abs/2502.09992}\n}\n\n@article{wu2025fastdllm,\n  author={Chengyue Wu and Hao Zhang and Shuchen Xue and Zhijian Liu and Shizhe Diao and Ligeng Zhu and Ping Luo and Song Han and Enze Xie},\n  title={{Fast-dLLM}: Training-free Acceleration of Diffusion {LLM} by Enabling {KV} Cache and Parallel Decoding},\n  journal={arXiv preprint arXiv:2505.22618}, year={2025},\n  url={https://arxiv.org/abs/2505.22618}\n}\n"}];
       const DRAFT_STORAGE_PREFIX = "icml2027-draft-edit-v1-";
 
       let activeDraftIdx = 0;
